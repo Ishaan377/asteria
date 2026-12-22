@@ -11,7 +11,7 @@ export function PilotControls({ pilotId, code, status }: { pilotId: string; code
   return (
     <div className="grid gap-3">
       <div className="flex flex-wrap items-center gap-3">
-        <span className="font-mono text-3xl font-extrabold tracking-widest" aria-label={`Pilot code ${code.split("").join(" ")}`}>{code}</span>
+        <span className="font-mono text-3xl font-bold tracking-widest [font-variant-numeric:slashed-zero_tabular-nums]" aria-label={`Pilot code ${code.split("").join(" ")}`}>{code}</span>
         <span className="chip">{status === "draft" ? "Draft: not open yet" : status === "open" ? "Open: students can join" : "Closed"}</span>
       </div>
       <div className="flex flex-wrap gap-2">

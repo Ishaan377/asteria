@@ -13,7 +13,7 @@ export function PilotResults({ title, runs }: { title: string; runs: (RunLite & 
   const diagPartly = runs.filter((r) => r.feedback?.diagnosis === "partly").length;
   const withFeedback = runs.filter((r) => r.feedback).length;
   const summary = [
-    `Pilot: ${title}. ${s.n} participants joined, ${s.completed} completed both quizzes.`,
+    `Pilot: ${title}. ${s.n} ${s.n === 1 ? "participant" : "participants"} joined, ${s.completed} completed both quizzes.`,
     s.completed ? `Average quiz score went from ${s.avgPre}% to ${s.avgPost}% (${s.avgChange >= 0 ? "+" : ""}${s.avgChange} points). ${s.improved} improved, ${s.same} stayed the same, ${s.worse} got worse.` : "",
     withFeedback ? `Asked whether the diagnosis was right: ${diagRight} yes, ${diagPartly} partly, ${withFeedback - diagRight - diagPartly} no.` : "",
     `Small, unblinded sample with no control group: quiz B came right after the session, so this shows short-term change, not proof of learning.`,
@@ -21,7 +21,7 @@ export function PilotResults({ title, runs }: { title: string; runs: (RunLite & 
 
   function download() {
     const url = URL.createObjectURL(new Blob([toCSV(runs)], { type: "text/csv" }));
-    const a = Object.assign(document.createElement("a"), { href: url, download: `backtrack-pilot-${title.replace(/\W+/g, "-").toLowerCase()}.csv` });
+    const a = Object.assign(document.createElement("a"), { href: url, download: `asteria-pilot-${title.replace(/\W+/g, "-").toLowerCase()}.csv` });
     a.click();
     URL.revokeObjectURL(url);
   }
@@ -31,7 +31,7 @@ export function PilotResults({ title, runs }: { title: string; runs: (RunLite & 
     <div className="grid gap-4">
       <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {[["Completed", `${s.completed} / ${s.n}`], ["Before", `${s.avgPre}%`], ["After", `${s.avgPost}%`], ["Change", `${s.avgChange >= 0 ? "+" : ""}${s.avgChange} pts`]].map(([k, v]) => (
-          <div key={k} className="card p-4"><dt className="text-sm text-muted font-semibold">{k}</dt><dd className="font-display text-2xl font-extrabold">{v}</dd></div>
+          <div key={k} className="card p-4"><dt className="text-sm text-muted font-semibold">{k}</dt><dd className="font-display text-2xl font-bold">{v}</dd></div>
         ))}
       </dl>
       <div className="overflow-x-auto card">
@@ -45,7 +45,7 @@ export function PilotResults({ title, runs }: { title: string; runs: (RunLite & 
                   <th scope="row" className="px-3 py-2 font-bold">{r.participant_label}</th>
                   <td className="px-3 py-2">{r.pre ? `${r.pre.correct}/${r.pre.total}` : "–"}</td>
                   <td className="px-3 py-2">{r.post ? `${r.post.correct}/${r.post.total}` : "–"}</td>
-                  <td className={`px-3 py-2 font-bold ${ch === null ? "" : ch > 0 ? "text-[#24603a]" : ch < 0 ? "text-[#8a2443]" : ""}`}>{ch === null ? "–" : ch > 0 ? `+${ch}` : ch}</td>
+                  <td className={`px-3 py-2 font-bold ${ch === null ? "" : ch > 0 ? "text-good" : ch < 0 ? "text-bad" : ""}`}>{ch === null ? "–" : ch > 0 ? `+${ch}` : ch}</td>
                   <td className="px-3 py-2">{r.root_name ?? "–"}</td>
                   <td className="px-3 py-2">{r.confident_misconceptions.join(", ") || "–"}</td>
                   <td className="px-3 py-2">{r.feedback?.diagnosis ?? "–"}</td>
@@ -58,7 +58,7 @@ export function PilotResults({ title, runs }: { title: string; runs: (RunLite & 
         </table>
       </div>
       <div className="card p-5 grid gap-3">
-        <h3 className="font-extrabold">Summary for the write-up</h3>
+        <h3 className="font-bold">Summary for the write-up</h3>
         <p>{summary}</p>
         <div className="flex flex-wrap gap-2">
           <button className="btn btn-soft btn-sm" onClick={async () => { await navigator.clipboard.writeText(summary); setCopied(true); }}><span className="icon-swap" aria-hidden><Copy size={16} className="pop-icon" data-off={copied || undefined} /><Check size={16} className="pop-icon" data-off={!copied || undefined} /></span> {copied ? "Copied" : "Copy summary"}</button>

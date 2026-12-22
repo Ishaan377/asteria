@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { createServerSupabase } from "@/lib/supabase/server";
 import type { ActionResult } from "@/lib/db/types";
 import type { EventKind } from "@/lib/planner";
+import { readScopes, type TestScope } from "@/lib/testmap";
 
 const KINDS: EventKind[] = ["exam", "quiz", "deadline"];
 
@@ -29,6 +30,28 @@ export async function createEvent(input: { title: string; kind: EventKind; start
 export async function deleteEvent(id: string, subjectId: string | null): Promise<ActionResult> {
   const supabase = await createServerSupabase();
   await supabase.from("events").delete().eq("id", id);
+  refresh(subjectId);
+  return {};
+}
+
+/** Remembers what's on a test, in the student's own profile settings. */
+export async function saveTestScope(eventId: string, subjectId: string, scope: TestScope): Promise<ActionResult> {
+  const text = String(scope?.text ?? "").trim().slice(0, 600);
+  const ids = Array.isArray(scope?.ids) ? scope.ids.filter((x) => typeof x === "string").slice(0, 80).map((x) => x.slice(0, 60)) : [];
+  if (!text || !ids.length) return { error: "Type at least one topic that's on your map." };
+  const supabase = await createServerSupabase();
+  const { data: auth } = await supabase.auth.getUser();
+  if (!auth.user) return { error: "Sign in again to save this." };
+  const [{ data: events }, { data: profile, error }] = await Promise.all([
+    supabase.from("events").select("id"),
+    supabase.from("profiles").select("settings").eq("id", auth.user.id).maybeSingle(),
+  ]);
+  const mine = new Set((events ?? []).map((e) => e.id as string));
+  if (error || !profile || !mine.has(eventId)) return { error: "Couldn't save that. Try again." };
+  // Deleted tests drop out here, so the settings never grow without end.
+  const kept = Object.fromEntries(Object.entries(readScopes(profile.settings)).filter(([id]) => mine.has(id)));
+  const { error: failed } = await supabase.from("profiles").update({ settings: { ...(profile.settings as object | null), tests: { ...kept, [eventId]: { text, ids } } } }).eq("id", auth.user.id);
+  if (failed) return { error: "Couldn't save that. Try again." };
   refresh(subjectId);
   return {};
 }

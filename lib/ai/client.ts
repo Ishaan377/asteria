@@ -34,6 +34,7 @@ export type GenerateRequest = { model: string; system: string; parts: AIPart[]; 
 export interface AIDeps {
   /** Models to try in order. Each has its own daily quota, so falling back multiplies the free allowance. */
   models: string[];
+  teachModel?: string;
   backup?: string;
   /** Throws `{ status: 429, daily: true }` when a model is out of its daily quota, `{ status: 503 | 429 }` when it's busy. */
   generate(req: GenerateRequest): Promise<ModelReply>;
@@ -77,9 +78,16 @@ function limitFor(guest: boolean) {
   return Number.isFinite(v) && v > 0 ? v : guest ? 50 : 150;
 }
 
+// A healthy model writes a question or a lesson in about five seconds and a map in ten. After `hedgeMs` of silence the
+// next model is asked as well; `attemptMs` is one model's limit and `capMs` the whole request's.
+const PATIENCE = {
+  small: { hedgeMs: 6_000, attemptMs: 40_000, capMs: 50_000 },
+  large: { hedgeMs: 16_000, attemptMs: 80_000, capMs: 100_000 },
+};
+
 // Start the clock at route entry. Leave 30 seconds for persistence and returning the response.
 export function aiBudget(signal?: AbortSignal, large = false, allowBackup = false) {
-  return { deadline: Date.now() + 270_000, attemptMs: large ? 60_000 : 40_000, signal, allowBackup };
+  return { deadline: Date.now() + 270_000, ...(large ? PATIENCE.large : PATIENCE.small), signal, allowBackup };
 }
 type Budget = ReturnType<typeof aiBudget>;
 
@@ -138,9 +146,13 @@ export async function callJSON<T>(opts: {
   parts: AIPart[];
   cacheKey?: string;
   cacheTtlH?: number;
+  /** Separate minimized input for Adaption. Never substitute the full notes prompt. */
+  teachPrompt?: string;
   budget?: Budget;
   report?: Report;
   repair?: (value: unknown) => unknown;
+  /** Told which model wrote the accepted answer, so a fallback is never mistaken for the first choice. */
+  served?: (model: string) => void;
 }): Promise<T> {
   const budget = opts.budget ?? aiBudget();
   remaining(budget);
@@ -159,6 +171,7 @@ export async function callJSON<T>(opts: {
 
   const models = [...d.models];
   if (d.backup && budget.allowBackup) models.splice(1, 0, d.backup);
+  if (opts.teachPrompt && d.teachModel) models.unshift(d.teachModel);
   const chain = models.filter((m) => (outOfQuota.get(m) ?? 0) <= Date.now());
   if (!chain.length) throw new AIError(models.length ? "quota" : "api");
   remaining(budget);
@@ -166,88 +179,141 @@ export async function callJSON<T>(opts: {
   if (used > limitFor(await d.store.isGuest(opts.userId))) throw new AIError("limit");
 
   const jsonSchema = forGemini(z.toJSONSchema(opts.schema, { target: "draft-7" }));
+  // Keep a provider outage from occupying the whole serverless function.
+  if (opts.budget) budget.deadline = Math.min(budget.deadline, Date.now() + budget.capMs);
   let correction = "";
   let phase: AIPhase = "generating";
   let failed = false;
   let transient: AIErrorCode = "busy";
-  // Keep a provider outage from occupying the whole serverless function.
-  if (opts.budget) budget.deadline = Math.min(budget.deadline, Date.now() + (budget.attemptMs > 40_000 ? 105_000 : 75_000));
-  let pending = readyFirst(chain);
-  // Two extra calls per operation, shared between corrections and retries across all models.
-  let extras = 2;
+  // Extra calls per operation, shared between corrections and retries across all models.
+  let extras = Math.max(2, chain.length - 2);
   const corrected = new Set<string>();
-  for (let round = 0; pending.length; round++) {
-    if (round > 0) {
-      if (!extras) break;
-      // Equal jitter, with a one-second cap on the first retry and two on the second.
-      const delay = Math.round(500 * 2 ** (round - 1) * (1 + Math.random()));
-      if (remaining(budget) <= delay) throw new AIError(transient);
-      try {
-        await d.sleep(delay, budget.signal);
-      } catch (e) {
-        remaining(budget);
-        throw e;
-      }
-      pending = readyFirst(pending);
-    }
+  // Stops whoever is still thinking once there is an answer, or once there can't be one.
+  const over = new AbortController();
+  const signal = budget.signal ? AbortSignal.any([budget.signal, over.signal]) : over.signal;
 
-    const retry: string[] = [];
-    for (const model of pending) {
-      if (round > 0 && !extras) throw new AIError(transient);
-      if (round > 0) extras--;
-      for (;;) {
-        const system = correction
-          ? `${opts.system}\n\nRegenerate the complete JSON response. Fix these validation errors:\n${correction}`
-          : opts.system;
-        let reply: ModelReply;
-        opts.report?.(model === d.backup ? "backup" : phase);
+  type Turn = { model: string; answer?: { data: T }; again?: boolean; error?: unknown };
+  /** One model's turn, with one correction if its answer breaks the format. */
+  const ask = async (model: string, waiting: string[]): Promise<Turn> => {
+    const teaching = model === d.teachModel;
+    for (;;) {
+      const system = correction
+        ? `${opts.system}\n\nRegenerate the complete JSON response. Fix these validation errors:\n${correction}`
+        : opts.system;
+      let reply: ModelReply;
+      opts.report?.(model === d.backup ? "backup" : phase);
+      try {
+        const parts = teaching ? [{ text: opts.teachPrompt! }] : opts.parts;
+        const attemptMs = teaching ? Math.min(12_000, budget.attemptMs) : budget.attemptMs;
+        reply = await generate(d, { ...budget, signal, attemptMs }, { model, system, parts, jsonSchema });
+      } catch (e) {
+        if (over.signal.aborted) return { model };
+        remaining(budget);
+        const problem = failure(model, e);
+        if (!testDeps) console.warn("AI attempt failed", { model, reason: problem });
+        phase = "fallback";
+        if (problem === "api") failed = true;
+        if (problem === "api" || problem === "quota") return { model };
+        transient = problem === "network" ? "api" : problem;
+        phase = problem === "timeout" ? "timeout" : problem === "rate" ? "rate" : "busy";
+        return { model, again: !teaching };
+      }
+
+      if (over.signal.aborted) return { model };
+      remaining(budget);
+      if (reply.blocked) throw new AIError("blocked");
+      coolingUntil.delete(model);
+      opts.report?.("checking");
+      let parsed: unknown;
+      try {
+        parsed = JSON.parse(reply.text ?? "");
+      } catch {
+        parsed = undefined;
+      }
+      let ok = opts.schema.safeParse(parsed);
+      if (!ok.success && opts.repair) {
+        const repaired = opts.schema.safeParse(opts.repair(parsed));
+        if (repaired.success) ok = repaired;
+        else console.warn("Map validation failed", parsed === undefined ? "invalid_json" :
+          ok.error.issues.slice(0, 4).map(i => ({ path: i.path.join("."), code: i.code })));
+      }
+      if (ok.success) return { model, answer: { data: ok.data } };
+      if (teaching && models.length > 1) {
+        phase = "fallback";
+        return { model };
+      }
+      correction = parsed === undefined ? "Return a complete, valid JSON object without markdown." : feedback(ok.error);
+      if (!testDeps) console.warn("AI response rejected", { model, reason: parsed === undefined ? "json" : "validation" });
+      phase = "correcting";
+      if (model === models[0] && d.backup && budget.allowBackup && waiting.includes(d.backup)) return { model };
+      if (!extras || corrected.has(model)) return { model };
+      corrected.add(model);
+      extras--;
+    }
+  };
+
+  /**
+   * Asks the models in order: the next one starts as soon as one fails. One that is only slow keeps thinking while the
+   * next starts beside it, and the first valid answer wins. Returns the models worth trying again if nobody had one.
+   */
+  const askAll = async (order: string[], retrying: boolean): Promise<{ won?: Turn; again: string[] }> => {
+    const waiting = [...order], again: string[] = [];
+    const thinking = new Map<string, Promise<Turn>>();
+    for (;;) {
+      if (waiting.length && retrying && !extras) again.push(...waiting.splice(0));
+      const model = waiting.shift();
+      if (model) {
+        if (retrying) extras--;
+        thinking.set(model, ask(model, waiting).catch((error: unknown) => ({ model, error })));
+      }
+      if (!thinking.size) return { again };
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      const turns: Promise<Turn | null>[] = [...thinking.values()];
+      if (waiting.length) turns.push(new Promise((silent) => { timer = setTimeout(silent, budget.hedgeMs, null); }));
+      const turn = await Promise.race(turns);
+      clearTimeout(timer);
+      if (!turn) {
+        phase = "slow";
+        continue;
+      }
+      thinking.delete(turn.model);
+      if (turn.error) throw turn.error;
+      if (turn.answer) {
+        // The ones it overtook go to the back of the queue for a minute.
+        for (const m of thinking.keys()) coolingUntil.set(m, Math.max(coolingUntil.get(m) ?? 0, Date.now() + 60_000));
+        return { won: turn, again };
+      }
+      if (turn.again) again.push(turn.model);
+    }
+  };
+
+  let pending = readyFirst(chain);
+  try {
+    for (let round = 0; pending.length; round++) {
+      if (round > 0) {
+        if (!extras) break;
+        // Equal jitter, with a one-second cap on the first retry and two on the second.
+        const delay = Math.round(500 * 2 ** (round - 1) * (1 + Math.random()));
+        if (remaining(budget) <= delay) throw new AIError(transient);
         try {
-          reply = await generate(d, budget, { model, system, parts: opts.parts, jsonSchema });
+          await d.sleep(delay, budget.signal);
         } catch (e) {
           remaining(budget);
-          const problem = failure(model, e);
-          if (!testDeps) console.warn("AI attempt failed", { model, reason: problem });
-          phase = "fallback";
-          if (problem === "api") failed = true;
-          else if (problem !== "quota") {
-            transient = problem === "network" ? "api" : problem;
-            phase = problem === "timeout" ? "timeout" : problem === "rate" ? "rate" : "busy";
-            retry.push(model);
-          }
-          break; // Try the next available model before waiting on a busy one.
+          throw e;
         }
-
-        remaining(budget);
-        if (reply.blocked) throw new AIError("blocked");
-        coolingUntil.delete(model);
-        opts.report?.("checking");
-        let parsed: unknown;
-        try {
-          parsed = JSON.parse(reply.text ?? "");
-        } catch {
-          parsed = undefined;
-        }
-        let ok = opts.schema.safeParse(parsed);
-        if (!ok.success && opts.repair) {
-          const repaired = opts.schema.safeParse(opts.repair(parsed));
-          if (repaired.success) ok = repaired;
-          else console.warn("Map validation failed", parsed === undefined ? "invalid_json" :
-            ok.error.issues.slice(0, 4).map(i => ({ path: i.path.join("."), code: i.code })));
-        }
-        if (ok.success) {
-          if (opts.cacheKey) await d.store.cacheSet(opts.cacheKey, ok.data, opts.cacheTtlH ?? 24 * 7);
-          return ok.data;
-        }
-        correction = parsed === undefined ? "Return a complete, valid JSON object without markdown." : feedback(ok.error);
-        if (!testDeps) console.warn("AI response rejected", { model, reason: parsed === undefined ? "json" : "validation" });
-        phase = "correcting";
-        if (model === models[0] && d.backup && budget.allowBackup && pending.includes(d.backup)) break;
-        if (!extras || corrected.has(model)) break;
-        corrected.add(model);
-        extras--;
+        pending = readyFirst(pending);
       }
+      const { won, again } = await askAll(pending, round > 0);
+      if (won?.answer) {
+        over.abort();
+        if (opts.cacheKey) await d.store.cacheSet(opts.cacheKey, won.answer.data, opts.cacheTtlH ?? 24 * 7);
+        opts.served?.(won.model);
+        return won.answer.data;
+      }
+      pending = again;
     }
-    pending = retry;
+  } finally {
+    over.abort();
   }
   if (pending.length) throw new AIError(transient);
   if (correction) throw new AIError("invalid");

@@ -4,8 +4,10 @@ import { z } from "zod";
 import { getSessionUser } from "@/lib/auth";
 import { aiBudget, aiErrorResponse, callJSON } from "@/lib/ai/client";
 import { loadNodeContext } from "@/lib/ai/context";
+import { providerName } from "@/lib/ai/provider";
 import { TeachReplySchema, reportForNotes } from "@/lib/ai/schemas";
 import { TEACH_REPLY_SYSTEM, TEACH_REPORT_SYSTEM, teachUserText } from "@/lib/ai/prompts/teachback";
+import { moodOf } from "@/lib/mood";
 import { trimTurns } from "@/lib/teachback";
 
 export const maxDuration = 300;
@@ -17,7 +19,7 @@ const Body = z.object({
 });
 
 export async function POST(req: Request) {
-  const budget = aiBudget(req.signal, false, req.headers.get("x-backtrack-backup") === "yes");
+  const budget = aiBudget(req.signal, false, req.headers.get("x-asteria-backup") === "yes");
   const user = await getSessionUser();
   if (!user) return NextResponse.json({ error: "Sign in first." }, { status: 401 });
   const parsed = Body.safeParse(await req.json().catch(() => null));
@@ -28,13 +30,19 @@ export async function POST(req: Request) {
   if (!ctx) return NextResponse.json({ error: "Concept not found." }, { status: 404 });
 
   return aiResponse(req, user.id, parsed.data, async (notify) => {
+    let via: string | null = null;
     try {
       if (parsed.data.finish) {
         const report = await callJSON({ budget, report: notify, userId: user.id, schema: reportForNotes(ctx.pageText), system: TEACH_REPORT_SYSTEM, parts: [{ text: teachUserText(ctx, turns) }] });
         return NextResponse.json({ report });
       }
-      const out = await callJSON({ budget, report: notify, userId: user.id, schema: TeachReplySchema, system: TEACH_REPLY_SYSTEM, parts: [{ text: teachUserText(ctx, turns) }] });
-      return NextResponse.json({ reply: out.reply });
+      const out = await callJSON({
+        budget, report: notify, userId: user.id, schema: TeachReplySchema, system: TEACH_REPLY_SYSTEM,
+        teachPrompt: teachUserText({ ...ctx, pageText: "" }, turns),
+        parts: [{ text: teachUserText(ctx, turns) }],
+        served: (model) => { via = providerName(model); },
+      });
+      return NextResponse.json({ reply: out.reply, mood: out.mood ?? moodOf(out.reply), via });
     } catch (e) {
       const { body, status } = aiErrorResponse(e);
       return NextResponse.json(body, { status });

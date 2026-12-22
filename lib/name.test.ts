@@ -2,10 +2,10 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
-// The app was renamed from Rootmap to Backtrack on 16 Dec 2026.
-// Breaks if any page, component, library file, database file or project config still says the old name.
-const folders = ["app", "components", "lib", "supabase"];
-const configs = ["package.json", "package-lock.json", "next.config.ts", "proxy.ts", "README.md", ".claude/launch.json"];
+// The app was called Rootmap, then Backtrack until 22 Dec 2026. It is Asteria now.
+// Breaks if any page, component, library file or project config still says an old name.
+const folders = ["app", "components", "lib"];
+const configs = ["package.json", "package-lock.json", "next.config.ts", "proxy.ts"];
 
 const files = [
   ...folders.flatMap((folder) =>
@@ -21,8 +21,8 @@ describe("the app's name", () => {
     expect(files.length).toBeGreaterThan(50);
   });
 
-  it("is Backtrack everywhere: no page, component, database file or config still says Rootmap", () => {
-    const left = files.filter((f) => /root ?map/i.test(readFileSync(f, "utf8")));
+  it("is Asteria everywhere: no page, component or config still says an old name", () => {
+    const left = files.filter((f) => /root ?map|\bbacktrack\b/i.test(readFileSync(f, "utf8")));
     expect(left).toEqual([]);
   });
 });

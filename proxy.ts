@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { sessionCookie } from "@/lib/supabase/env";
 
 /**
  * Refreshes the Supabase session cookie on every request and keeps signed-out
@@ -8,10 +9,15 @@ import { NextResponse, type NextRequest } from "next/server";
 export async function proxy(request: NextRequest) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !anon) return NextResponse.next({ request });
+  if (!url || !anon) {
+    // No database: there is nothing behind these pages, so say so at the sign-in page instead of failing on them.
+    if (/^\/(app|pilot)(\/|$)/.test(request.nextUrl.pathname)) return NextResponse.redirect(new URL("/login", request.url));
+    return NextResponse.next({ request });
+  }
 
   let response = NextResponse.next({ request });
   const supabase = createServerClient(url, anon, {
+    cookieOptions: sessionCookie,
     cookies: {
       getAll: () => request.cookies.getAll(),
       setAll: (toSet) => {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { calc, chain } from "@/lib/graph/fixtures";
 import type { Graph } from "@/lib/graph/types";
-import { findRoot, nextStep, outcome, recordAnswer, startRun, type Answer, type RCState } from "./engine";
+import { findRoot, nextStep, outcome, recordAnswer, startRun, upNext, type Answer, type RCState } from "./engine";
 
 const wrong: Answer = { grade: "wrong", confidence: "unsure", repeatMisconception: false };
 const right: Answer = { grade: "correct", confidence: "sure", repeatMisconception: false };
@@ -17,6 +17,25 @@ function play(graph: Graph, s: RCState, pick: (id: string, followUp: boolean) =>
   }
   return { s, asked };
 }
+
+describe("upNext", () => {
+  it("names the concept that wrong answers lead to, before the question is answered", () => {
+    let s = startRun(calc, "chainRule");
+    const guessed: (string | null)[] = [], asked: string[] = [];
+    for (let step = nextStep(s); step; step = nextStep(s)) {
+      if (!step.followUp) {
+        guessed.push(upNext(s, calc));
+        asked.push(step.nodeId);
+      } else expect(upNext(s, calc)).toBe(guessed.at(-1)); // the same answer half-way through
+      s = recordAnswer(s, calc, step.nodeId, wrong);
+    }
+    expect(asked.length).toBeGreaterThan(2);
+    expect(guessed).toEqual([...asked.slice(1), null]);
+  });
+  it("has nothing to offer once the diagnosis is over", () => {
+    expect(upNext(play(calc, startRun(calc, "chainRule"), () => right).s, calc)).toBeNull();
+  });
+});
 
 describe("a retest that checks a concept first", () => {
   // Breaks if checkFirst is ignored: after failed lesson checks, the retest went straight to the target, and one

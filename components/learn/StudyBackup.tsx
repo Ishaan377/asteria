@@ -30,7 +30,7 @@ export function StudyBackup({ mapId, nodeId, mode }: { mapId: string; nodeId: st
       })}>{pending ? "Loading saved concept…" : "Practise from my map without AI"}</button>}
       {failed && <p>Couldn’t load your saved map. Check your connection.</p>}
       {card && <section className="grid gap-3 rounded-xl bg-paper-2 p-4">
-        <h3 className="font-bold">{card.name} · Self-check</h3>
+        <h3 className="font-bold">Self-check: {card.name}</h3>
         <p>{mode === "flaw" && !other ? prompts.review : prompts[mode]}</p>
         {mode === "flaw" && other && <>
           {[card.summary, other.summary].sort().map(text =>
@@ -40,9 +40,9 @@ export function StudyBackup({ mapId, nodeId, mode }: { mapId: string; nodeId: st
         <details open={mode === "lesson" || mode === "teachback"}>
           <summary className="font-semibold cursor-pointer">Map definition</summary>
           <p>{card.summary}</p>
-          {!!card.pages.length && <p className="text-sm">Notes · p. {card.pages.join(", ")}</p>}
+          {!!card.pages.length && <p className="text-sm">Notes, p. {card.pages.join(", ")}</p>}
         </details>
-        {card.basics.map(b => <details key={b.name}><summary className="cursor-pointer">Foundation · {b.name}</summary>{b.summary}</details>)}
+        {card.basics.map(b => <details key={b.name}><summary className="cursor-pointer">Foundation: {b.name}</summary>{b.summary}</details>)}
         <p className="text-sm">Practice only. This won’t change mastery or revision dates.</p>
       </section>}
       {mode !== "teachback" && <BackupChoice />}

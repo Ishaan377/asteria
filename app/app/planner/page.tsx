@@ -18,7 +18,7 @@ export default async function PlannerPage() {
   return (
     <>
       <PageHeader title="Planner" sub="Exam dates, quizzes and what to do next, in one place." />
-      <div className="px-5 md:px-10">
+      <div className="px-4 sm:px-6 lg:px-8">
         <PlannerView subjects={subjects ?? []} events={(events ?? []) as EventRow[]} todos={(todos ?? []) as TodoRow[]} />
       </div>
     </>

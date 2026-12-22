@@ -1,37 +1,45 @@
 @import "tailwindcss";
 
-/* Backtrack: field notebook on beige. Near-black ink, mint for the one action, indigo for emphasis. The only dark surface is the map window. */
+/* Asteria. Two rules: night is where you look (the map), daylight is where you work (everything else);
+   and progress is always ticks, one per concept. Periwinkle is the one action, mint means understood. */
 :root {
-  --plum: #2a2330;
-  --plum-deep: #201a25;
-  --night: #1d1820;
-  --ink: #231c24;
-  --ink-2: #4c4048;
-  --sand: #e7d9bf;
-  --muted: #5c5055;
-  --paper: #efe5d3;
-  --paper-2: #e5d8c1;
-  --card: #f6eddd;
-  --line: #d5c5a8;
-  --mint: #6fe3b4;
-  --mint-dark: #2f9c72;
-  --indigo: #4349b8;
-  --indigo-soft: #a3a8f5;
-  /* mastery: never alarm-red; "understood" is grass green so it never reads as the mint button */
-  --m-untested: #9a8f9c;
-  --m-green: #6cbf57;
-  --m-amber: #e0a434;
-  --m-gap: #c0435f;
-  --shadow: #2a1f1a33;
-  --display: "Bricolage Grotesque Variable", "Noto Sans Devanagari Variable", sans-serif;
-  --body: "Manrope Variable", "Noto Sans Devanagari Variable", sans-serif;
+  --night: #0d1130;
+  --dusk: #151a45;
+  --ink: #151a3d;
+  --ink-2: #3c4270;
+  --sand: #e9ebfa;
+  --muted: #585e89;
+  --paper: #f3f4fc;
+  --paper-2: #e6e8f7;
+  --card: #ffffff;
+  --line: #d3d7ee;
+  --mint: #63e6be;
+  --mint-dark: #0b7558;
+  --indigo: #5157e6;
+  --indigo-soft: #8087f5;
+  --good: #0b7558;
+  --bad: #a3265a;
+  /* mastery: never alarm-red. Mint is only ever "understood", so it never reads as a button. */
+  --m-untested: #9aa0c4;
+  --m-green: #1fae86;
+  --m-amber: #e9a93a;
+  --m-gap: #d6457f;
+  /* the same states as small signs on paper: dark enough to pass 3:1 */
+  --g-untested: #6a7099;
+  --g-green: #0b7a5c;
+  --g-amber: #935d00;
+  --g-gap: #ad2a62;
+  --shadow: #0d113026;
+  --display: "Funnel Display Variable", "Noto Sans Devanagari Variable", sans-serif;
+  --body: "Funnel Sans Variable", "Noto Sans Devanagari Variable", sans-serif;
   --swift: cubic-bezier(0.23, 1, 0.32, 1);
   --radius: 18px;
 }
 
 @theme inline {
-  --color-plum: var(--plum);
-  --color-plum-deep: var(--plum-deep);
+  --color-dusk: var(--dusk);
+  --color-good: var(--good);
+  --color-bad: var(--bad);
   --color-night: var(--night);
   --color-ink: var(--ink);
   --color-ink-2: var(--ink-2);
@@ -75,18 +83,19 @@ html[data-font="dyslexia"] :is(h1, h2, h3, h4, button, input, textarea) {
 }
 :lang(hi) { line-height: 1.75; letter-spacing: 0 !important; }
 
-h1, h2, h3 { font-family: var(--display); letter-spacing: -0.03em; line-height: 1.05; }
-:focus-visible { outline: 3px solid #5b61f0; outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3 { font-family: var(--display); letter-spacing: -0.025em; line-height: 1.08; text-wrap: balance; }
+::selection { background: #aab0ff80; }
+:focus-visible { outline: 3px solid var(--indigo); outline-offset: 3px; border-radius: 6px; }
 }
 
 @layer components {
 .skip-link {
   position: fixed; left: 12px; top: -80px; z-index: 100; padding: 12px 18px;
-  background: var(--mint); color: var(--ink); border-radius: 40px; font-weight: 800;
+  background: var(--indigo); color: #fff; border-radius: 12px; font-weight: 700;
 }
 .skip-link:focus { top: 12px; }
 
-/* Pill buttons: one .btn-primary per screen. */
+/* One .btn-primary per screen. On the night surfaces it turns pale, so it is still the brightest thing there. */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 9px;
   min-height: 48px; padding: 0 20px; border-radius: 12px; font-weight: 700;
@@ -99,15 +108,24 @@ h1, h2, h3 { font-family: var(--display); letter-spacing: -0.03em; line-height: 
 :where(button:not(.btn):enabled) { cursor: pointer; transition: scale .16s var(--swift), background-color .16s ease, color .16s ease; }
 :where(button:not(.btn):enabled:active) { scale: .97; }
 .btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
-.btn-primary { background: var(--mint); color: #0d3a28; }
-.btn-ghost { background: transparent; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; }
-.btn-ghost-dark { background: transparent; color: var(--paper); box-shadow: inset 0 0 0 1.5px #ffffff55; }
+.btn-primary { background: var(--indigo); color: #fff; }
+.on-night .btn-primary { background: #c3c8ff; color: var(--night); }
+/* A white card lying on the night keeps its daylight buttons. */
+.on-night .daylight { color: var(--ink); }
+.on-night .daylight .btn-primary { background: var(--indigo); color: #fff; }
+.on-night .daylight :focus-visible { outline-color: var(--indigo); }
+.on-night { color: #fff; }
+.on-night :focus-visible { outline-color: #fff; }
+.btn-ghost { background: transparent; color: inherit; box-shadow: inset 0 0 0 1.5px var(--line); }
+.on-night .btn-ghost { box-shadow: inset 0 0 0 1.5px #aab0ff59; }
 .btn-soft { background: var(--paper-2); color: var(--ink); }
 .btn-sm { min-height: 44px; padding: 0 16px; font-size: .92rem; }
 @media (hover: hover) and (pointer: fine) {
-  .btn-primary:hover { background: #98ecca; }
-  .btn-ghost:hover { background: #22132712; }
-  .btn-ghost-dark:hover { background: #ffffff1f; }
+  .btn-primary:hover { background: #4047cf; }
+  .on-night .btn-primary:hover { background: #e1e4ff; }
+  .on-night .daylight .btn-primary:hover { background: #4047cf; }
+  .btn-ghost:hover { background: #5157e612; }
+  .on-night .btn-ghost:hover { background: #ffffff14; }
   .btn-soft:hover { background: var(--line); }
 }
 
@@ -115,58 +133,72 @@ h1, h2, h3 { font-family: var(--display); letter-spacing: -0.03em; line-height: 
   width: 100%; min-height: 48px; padding: 10px 16px; border-radius: 14px;
   background: var(--card); border: 1.5px solid var(--line); color: var(--ink);
 }
-.field:focus { border-color: var(--plum); outline: none; box-shadow: 0 0 0 3px #5b61f055; }
+.field:focus { border-color: var(--indigo); outline: none; box-shadow: 0 0 0 3px #5157e640; }
 textarea.field { min-height: 110px; resize: vertical; }
 
 .card {
   background: var(--card); border-radius: var(--radius);
-  box-shadow: 0 1px 2px #2a1f1a0f, 0 0 0 1px #231c2414;
+  box-shadow: 0 0 0 1px var(--line);
 }
 
-/* Taped print card (hand-made detail) */
-.print-card { position: relative; background: #f8f0e0; border-radius: 6px; box-shadow: 0 15px 35px var(--shadow); }
-.print-card::after {
-  content: ""; position: absolute; width: 32%; height: 22px; top: -11px; left: 34%;
-  background: #b9bdf3d9; transform: rotate(-4deg);
-  clip-path: polygon(1% 0,100% 0,98% 18%,100% 34%,98% 54%,100% 74%,98% 87%,99% 100%,0 100%,2% 81%,0 64%,2% 50%,0 32%,2% 19%);
+/* A plate: the one result that matters on a screen, with a graduated edge like a chart's. */
+.print-card { position: relative; background: var(--card); border-radius: var(--radius); box-shadow: 0 0 0 1px var(--line), 0 18px 40px -18px var(--shadow); }
+.print-card::after, .neatline::after {
+  content: ""; position: absolute; inset: 0 22px auto; height: 7px; pointer-events: none;
+  background: repeating-linear-gradient(90deg, #5157e673 0 1px, transparent 1px 10px); mask: linear-gradient(90deg, transparent, #000 60px calc(100% - 60px), transparent);
 }
 
 .chip {
   display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 8px;
   font-size: .82rem; font-weight: 700; background: var(--paper-2); color: var(--ink);
 }
+/* The learning screens share one centred column, header and all. */
+.learn-x { padding-inline: max(20px, calc((100% - 72rem) / 2)); }
+@media (min-width: 768px) { .learn-x { padding-inline: max(40px, calc((100% - 72rem) / 2)); } }
+/* One tick per concept. Height and colour both say the state. */
+.ticks { display: flex; align-items: flex-end; gap: clamp(2px, .9%, 7px); height: var(--tick, 26px); }
+.ticks > span { flex: 1 1 0; max-width: 6px; min-width: 1.5px; border-radius: 2px; height: 26%; background: #6a709980; }
+.ticks > [data-s="green"] { height: 100%; background: var(--m-green); }
+.ticks > [data-s="amber"] { height: 66%; background: var(--m-amber); }
+.ticks > [data-s="gap"] { height: 44%; background: var(--m-gap); }
+.on-night .ticks > span { background: #aab4e666; }
+.on-night .ticks > [data-s="green"] { background: #63e6be; }
+.on-night .ticks > [data-s="amber"] { background: #ffc35a; }
+.on-night .ticks > [data-s="gap"] { background: #ff7da8; }
 .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
 
 /* Native dialog */
 dialog.sheet {
   margin: auto; border: 0; padding: 0; border-radius: 22px; background: var(--card); color: var(--ink);
   width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 24px);
-  box-shadow: 0 30px 80px #1a0b2266;
+  box-shadow: 0 30px 80px #0d113066;
 }
-dialog.sheet::backdrop { background: #170b1eb3; backdrop-filter: blur(3px); }
+dialog.sheet::backdrop { background: #0d1130a6; backdrop-filter: blur(3px); }
+/* On a phone the menu rises from the edge the thumb is already on. */
+@media (max-width: 1023px) { dialog.sheet-foot { margin-bottom: max(12px, env(safe-area-inset-bottom)); } }
 
 /* Interaction details: hold to confirm, switches, sliding tabs, icon swaps, build bar, magnetic button.
    Movement lives in the no-preference media block further down, so reduced motion turns it off. */
 .hold-btn { position: relative; overflow: hidden; isolation: isolate; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .hold-fill {
   position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: #1a0b2238;
+  background: #0d113038;
   clip-path: inset(0 100% 0 0); transition: clip-path .2s var(--swift);
 }
 .hold-btn[data-holding] .hold-fill { clip-path: inset(0); transition: clip-path var(--hold-ms, 1500ms) linear; }
 
 .switch {
   appearance: none; -webkit-appearance: none; position: relative; flex: none; margin: 0;
-  width: 48px; height: 28px; border-radius: 999px; background: #8a7d70; cursor: pointer;
+  width: 48px; height: 28px; border-radius: 999px; background: #7c82a8; cursor: pointer;
   transition: background-color .2s ease;
 }
 .switch::before {
   content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 999px;
-  background: #fff; box-shadow: 0 1px 2px #2a1f1a40; transition: transform .26s var(--swift);
+  background: #fff; box-shadow: 0 1px 2px #0d113040; transition: transform .26s var(--swift);
 }
-.switch:checked { background: #23845f; }
+.switch:checked { background: var(--indigo); }
 .switch:checked::before { transform: translateX(20px); }
-.switch:focus-visible { outline: 3px solid #5b61f0; outline-offset: 2px; }
+.switch:focus-visible { outline: 3px solid var(--indigo); outline-offset: 2px; }
 
 .seg { position: relative; isolation: isolate; }
 .seg-ind { position: absolute; top: 4px; bottom: 4px; left: 0; right: 100%; z-index: -1; border-radius: 8px; opacity: 0; pointer-events: none; }
@@ -178,20 +210,15 @@ dialog.sheet::backdrop { background: #170b1eb3; backdrop-filter: blur(3px); }
 [aria-pressed="false"] > .pop-icon, .pop-icon[data-off] { opacity: 0; transform: scale(.25); filter: blur(4px); }
 .icon-swap { display: inline-grid; place-items: center; }
 .icon-swap > * { grid-area: 1 / 1; }
-
-
-.magnetic { transform: translate(var(--mx, 0px), var(--my, 0px)); transition: background-color .15s ease, transform .26s var(--swift); }
-.magnetic:active { transform: translate(var(--mx, 0px), var(--my, 0px)) scale(.97); }
-.magnetic-label { display: inline-flex; align-items: center; gap: inherit; transform: translate(var(--lx, 0px), var(--ly, 0px)); transition: transform .26s var(--swift); }
 }
 
 /* Mastered moment: end state is the static style; the animations only play the way in. */
 .mm-node { fill: var(--m-green); }
-.mm-dep { fill: var(--mint); stroke: var(--plum); stroke-width: 2; }
+.mm-dep { fill: var(--mint); stroke: var(--night); stroke-width: 2; }
 .mm-ring { opacity: 0; }
 .mm-line { stroke-dasharray: 1; stroke-dashoffset: 0; }
 .mm-tick { stroke-dasharray: 1; stroke-dashoffset: 0; }
-.journey-now { box-shadow: 0 0 0 3px #6fe3b433; }
+.journey-now { box-shadow: 0 0 0 3px #5157e633; }
 @media (prefers-reduced-motion: no-preference) {
   .mm-node { transform-box: fill-box; transform-origin: center; animation: mm-pop .7s var(--swift) .2s backwards, mm-turn .5s ease .2s backwards; }
   .mm-ring { transform-box: fill-box; transform-origin: center; animation: mm-ripple 1.1s ease-out .45s; }
@@ -205,12 +232,13 @@ dialog.sheet::backdrop { background: #170b1eb3; backdrop-filter: blur(3px); }
   @keyframes mm-draw { from { stroke-dashoffset: 1; } }
   @keyframes mm-light { from { fill: var(--m-untested); transform: scale(.7); } 60% { transform: scale(1.2); } }
 }
-@media (prefers-reduced-motion: no-preference) and (max-width: 1279px) {
-  .sheet-up { animation: sheet-up .38s var(--swift); }
-  @keyframes sheet-up { from { transform: translateY(100%); } to { transform: none; } }
-}
 @media (prefers-reduced-motion: no-preference) {
   dialog.sheet[open] { animation: pop .32s var(--swift); }
+  @media (max-width: 1023px) { dialog.sheet-foot[open] { animation: from-foot .38s var(--swift); } }
+  @keyframes from-foot { from { transform: translateY(calc(100% + 24px)); } }
+  /* Saved: one small beat, so it is felt as well as read. */
+  .pulse-ok { animation: pulse-ok .4s var(--swift); }
+  @keyframes pulse-ok { 40% { scale: 1.055; } }
   @keyframes pop { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
 
   /* Stage the focus: the page behind a dialog fades back instead of snapping dark. */
@@ -252,9 +280,6 @@ dialog.sheet::backdrop { background: #170b1eb3; backdrop-filter: blur(3px); }
   @keyframes breathe { to { opacity: .16; } }
   @keyframes breathe-map { from { opacity: .4; } to { opacity: .85; } }
 }
-@media (min-width: 1280px) and (prefers-reduced-motion: no-preference) {
-  .sheet-up { animation: panel-enter 220ms var(--swift); }
-}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-delay: 0s !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
@@ -270,80 +295,308 @@ html[data-motion="reduce"] :is(.btn,button):active { scale: 1 !important; transf
 }
 html[data-motion="reduce"] .hold-btn[data-holding] .hold-fill { transition-duration: var(--hold-ms, 1500ms) !important; }
 
-/* 3D map tooltips (react-force-graph), in the house palette */
-.float-tooltip-kap, .scene-tooltip {
-  background: var(--ink) !important; color: var(--paper) !important; border-radius: 10px !important;
-  padding: 8px 12px !important; font: 500 13px/1.45 var(--body) !important; max-width: 260px; box-shadow: 0 8px 24px #2a1f1a40;
+@layer components {
+/* The constellation. Names are HTML over the canvas, so they stay crisp and readable at any zoom; each one is a real
+   button centred on its star. The engine sets position, `data-state` and `data-off`; style the rest only. */
+.sky { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--night); user-select: none; -webkit-user-select: none; container-type: inline-size; }
+.sky-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .3s ease; }
+.sky[data-painted] .sky-canvas { opacity: 1; }
+.sky-names { position: absolute; inset: 0; pointer-events: none; }
+.star-name { position: absolute; left: 0; top: 0; width: 44px; height: 44px; border-radius: 50%; background: none; border: 0; padding: 0; outline: none; }
+.star-name[hidden] { display: none; }
+.star-text {
+  position: absolute; left: 0; top: 0; width: max-content; max-width: 9.4em; text-align: center; overflow-wrap: anywhere;
+  font: 650 12px/1.18 var(--body); color: #dfe5fb; text-shadow: 0 0 3px #080a1c, 0 1px 3px #080a1c, 0 0 10px #080a1c;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden;
+  transition: opacity .18s ease, color .18s ease;
+}
+/* Would cover another name or star. Point at it, focus it or open it to see it. */
+.star-text[data-off] { opacity: 0; transition-duration: .1s; }
+/* Off the highlighted path: quieter, still above 4.5:1 on the sky. */
+.star-name[data-state="dim"] .star-text { color: #8e97bd; }
+.star-name[data-state="path"] .star-text { color: #b6fbe2; font-weight: 750; }
+.star-name[data-state="active"] .star-text { color: #fff; font-weight: 800; max-width: 14em; -webkit-line-clamp: 4; line-clamp: 4; }
+.star-name[data-state="centre"] .star-text { color: #fff; font: 700 17px/1.12 var(--display); max-width: 15em; }
+.star-name[data-state="planet"] .star-text { color: #eef1ff; }
+.star-name:focus-visible { box-shadow: 0 0 0 2px #0a0d22, 0 0 0 4px #fff; }
+.orbit-name { position: absolute; left: 0; top: 0; font: 700 12px/1.2 var(--body); color: #aab4e6; text-shadow: 0 0 4px #080a1c, 0 0 8px #080a1c; white-space: nowrap; }
+.orbit-name[hidden] { display: none; }
+@container (min-width: 640px) { .star-text { font-size: 13px; } .star-name[data-state="centre"] .star-text { font-size: 21px; } .orbit-name { font-size: 13px; } }
+@container (min-width: 1000px) { .star-text { font-size: 14px; } }
+/* Controls that sit on the sky */
+.sky-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; min-height: 44px; padding: 0 14px; border-radius: 12px; background: #161a3cf2; color: #eef1ff; font-weight: 700; font-size: 14px; box-shadow: inset 0 0 0 1px #aab4e638; transition: background-color .15s ease, scale .16s var(--swift); }
+@media (hover: hover) { .sky-btn:hover { background: #242a5a; } }
+.sky-btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+/* The list that replaces the sky brings its own card. */
+.bg-night:has([data-map-list]) { background: transparent; }
+.tool-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; color: var(--ink-2); }
+@media (hover: hover) { .tool-icon:hover:not(:disabled) { background: var(--paper-2); color: var(--ink); } }
+.tool-icon[aria-pressed="true"] { background: var(--paper-2); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.tool-icon:disabled { opacity: .4; }
+/* The sidebar: rows of stars drift behind it (StarRows), and the open tab is the stars under it, lit. This box only marks the
+   place, so it has no colour of its own. It slides between links, and the light follows it. */
+.side { background: #090c24; scrollbar-width: none; }
+.glide::before { content: ""; position: absolute; z-index: 0; inset: 0 0 auto; height: 44px; opacity: 0; transform: translateY(var(--y, 0)); }
+.glide[data-on]::before { opacity: 1; }
+.glide[data-ready]::before { transition: transform .46s var(--swift), opacity .2s ease; }
+.glide > a { position: relative; }
+.side a:not(.btn) { text-shadow: 0 0 5px #090c24, 0 0 2px #090c24; }
+.side [aria-hidden] { text-shadow: none; }
+/* Glass: the stars go on drifting behind it, out of focus. */
+.side .btn-ghost, .side .chip { background: #2a328a2e; border: 1px solid #aab0ff40; -webkit-backdrop-filter: blur(1.7px) brightness(1.35); backdrop-filter: blur(1.7px) brightness(1.35); }
+
+/* Search on the sky: a button until it is wanted. It opens by uncovering itself, so nothing around it moves. */
+.sky-search { position: relative; width: min(300px, calc(100vw - 150px)); height: 44px; clip-path: inset(0 calc(100% - 44px) 0 0 round 12px); transition: clip-path .32s var(--swift); }
+.sky-search:focus-within, .sky-search[data-open] { clip-path: inset(0 round 12px); }
+.sky-search label { position: absolute; inset: 0 auto 0 0; width: 44px; display: grid; place-items: center; color: #eef1ff; cursor: pointer; }
+.sky-search input { width: 100%; height: 100%; padding: 0 14px 0 44px; border-radius: 12px; border: 0; background: #161a3c; color: #fff; font-weight: 600; outline: none; box-shadow: inset 0 0 0 1px #aab4e638; }
+.sky-search input:focus { box-shadow: inset 0 0 0 2px #c3c8ff; }
+.sky-search input::placeholder { color: #aab4e6; }
+.map-full {
+  position: fixed; inset: 0; z-index: 80; width: 100%; display: grid; gap: 10px; grid-template-rows: minmax(0, 1fr); overflow: hidden; background: var(--paper);
+  padding: max(10px, env(safe-area-inset-top)) 12px max(10px, env(safe-area-inset-bottom));
+}
+
+/* The flight between concepts. It only covers the page: links still do the navigating. */
+.travel { position: fixed; inset: 0; z-index: 200; overflow: hidden; background: var(--night); color: #fff; opacity: 1; transition: opacity 240ms ease; touch-action: none; }
+.travel[data-phase="leaving"] { opacity: 0; pointer-events: none; }
+.travel::after { content: ""; position: absolute; inset: auto 0 0; height: 46%; background: radial-gradient(120% 100% at 0% 100%, #080a1ce0 0%, #080a1c99 34%, transparent 68%); pointer-events: none; }
+.travel-caption { z-index: 1; position: absolute; left: max(20px, env(safe-area-inset-left)); right: 20px; bottom: max(28px, env(safe-area-inset-bottom)); padding-right: 96px; text-shadow: 0 1px 14px #070918, 0 0 34px #070918; pointer-events: none; }
+.travel-skip { z-index: 1; position: absolute; right: max(16px, env(safe-area-inset-right)); bottom: max(24px, env(safe-area-inset-bottom)); }
+/* Same concept, or no route on the map: say where they're going without covering the page. */
+.travel-note { position: fixed; z-index: 190; left: 50%; top: max(16px, env(safe-area-inset-top)); translate: -50% 0; display: flex; align-items: center; gap: 12px; width: max-content; max-width: min(92vw, 420px); padding: 10px 18px 10px 12px; border-radius: 14px; background: var(--night); color: #fff; box-shadow: 0 12px 34px #0c0f2855; pointer-events: none; }
+.travel-star { width: 34px; height: 34px; flex: none; border-radius: 50%; background: radial-gradient(circle, #fff 0 11%, #9ff8d8 13% 17%, #6fe3b440 20%, transparent 62%); }
+@media (min-width: 768px) { .travel-caption { left: 48px; bottom: 44px; } .travel-skip { right: 40px; bottom: 44px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .travel { animation: travel-in 130ms ease-out; }
+  .travel-caption { animation: travel-say 420ms var(--swift) 60ms backwards; }
+  .travel-note { animation: travel-say 240ms var(--swift); }
+  .travel-star { animation: travel-pulse 900ms var(--swift); }
+  @keyframes travel-in { from { opacity: 0; } }
+  @keyframes travel-say { from { opacity: 0; transform: translateY(10px); } }
+  @keyframes travel-pulse { from { transform: scale(.6); opacity: .4; } 40% { transform: scale(1.18); } }
+}
+
+/* A fraction, one number over another. */
+.frac { display: inline-grid; justify-items: center; vertical-align: middle; margin-inline: .08em; font-size: .84em; line-height: 1; font-variant-numeric: tabular-nums; }
+label .frac, .hand .frac, .frac-full .frac { font-size: 1em; }
+.frac > :last-child { border-top: max(1.5px, .07em) solid currentColor; margin-top: .14em; padding-top: .16em; }
+.frac > :first-child, .frac > :last-child { padding-inline: .18em; min-width: 1.1em; text-align: center; }
+
+/* Drawings that explain an answer: a line on squared paper, a fraction as a length. */
+.line-drawing { display: block; width: 100%; color: var(--indigo); touch-action: pan-y; overflow: visible; }
+.ln, .ln-pick, .ln-legs { fill: none; stroke-width: 3; stroke-linecap: round; }
+.ln { stroke: var(--indigo); }
+.ln-pick { stroke: var(--g-gap); stroke-dasharray: 2 8; }
+.ln-legs { stroke: var(--ink); stroke-width: 2.2; stroke-linejoin: round; }
+.ln-dot { fill: var(--card); stroke: var(--indigo); stroke-width: 3.5; }
+.ln-text { font: 600 14px/1 var(--display); fill: var(--ink); paint-order: stroke; stroke: var(--card); stroke-width: 5px; stroke-linejoin: round; }
+.ln-grab { cursor: grab; touch-action: none; outline: none; }
+.ln-grab:active { cursor: grabbing; }
+.ln-halo { fill: var(--indigo); opacity: .16; transform-box: fill-box; transform-origin: center; transition: scale .22s var(--swift), opacity .2s ease; }
+.ln-grab:hover .ln-halo, .ln-grab:active .ln-halo { scale: 1.45; }
+.ln-grab:focus-visible .ln-halo { scale: 1.5; opacity: .4; }
+.bars { display: grid; gap: 5px; }
+.bar { position: relative; display: block; height: 28px; border-radius: 8px; overflow: hidden; --cut: calc(100% / var(--d)); background: repeating-linear-gradient(90deg, transparent 0 calc(var(--cut) - 1.5px), color-mix(in srgb, var(--tone) 38%, var(--card)) 0 var(--cut)), var(--card); }
+.bar::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1.5px var(--tone); }
+.bar-indigo { --tone: var(--indigo); } .bar-good { --tone: var(--g-green); } .bar-bad { --tone: var(--g-gap); }
+.bar-fill { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--p)) 0 0); background: repeating-linear-gradient(90deg, transparent 0 calc(var(--cut) - 1.5px), var(--card) 0 var(--cut)), var(--tone); transition: clip-path .5s var(--swift); }
+.btn-on { background: var(--indigo); color: #fff; }
+
+/* A small map moving in on the part that matters. */
+.mini-move { transition: transform .8s var(--swift), opacity .4s ease; }
+.mini-move[data-dim] { opacity: .32; }
+.mini-bit { transition: opacity .45s ease, transform .7s var(--swift); }
+.mini-bit[data-gone] { opacity: 0; transform: translateY(46px); }
+
+/* Exercise paper behind the screens where the work happens. It thins out before it can compete with the text. */
+.squared { position: relative; isolation: isolate; }
+.squared::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(#5157e6 1px, transparent 1px) 0 -1px / 100% 28px, linear-gradient(90deg, #5157e6 1px, transparent 1px) 50% 0 / 28px 100%; opacity: .085; mask-image: linear-gradient(#000, #000c 30%, #0003 75%, transparent); }
+
+/* The X-ray: the same two papers twice, by daylight and lit from behind, with one edge between them. */
+.xray-box { --x: 5; }
+@media (min-width: 768px) { .xray-box { --x: 50; } }
+.xray-marks { opacity: clamp(.32, calc((var(--x) - 8) / 8), 1); }
+.xray-why { opacity: clamp(.32, calc((92 - var(--x)) / 8), 1); }
+.xray { position: relative; border-radius: 26px; overflow: hidden; box-shadow: 0 0 0 1px var(--line), 0 40px 80px -48px #0d113080; touch-action: pan-y; }
+.xray-layer { display: grid; }
+@media (min-width: 768px) { .xray-layer { grid-template-columns: 1fr 1fr; } }
+.xray-layer.night-side { position: absolute; inset: 0; clip-path: inset(0 0 0 calc(var(--x) * 1%)); }
+.paper-side { background: linear-gradient(#5157e61f 1px, transparent 1px) 0 -1px / 100% 26px, linear-gradient(90deg, #5157e61f 1px, transparent 1px) -1px 0 / 26px 100%, #fff; }
+.night-side { background: linear-gradient(#aab0ff14 1px, transparent 1px) 0 -1px / 100% 26px, linear-gradient(90deg, #aab0ff14 1px, transparent 1px) -1px 0 / 26px 100%, radial-gradient(70% 90% at 50% 40%, #232a75, #0d1130 78%); }
+.sheet-of-paper { padding: clamp(24px, 3.4vw, 46px); min-height: 400px; display: flex; flex-direction: column; }
+.sheet-of-paper + .sheet-of-paper { border-top: 1px dashed #5157e659; }
+@media (min-width: 768px) { .sheet-of-paper + .sheet-of-paper { border-top: 0; border-left: 1px dashed #5157e659; } }
+.night-side .sheet-of-paper + .sheet-of-paper { border-color: #aab0ff40; }
+.hand { font-family: "Kalam", cursive; font-size: clamp(23px, 2.1vw, 30px); line-height: 1.35; color: #2b3170; }
+.on-night .hand { color: #e4e7ff; text-shadow: 0 0 18px #8f96ff8c; }
+.hand-line { display: flex; align-items: center; gap: 14px; min-height: 1.6em; }
+.on-night .slip { position: relative; color: #ff9dbd; text-shadow: 0 0 16px #ff5c94; }
+.on-night .slip::after { content: ""; position: absolute; inset: -.06em -.1em; border: 2px solid #ff7da8; border-radius: .3em; }
+.on-night .frac > .slip:last-child { border-color: #e4e7ff; }
+.verdict { margin-top: auto; padding-top: 22px; min-height: 124px; }
+.red-pen { display: flex; align-items: center; gap: 14px; }
+.red-pen, .red-pen .hand { color: #c2264f; }
+.red-pen .hand { line-height: 1.12; rotate: -4deg; }
+.xray-edge { position: absolute; inset: 0 auto 0 calc(var(--x) * 1%); width: 3px; translate: -50% 0; background: #c3c8ff; box-shadow: 0 0 26px 5px #8f96ff; pointer-events: none; }
+.xray-edge > span { position: absolute; top: 50%; left: 50%; translate: -50% -50%; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: #c3c8ff; color: var(--night); box-shadow: 0 10px 26px -6px #0d1130a6; }
+.xray input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.xray:has(input:focus-visible) { outline: 3px solid var(--indigo); outline-offset: 4px; }
+
+/* One topic, taken apart. The scene is tall; its stage stays put while the layers separate. */
+/* Five parts, each a little over a screen of scrolling, and one screen to stand on. */
+.stack-scene { position: relative; height: 660svh; }
+.stack-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; grid-template-rows: auto minmax(0, 1fr); align-items: center; max-width: 1360px; margin-inline: auto; padding: 40px 20px 24px; }
+.stack-words ol { display: grid; }
+.stack-words li { grid-area: 1 / 1; max-width: 13em; font: 700 clamp(28px, 3.7vw, 54px)/1.08 var(--display); letter-spacing: -.03em; text-wrap: balance; opacity: 0; transform: translateY(18px); transition: opacity .24s ease, transform .6s var(--swift); }
+.stack-words li[data-now] { opacity: 1; transform: none; transition: opacity .55s ease .2s, transform .8s var(--swift) .2s; }
+.stack { --s: min(43vw, 190px); position: relative; height: 100%; }
+.stack-iso { position: absolute; left: calc(var(--s) * .707); top: 50%; width: var(--s); height: var(--s); margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2); transform-style: preserve-3d; transform: rotateX(63deg) rotateZ(calc(45deg + var(--spin, 0deg))); }
+.plate {
+  --edge: color-mix(in srgb, #63e6be calc(var(--lit, 0) * 100%), #7d84f7); --face: color-mix(in srgb, #1d6f66 calc(var(--lit, 0) * 82%), #262d7c);
+  position: absolute; inset: 0; display: grid; place-items: center; border-radius: 15%; color: color-mix(in srgb, #dffcf2 calc(var(--lit, 0) * 100%), #c9ceff);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--face) 78%, #fff 9%), var(--face)); border: 1.5px solid var(--edge);
+  box-shadow: 1px 1px 0 var(--side), 2px 2px 0 var(--side), 3px 3px 0 var(--side), 4px 4px 0 var(--side), 5px 5px 0 var(--side), 6px 6px 0 var(--side), 7px 7px 0 var(--side), 8px 8px 0 var(--side), 9px 9px 1px var(--side), 30px 30px 44px #07091899;
+  --side: color-mix(in srgb, #124a47 calc(var(--lit, 0) * 100%), #151a4d);
+  transform: translate3d(calc(var(--lean, 0) * var(--s)), calc(var(--lean, 0) * var(--s) * -1), var(--z, 0)) rotateZ(var(--turn, 0deg));
+}
+.plate svg { width: 70%; height: 70%; rotate: -45deg; }
+.plate:not(:nth-child(7)) svg { position: absolute; left: 68%; top: 68%; width: 44%; height: 44%; translate: -50% -50%; }
+/* The missing layer thins out to a dashed outline, until it is fixed. */
+.plate.plate-gap::after { content: ""; position: absolute; inset: -1.5px; border-radius: inherit; border: 2.5px dashed #ff7da8; background: #ff5c942e; opacity: var(--missing, 0); }
+.plate.plate-gap { --hold: calc(1 - var(--missing, 0) * .86); }
+.plate.plate-gap svg { opacity: var(--hold); }
+.plate.plate-gap { background: linear-gradient(135deg, color-mix(in srgb, var(--face) calc(var(--hold) * 100%), transparent), color-mix(in srgb, var(--face) calc(var(--hold) * 100%), transparent)); border-color: color-mix(in srgb, var(--edge) calc(var(--hold) * 100%), transparent); --side: color-mix(in srgb, #151a4d calc(var(--hold) * 100%), transparent); }
+.plate-name { position: absolute; left: calc(var(--s) * 1.414 + 6px); top: 50%; display: flex; align-items: center; gap: 7px; white-space: nowrap; font: 600 14px/1 var(--display); color: color-mix(in srgb, #a9f5dc calc(var(--lit, 0) * 100%), #fff); opacity: calc((var(--open, 0) - .35) * 2); transform: translateY(calc(-50% - var(--z, 0px) * .891)); }
+.plate-line { width: 10px; height: 1px; background: #aab0ff80; }
+.plate-state { position: absolute; left: 17px; top: 20px; display: inline-flex; align-items: center; gap: 5px; color: #ff9dbd; opacity: var(--missing, 0); }
+@media (min-width: 900px) {
+  .stack-stage { grid-template: none; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; padding: 24px 40px; }
+  .stack { --s: min(23vw, 300px, 36svh); }
+  .stack-iso { left: 40%; }
+  .plate-name { left: calc(40% + var(--s) * .707 + 14px); font-size: 19px; gap: 12px; }
+  .plate-line { width: 44px; }
+  .plate-state { position: static; }
+}
+@media (prefers-reduced-motion: reduce) { .stack-scene { height: auto; } .stack-stage { position: relative; } .stack-words ol { gap: 18px; } .stack-words li { grid-area: auto; max-width: 28em; opacity: 1; transform: none; font-size: clamp(20px, 2vw, 26px); font-weight: 600; } }
+html[data-motion="reduce"] .stack-scene { height: auto; }
+html[data-motion="reduce"] .stack-stage { position: relative; }
+html[data-motion="reduce"] .stack-words ol { gap: 18px; }
+html[data-motion="reduce"] .stack-words li { grid-area: auto; max-width: 28em; opacity: 1; transform: none; font-size: clamp(20px, 2vw, 26px); font-weight: 600; }
+
+.poster-stack { padding-left: 12px; }
+.poster-stack .stack { --s: 222px; }
+.poster-stack .stack-iso { left: calc(var(--s) * .707); }
+.poster-stack .plate-name { left: calc(var(--s) * 1.414 + 12px); font-size: 19px; }
+.poster-stack .plate-line { width: 20px; }
+.poster-stack .plate-state { position: absolute; left: 32px; top: 26px; font-size: 17px; }
+
+/* On an empty Home: what is about to happen to the notes, with nothing to read. */
+.hero-stack .stack { --s: 158px; }
+.hero-stack .stack-iso { left: 50%; }
+.hero-stack :is(.plate-name, .plate:not(:nth-child(7)) svg) { display: none; }
+
+/* The departures board. */
+.board { display: grid; grid-template-columns: repeat(17, minmax(0, 1fr)); gap: clamp(2px, .4vw, 5px); max-width: 860px; }
+.flap { position: relative; display: grid; place-items: center; aspect-ratio: 5 / 7; border-radius: clamp(3px, .5vw, 7px); background: linear-gradient(#262d72, #1f2561 49.5%, #0d1130 50%, #1a205a 51%); color: #fff; font: 700 clamp(13px, 2.7vw, 34px)/1 var(--display); perspective: 200px; }
+.flap > span { transform-origin: 50% 50%; backface-visibility: hidden; }
+.board.mint .flap { color: #8ff0d2; }
+
+.magnetic { transform: translate(var(--mx, 0), var(--my, 0)); transition: transform .28s var(--swift), background-color .15s ease; }
+.magnetic > span { display: inline-flex; align-items: center; gap: inherit; transform: translate(calc(var(--mx, 0px) * .55), calc(var(--my, 0px) * .55)); transition: transform .28s var(--swift); }
+.magnetic:active { transform: translate(var(--mx, 0), var(--my, 0)) scale(.97); }
+
+/* Where the night of the map ends and the daylight of the page begins: one long horizon with a lit rim. */
+.horizon { position: absolute; left: 50%; bottom: 0; width: 330vw; height: 330vw; translate: -50% calc(100% - clamp(64px, 9vw, 132px)); border-radius: 50%; background: var(--paper); box-shadow: 0 -2px 0 #dfe2ff, 0 -14px 40px #8f96ff8c, 0 -70px 150px #5157e673; }
+/* The sky melts into the panel or page around it. */
+.sky-fade { --f: var(--fade, 22%); --ends: linear-gradient(180deg, transparent, #0000001a 1.2%, #00000080 3%, #000000d9 4.8%, #000 6.5% 93.5%, #000000d9 95.2%, #00000080 97%, #0000001a 98.8%, transparent);
+  mask: linear-gradient(90deg, transparent, #0000000f calc(var(--f) * .18), #00000040 calc(var(--f) * .36), #0000008c calc(var(--f) * .55), #000000d1 calc(var(--f) * .75), #000 var(--f)), linear-gradient(270deg, transparent, #000 var(--right, 0%)), var(--ends); mask-composite: intersect; }
+/* Past this width the sky stops short of the window, so its right side needs an end too. */
+@media (min-width: 1561px) { .hero-words + div .sky-fade { --right: 14%; } }
+@media (max-width: 1023px) { .sky-fade { mask: var(--ends); } }
+/* One badge, carried from the list to the page it opens. */
+::view-transition { pointer-events: none; }
+::view-transition-group(.travel-badge) { animation-duration: 420ms; animation-timing-function: var(--swift); z-index: 40; }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 0s !important; animation-delay: 0s !important; } }
+.traced { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.word { display: inline-block; overflow: clip; vertical-align: top; padding: .08em .04em .2em; margin: -.08em -.04em -.2em; }
+.word > span { display: inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+  .rise { animation: rise .8s var(--swift) backwards; }
+  /* The headline comes up from behind its own baseline, once the opening mark is out of the way. */
+  .word > span { animation: word-up .85s var(--swift) backwards; }
+  @keyframes word-up { from { transform: translateY(115%); } }
+  html:not([data-intro="seen"]) .hero-words :is(.rise, .word > span) { animation-play-state: paused; }
+  /* The concept panel arrives just behind the star it belongs to. */
+  .slide-in { animation: slide-in .36s var(--swift) .1s backwards; }
+  .slide-up { animation: slide-up .42s var(--swift) .14s backwards; }
+  @keyframes slide-in { from { opacity: 0; transform: translateX(28px); } }
+  @keyframes slide-up { from { transform: translateY(calc(100% + 12px)); } }
+  .star-name:not([hidden])[data-state="centre"] .star-text { animation: name-in .34s var(--swift); }
+  @keyframes name-in { from { opacity: 0; } }
+  .traced { animation: mm-draw .9s var(--swift) backwards; }
+  .medal-turn { animation: medal-turn 1s var(--swift) backwards; }
+  .medal-disc[data-fill]::before { animation: slosh 2.6s cubic-bezier(.2, .6, .3, 1) backwards; }
+  @keyframes slosh { from { translate: 0 calc(var(--fill) * 47.6%); rotate: 0deg; } 55% { rotate: 150deg; } to { rotate: 190deg; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+  @keyframes medal-turn { from { opacity: 0; transform: perspective(500px) rotateY(-150deg) scale(.8); } }
+}
+
 }
 
 @layer components {
-/* Topographic contour background */
-.contours { color: #231c2414; }
+/* Awards. A medal is the subject's own tick scale wrapped in a circle, around a disc that turns to metal when it is earned. */
+.medal { position: relative; display: inline-grid; place-items: center; flex: none; }
+.medal > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.medal line { stroke: #6a709959; }
+.medal line[data-s="green"] { stroke: var(--m-green); }
+.on-night .medal line { stroke: #aab4e64d; }
+.on-night .medal line[data-s="green"] { stroke: #63e6be; }
+.medal-disc { position: relative; isolation: isolate; display: grid; place-items: center; width: 68%; height: 68%; border-radius: 50%; }
+.medal-disc[data-tier="none"] { overflow: hidden; color: var(--subject, var(--indigo)); background: color-mix(in srgb, var(--subject, var(--indigo)) 13%, #fff); }
+.on-night .medal-disc[data-tier="none"] { color: color-mix(in srgb, var(--subject, var(--indigo)) 40%, #fff); background: color-mix(in srgb, var(--subject, var(--indigo)) 30%, #0d1130); }
+/* Bronze on its way in: the level is how far along the student is. The surface moves once, then settles. */
+.medal-disc[data-fill]::before { content: ""; position: absolute; z-index: -1; left: -55%; width: 210%; aspect-ratio: 1; top: calc(100% - var(--fill) * 100%); border-radius: 43%; background: linear-gradient(#e9b48a, #c47e4b 30%); opacity: .62; }
+.medal-disc[data-tier="bronze"] { --a: #f3c7a1; --b: #c47e4b; --c: #8f5229; color: #552b10; }
+.medal-disc[data-tier="silver"] { --a: #ffffff; --b: #bcc5dc; --c: #8993b3; color: #353d5e; }
+.medal-disc[data-tier="gold"] { --a: #fff3bf; --b: #f0bd45; --c: #b97f1c; color: #5f3c05; }
+.medal-disc:not([data-tier="none"]) {
+  background: radial-gradient(circle at 50% 50%, transparent 61%, #ffffff8c 62% 64%, #0000 65%), conic-gradient(from 215deg, var(--b), var(--a) 12%, var(--b) 26%, var(--c) 42%, var(--b) 55%, var(--a) 66%, var(--b) 80%, var(--c) 93%, var(--b));
+  box-shadow: 0 1px 1px #fff9 inset, 0 -2px 3px #0002 inset, 0 6px 14px -6px var(--c);
+}
+.medal-disc svg { filter: drop-shadow(0 1px 0 #ffffff80); }
+.medal-disc[data-tier="none"] svg { filter: none; }
 
-/* 3D map labels: HTML over the canvas, so they stay crisp and readable at any zoom and never blur in the glow.
-   The 3D renderer sets their position (transform) and display every frame; style the rest only. */
-.map-label {
-  font: 650 12px/1.2 var(--body); color: #efe5d3; text-align: center;
-  /* Allow an extra line for longer technical terms. */
-  width: max-content; max-width: 9.5em; padding: 1px 4px;
-  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden;
-  text-shadow: 0 1px 2px #170b1ef2, 0 0 4px #1d1820, 0 0 8px #1d1820;
-  background: #1d1820b3; border-radius: 6px;
-  pointer-events: none; user-select: none; transition: opacity 200ms var(--swift), visibility 0s;
-}
-/* Off the highlighted path: quieter, still readable (about 5.7:1 on the map, where fading to 30% gave 2.3:1). */
-.map-label[data-state="dim"] { color: #9c9286; }
-.map-label[data-state="path"] { color: #acf6d7; }
-.map-label[data-wait="1"] { opacity: 0; }
-.map-label[data-out] { visibility: hidden !important; }
-.map-label { overflow-wrap: anywhere; transition: color 180ms ease, opacity 180ms ease; }
-/* Would overlap a more important label: hover or select the concept to see it. Once faded out it is hidden
-   outright, so screen readers and contrast checks skip it too. */
-.map-label[data-clash="1"] { opacity: 0; visibility: hidden; transition: opacity 200ms var(--swift), visibility 0s 200ms; }
-.map-label[data-state="active"] { color: #fff; font-weight: 800; max-width: min(15em, 90cqw); -webkit-line-clamp: unset; line-clamp: unset; background: #1d1820ec; padding: 3px 6px; border-radius: 6px; }
-@media (max-width: 639px) {
-  .map-tools { grid-template-columns: auto 1fr auto; }
-  .map-tools form { grid-column: 1 / 3; }
-  .map-tools .map-expand { grid-row: 1; grid-column: 3; }
-  .map-tools > div:nth-of-type(2) { grid-column: 2 / 4; }
-  .map-tools .seg-item { padding-inline: 8px !important; min-width: 44px; }
-  .map-tools > p { grid-column: 1 / -1; }
-}
-@media (max-width: 419px) {
-  .map-tools .seg-item svg { display: none; }
-  .map-tools .seg-item { font-size: 13px !important; padding-inline: 5px !important; }
-}
-.map-full {
-  position: fixed; inset: 0; z-index: 80; width: 100%; height: 100dvh;
-  padding: max(10px, env(safe-area-inset-top)) 12px max(10px, env(safe-area-inset-bottom));
-  background: var(--paper); display: grid; gap: 10px; grid-template-rows: auto minmax(180px,1fr); overflow-y: auto;
-}
-.map-full-body { display: grid; min-width: 0; grid-template-rows: minmax(0, 1fr); gap: 12px; }
-@media (min-width: 1280px) { .map-full-body aside { overflow-y: auto; } }
-/* Sized to the map's own width (the map frame is the container), not the screen's. */
-@container (min-width: 640px) { .map-label { font-size: 13px; } }
-@container (min-width: 820px) { .map-label { font-size: 14px; } }
+/* A subject's ticks laid out straight, with the medals standing on the ticks that earn them. */
+.track { display: flex; align-items: flex-end; height: 74px; }
+.track > span { position: relative; flex: 1 1 0; height: 20px; }
+.track > span::before { content: ""; position: absolute; inset: 9px auto 0 50%; width: min(5px, 60%); translate: -50% 0; border-radius: 2px; background: #6a709959; }
+.track > [data-lit]::before { top: 0; background: var(--m-green); }
+.on-night .track > span::before { background: #aab4e64d; }
+.on-night .track > [data-lit]::before { background: #63e6be; }
+.track-mark { position: absolute; bottom: 26px; left: 50%; translate: -50% 0; display: grid; justify-items: center; gap: 3px; font: 600 12px/1 var(--body); font-variant-numeric: tabular-nums; }
+.track-mark .medal-disc { width: 24px; height: 24px; }
 
-/* Landing: extruded, tilted sticker headline (vedh-custom-ui) */
-.extruded {
-  font-family: var(--display); font-weight: 800; letter-spacing: -0.045em; line-height: .98;
-  font-size: clamp(50px, 7vw, 112px); color: #231c24;
-  transform-origin: bottom left;
-  transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) rotate(-3.5deg);
-  transition: transform .5s var(--swift);
-  text-shadow:
-    0 1px #a3a8f5, -1px 2px #a3a8f5, -2px 3px #a3a8f5,
-    -3px 4px #7d83e6, -4px 5px #7d83e6,
-    -5px 6px #5a60d0, -6px 7px #5a60d0,
-    -7px 9px 0 #2a2f86;
-}
-@media (max-width: 767px) { .extruded { transform-origin: bottom center; } }
-.scribble path { stroke-dasharray: 420; stroke-dashoffset: 0; }
-@media (prefers-reduced-motion: no-preference) {
-  .scribble path { stroke-dashoffset: 420; animation: draw 1.1s .5s var(--swift) forwards; }
-  @keyframes draw { to { stroke-dashoffset: 0; } }
-  .rise { opacity: 0; transform: translateY(14px); animation: rise .8s var(--swift) forwards; }
-  @keyframes rise { to { opacity: 1; transform: none; } }
+/* The cabinet: lit from above, medals standing on a shelf. */
+.cabinet { background: radial-gradient(46% 90% at 17% 0%, #5157e65c, #5157e62e 34%, #5157e60f 62%, transparent 82%), var(--night); }
+.stand { width: 190px; height: 22px; margin-top: -14px; border-radius: 50%; background: radial-gradient(#070918 10%, #07091899 40%, transparent 70%); }
+.shelf > li { position: relative; padding-bottom: 18px; }
+.shelf > li::after { content: ""; position: absolute; inset: auto -12px 0; height: 1px; background: #aab0ff40; }
 }
 
-}
+/* What the classmate says: the bubble pops out of its tail, then the words arrive. */
+.says { animation: says .32s var(--swift) both; }
+.says { transform-origin: 46px 100%; }
+.says::after { content: ""; position: absolute; left: 34px; bottom: -13px; width: 20px; height: 20px; background: inherit; clip-path: polygon(0 0, 100% 0, 14% 100%); }
+@media (min-width: 640px) { .says-sm { transform-origin: 0 90%; } .says-sm::after { left: -12px; bottom: 14px; clip-path: polygon(0 100%, 100% 0, 100% 100%); } }
+@media (min-width: 1024px) { .says-lg { transform-origin: 0 90%; } .says-lg::after { left: -12px; bottom: 14px; clip-path: polygon(0 100%, 100% 0, 100% 100%); } }
+.says p { text-wrap: pretty; }
+.says p > span { display: inline-block; animation: word-in .22s ease both; }
+@keyframes says { from { opacity: 0; transform: scale(.86); } }
+@keyframes word-in { from { opacity: 0; transform: translateY(5px); } }
+.dots { display: inline-flex; gap: 6px; padding: 7px 2px; }
+.dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--indigo-soft); animation: dot 1.1s ease-in-out infinite; }
+.dots i:nth-child(2) { animation-delay: .14s; }
+.dots i:nth-child(3) { animation-delay: .28s; }
+@keyframes dot { 0%, 60%, 100% { transform: none; opacity: .45; } 30% { transform: translateY(-6px); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .says, .says p > span, .dots i { animation: none; } }

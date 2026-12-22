@@ -6,7 +6,7 @@ import { depths } from "@/lib/graph/dag";
 import { MASTERY_LABEL } from "@/lib/mastery";
 
 /** Accessible 2D version of the map: concepts grouped by level, foundations first. */
-export function MapList({ graph, mastery, selectedId, highlight, onSelect }: { graph: Graph; mastery: Record<string, Mastery>; selectedId?: string | null; highlight?: string[] | null; onSelect: (id: string) => void }) {
+export function MapList({ graph, mastery, selectedId, highlight, onSelect }: { graph: Graph; mastery: Record<string, Mastery>; selectedId?: string | null; highlight?: string[] | null; onSelect?: (id: string) => void }) {
   const levels = useMemo(() => {
     const d = depths(graph);
     const max = Math.max(0, ...Object.values(d));
@@ -29,7 +29,7 @@ export function MapList({ graph, mastery, selectedId, highlight, onSelect }: { g
               return (
                 <li key={n.id}>
                   <button
-                    onClick={() => onSelect(n.id)}
+                    onClick={() => onSelect?.(n.id)}
                     aria-pressed={selectedId === n.id}
                     className={`chip min-h-11 px-4 text-[0.95rem] ${selectedId === n.id ? "ring-3 ring-ink" : ""} ${quiet ? "bg-transparent text-muted font-semibold ring-1 ring-line" : ""} ${n.fromNotes ? "" : "border-dashed"}`}
                   >

@@ -4,10 +4,9 @@ import { revalidatePath } from "next/cache";
 import { setMastery } from "@/app/app/map/actions";
 import { addMemory } from "@/lib/db/memories";
 import type { Mastery } from "@/lib/graph/types";
+import { outcomeMastery, RESULT_MASTERY } from "@/lib/mastery";
 import { memoryText } from "@/lib/rootcause/mcq";
 import type { NodeResult } from "@/lib/rootcause/engine";
-
-const TO_MASTERY: Record<NodeResult, Mastery> = { understood: "green", shaky: "amber", gap: "gap" };
 
 /** Records what a diagnosis (or check) found about one concept: mastery colour + misconceptions seen. */
 export async function saveNodeResult(input: {
@@ -16,7 +15,7 @@ export async function saveNodeResult(input: {
   result: NodeResult;
   misconceptions: { tag: string; text: string }[];
 }): Promise<void> {
-  await setMastery(input.mapId, input.nodeId, TO_MASTERY[input.result]);
+  await setMastery(input.mapId, input.nodeId, RESULT_MASTERY[input.result]);
   for (const m of input.misconceptions) {
     if (m.tag && m.text) await addMemory({ kind: "misconception", mapId: input.mapId, nodeId: input.nodeId, text: memoryText(m.tag, m.text) });
   }
@@ -43,13 +42,14 @@ export async function recordOutcome(input: {
 }): Promise<void> {
   const { createServerSupabase } = await import("@/lib/supabase/server");
   if (input.mastery) {
-    let apply = true;
+    let current: Mastery | undefined;
     if (input.ifCurrentIn) {
       const supabase = await createServerSupabase();
       const { data } = await supabase.from("mastery").select("state").eq("map_id", input.mapId).eq("node_id", input.nodeId).maybeSingle();
-      apply = input.ifCurrentIn.includes((data?.state as Mastery | undefined) ?? "untested");
+      current = data?.state as Mastery | undefined;
     }
-    if (apply) await setMastery(input.mapId, input.nodeId, input.mastery);
+    const next = outcomeMastery(current, input);
+    if (next) await setMastery(input.mapId, input.nodeId, next);
   }
   for (const m of input.misconceptions ?? []) {
     if (m.tag && m.text) await addMemory({ kind: "misconception", mapId: input.mapId, nodeId: input.nodeId, text: memoryText(m.tag, m.text) });

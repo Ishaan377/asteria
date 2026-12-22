@@ -28,18 +28,18 @@ export default async function PilotDetail({ params }: { params: Promise<{ id: st
   ]);
   const names = Object.fromEntries(((map?.nodes ?? []) as MapNode[]).map((n) => [n.id, n.name]));
   return (
-    <div className="px-5 md:px-10 pt-6 pb-12 grid gap-6 max-w-6xl">
+    <div className="px-4 sm:px-6 lg:px-8 pt-6 pb-12 grid gap-6 max-w-6xl">
       <div>
         <Link href="/app/pilot" className="inline-flex items-center gap-1.5 text-sm font-semibold text-muted min-h-11"><ArrowLeft size={16} aria-hidden /> All pilots</Link>
-        <h1 className="text-[clamp(28px,4vw,44px)] font-extrabold leading-tight">{pilot.title}</h1>
+        <h1 className="text-[clamp(28px,4vw,44px)] font-bold leading-tight">{pilot.title}</h1>
       </div>
       <section className="card p-6"><PilotControls pilotId={pilot.id} code={pilot.code} status={pilot.status} /></section>
       <section className="card p-6 grid gap-3" aria-labelledby="res-h">
-        <h2 id="res-h" className="text-xl font-extrabold">Results</h2>
+        <h2 id="res-h" className="text-xl font-bold">Results</h2>
         <PilotResults title={pilot.title} runs={(runs ?? []) as RunRow[]} />
       </section>
       <section className="card p-6 grid gap-3" aria-labelledby="q-h">
-        <h2 id="q-h" className="text-xl font-extrabold">Quizzes</h2>
+        <h2 id="q-h" className="text-xl font-bold">Quizzes</h2>
         <TestEditor pilotId={pilot.id} a={pilot.test_a} b={pilot.test_b} names={names} locked={pilot.status !== "draft"}
           instant={pilot.status === "draft" ? mapDraft((map?.nodes ?? []) as MapNode[], pilot.id) : null} />
       </section>

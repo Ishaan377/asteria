@@ -5,7 +5,7 @@ export function MasteredMoment({ nodeName, opens, target, retested = false }: {
   const shown = opens.slice(0, 4);
   const xs = shown.map((_, i) => shown.length === 1 ? 140 : 38 + i * 204 / (shown.length - 1));
   return (
-    <div className="mastered grid items-center gap-4 rounded-[18px] bg-night text-paper p-5 sm:grid-cols-[minmax(140px,38%)_1fr] sm:p-6" role="status">
+    <div className="mastered on-night grid items-center gap-4 rounded-[22px] bg-night text-paper p-5 sm:grid-cols-[minmax(140px,38%)_1fr] sm:p-6" role="status">
       <svg viewBox="0 0 280 168" className="w-full max-w-[260px] justify-self-center max-sm:h-28" aria-hidden>
         <g transform={shown.length ? undefined : "translate(0 -32)"}>
           {xs.map((x, i) => (
@@ -22,14 +22,14 @@ export function MasteredMoment({ nodeName, opens, target, retested = false }: {
         </g>
       </svg>
       <div className="min-w-0 break-words">
-        <p className="font-display text-[clamp(26px,3.4vw,38px)] font-extrabold leading-[1.06]">You fixed <span className="text-mint">{nodeName}</span>.</p>
+        <p className="font-display text-[clamp(26px,3.4vw,38px)] font-bold leading-[1.06]">You fixed <span className="text-mint">{nodeName}</span>.</p>
         {opens.length > 0 && (
           <>
             <p className="mt-3 font-bold">{opens.length} {opens.length === 1 ? "concept is" : "concepts are"} now within reach.</p>
-            <p className="mt-1 text-sm text-[#d9ccbd]">{shown.join(", ")}{opens.length > shown.length ? ` and ${opens.length - shown.length} more` : ""}</p>
+            <p className="mt-1 text-sm text-[#c9cff5]">{shown.join(", ")}{opens.length > shown.length ? ` and ${opens.length - shown.length} more` : ""}</p>
           </>
         )}
-        <p className="mt-3 text-sm text-[#efe5d3]">{target
+        <p className="mt-3 text-sm text-[#c9cff5]">{target
           ? retested ? `You solved a new question on ${target}, too.` : `You're one step closer to mastering ${target}.`
           : retested ? "You solved the new question with confidence." : "You spotted the mistakes and showed you understand the idea."}</p>
       </div>

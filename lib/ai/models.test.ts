@@ -2,12 +2,13 @@ import { describe, expect, it } from "vitest";
 import { isDailyQuota, modelChain } from "./models";
 
 describe("modelChain", () => {
-  // Breaks if the app stops falling back, so one model's 20 requests a day is all it gets.
-  it("puts the main model first, then the fallbacks: five models, about 100 free requests a day", () => {
+  // Breaks if the app stops falling back, or waits on a slow model with 20 questions a day before trying a Lite one.
+  it("puts the main model first, then the fallbacks, Lite ones before the rest", () => {
     const chain = modelChain({});
     expect(chain[0]).toBe("gemini-3.8-flash");
-    expect(chain.length).toBe(5);
-    expect(new Set(chain).size).toBe(5);
+    expect(chain.slice(1, 3).every((m) => m.endsWith("-lite"))).toBe(true);
+    expect(new Set(chain).size).toBe(6);
+    expect(modelChain({ GEMINI_MODEL: "gemini-3.5-flash-lite" }).slice(0, 2)).toEqual(["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]);
   });
 
   it("follows GEMINI_MODEL and GEMINI_FALLBACK_MODELS, without repeats or blanks", () => {

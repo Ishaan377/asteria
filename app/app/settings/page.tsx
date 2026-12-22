@@ -1,21 +1,22 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/shell/AppShell";
-import { AccountPanel, DemoPanel, LanguagePanel } from "@/components/settings/SettingsPanels";
-import { requireUser } from "@/lib/auth";
 import { AccessibilityPanel } from "@/components/settings/AccessibilityPanel";
+import { DemoPanel, LanguagePanel } from "@/components/settings/SettingsPanels";
+import { requireUser } from "@/lib/auth";
 
 export const metadata: Metadata = { title: "Settings" };
 
-export default async function SettingsPage() {
-  const user = await requireUser("/app/settings");
+/** `?demo` adds a shortcut for showing reviews without waiting a day for them. */
+export default async function SettingsPage({ searchParams }: { searchParams: Promise<{ demo?: string }> }) {
+  await requireUser("/app/settings");
+  const { demo } = await searchParams;
   return (
     <>
       <PageHeader title="Settings" />
-      <div className="px-5 md:px-10 pb-12 grid gap-5 max-w-3xl">
-        <AccountPanel isGuest={user.isGuest} email={user.email} />
+      <div className="grid max-w-3xl gap-5 px-4 pb-12 sm:px-6 lg:px-8">
         <AccessibilityPanel />
         <LanguagePanel />
-        <DemoPanel />
+        {demo !== undefined && <DemoPanel />}
       </div>
     </>
   );

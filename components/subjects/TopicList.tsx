@@ -1,7 +1,7 @@
 "use client";
 
 import { useOptimistic, useRef, useState, useTransition } from "react";
-import { ArrowDown, ArrowUp, Check, ChevronDown, Trash2 } from "lucide-react";
+import { ArrowDown, ArrowUp, Check, ChevronDown, ListPlus, Trash2 } from "lucide-react";
 import { addTopics, deleteTopic, reorderTopics, setTopicStatus, updateTopic } from "@/app/app/subjects/actions";
 import type { TopicRow } from "@/lib/db/types";
 import type { Mastery } from "@/lib/graph/types";
@@ -31,13 +31,14 @@ function reduce(list: TopicRow[], op: Op): TopicRow[] {
   }
 }
 
-export function TopicList({ subjectId, topics, mastery }: { subjectId: string; topics: TopicRow[]; mastery: Record<string, Mastery> }) {
+export function TopicList({ subjectId, topics, mastery, concepts = [] }: { subjectId: string; topics: TopicRow[]; mastery: Record<string, Mastery>; /** The map's concepts, to add in one go. */ concepts?: { id: string; name: string }[] }) {
   const [list, apply] = useOptimistic(topics, reduce);
   const [, start] = useTransition();
   const [error, setError] = useState<string | null>(null);
   const [draft, setDraft] = useState("");
   const [open, setOpen] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const have = new Set(list.flatMap((t) => [t.node_id, t.title.toLowerCase()])), missing = concepts.filter((c) => !have.has(c.id) && !have.has(c.name.toLowerCase()));
 
   function run(op: Op, call: () => Promise<{ error?: string }>) {
     setError(null);
@@ -86,10 +87,15 @@ export function TopicList({ subjectId, topics, mastery }: { subjectId: string; t
         />
         <button className="btn btn-soft shrink-0" disabled={!draft.trim()}>Add</button>
       </form>
-      {error && <p role="alert" className="mt-2 text-[#8a2443] font-semibold">{error}</p>}
+      {missing.length > 0 && (
+        <button type="button" className="mt-1 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-indigo" onClick={() => start(async () => { const r = await addTopics(subjectId, missing.map((c) => c.name), missing.map((c) => c.id)); if (r.error) setError(r.error); })}>
+          <ListPlus size={17} aria-hidden /> Add {missing.length === concepts.length ? `the ${missing.length} concepts` : `${missing.length} more ${missing.length === 1 ? "concept" : "concepts"}`} from your map
+        </button>
+      )}
+      {error && <p role="alert" className="mt-2 text-bad font-semibold">{error}</p>}
 
       {list.length === 0 ? (
-        <p className="mt-6 text-muted">No topics yet. Add them above, or build a map from your notes and Backtrack will suggest them.</p>
+        <p className="mt-6 text-muted">No topics yet. Add them above, or build a map from your notes and Asteria will suggest them.</p>
       ) : (
         <ul className="mt-4 grid gap-2" aria-label="Topics">
           {list.map((t, i) => {
@@ -117,7 +123,7 @@ export function TopicList({ subjectId, topics, mastery }: { subjectId: string; t
                     </span>
                   )}
                   <button
-                    className="chip min-h-11"
+                    className={`chip min-h-11 ${t.status === "not_started" ? "max-sm:hidden" : ""}`}
                     onClick={() => {
                       const s = NEXT[t.status];
                       run({ type: "status", id: t.id, status: s }, () => setTopicStatus(t.id, subjectId, s));
@@ -140,10 +146,11 @@ export function TopicList({ subjectId, topics, mastery }: { subjectId: string; t
                         onBlur={(e) => e.target.value !== t.notes && run({ type: "status", id: t.id, status: t.status }, () => updateTopic(t.id, subjectId, { notes: e.target.value }))}
                       />
                     </label>
-                    <div className="flex gap-1">
+                    <div className="flex flex-wrap gap-1">
+                      {t.status === "not_started" && <button className="btn btn-soft btn-sm sm:hidden" onClick={() => run({ type: "status", id: t.id, status: NEXT[t.status] }, () => setTopicStatus(t.id, subjectId, NEXT[t.status]))}>{LABEL[NEXT[t.status]]}</button>}
                       <button className="btn btn-soft btn-sm" onClick={() => move(i, -1)} disabled={i === 0} aria-label="Move up"><ArrowUp size={16} aria-hidden /></button>
                       <button className="btn btn-soft btn-sm" onClick={() => move(i, 1)} disabled={i === list.length - 1} aria-label="Move down"><ArrowDown size={16} aria-hidden /></button>
-                      <button className="btn btn-soft btn-sm ml-auto text-[#8a2443]" onClick={() => run({ type: "delete", id: t.id }, () => deleteTopic(t.id, subjectId))}>
+                      <button className="btn btn-soft btn-sm ml-auto text-bad" onClick={() => run({ type: "delete", id: t.id }, () => deleteTopic(t.id, subjectId))}>
                         <Trash2 size={16} aria-hidden /> Delete
                       </button>
                     </div>

@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { Component, useSyncExternalStore, type ReactNode } from "react";
 import type { Map3DProps } from "./Map3DInner";
+import { hasWebGL } from "./effects";
 import { MapList } from "./MapList";
 
 export type { Map3DHandle, Map3DProps } from "./Map3DInner";
@@ -10,11 +11,11 @@ export type { Map3DHandle, Map3DProps } from "./Map3DInner";
 const Inner = dynamic<Map3DProps>(() => import("./Map3DInner"), {
   ssr: false,
   loading: () => (
-    <div className="grid place-items-center rounded-[var(--radius)] bg-night text-[#d9ccbd] h-full min-h-[280px]" role="status">
+    <div className="grid h-full min-h-[240px] place-items-center bg-night text-[#c3cbef]" role="status">
       <div className="w-44 grid justify-items-center gap-3">
-        <svg viewBox="0 0 150 90" className="map-skeleton w-32" fill="none" stroke="#b7aabd" strokeWidth="2" aria-hidden>
+        <svg viewBox="0 0 150 90" className="map-skeleton w-32" fill="none" stroke="#5d689f" strokeWidth="1.5" aria-hidden>
           <path d="M16 76 50 46 75 12 100 46 134 76 M50 46 75 76 100 46" />
-          {[[16,76],[75,76],[134,76],[50,46],[100,46],[75,12]].map(([x,y]) => <circle key={x+"-"+y} cx={x} cy={y} r="7" fill="#786d80" />)}
+          {[[16,76],[75,76],[134,76],[50,46],[100,46],[75,12]].map(([x,y]) => <circle key={x+"-"+y} cx={x} cy={y} r="4" fill="#a9bfe8" stroke="none" />)}
         </svg>
         <p className="text-sm font-bold">Loading the map…</p>
       </div>
@@ -22,28 +23,13 @@ const Inner = dynamic<Map3DProps>(() => import("./Map3DInner"), {
   ),
 });
 
-let webglOk: boolean | null = null;
-/** Checked once: browsers with graphics acceleration off, or blocked, get the list version. */
-function hasWebGL(): boolean {
-  if (webglOk === null) {
-    try {
-      const c = document.createElement("canvas");
-      const ctx = (c.getContext("webgl2") || c.getContext("webgl")) as WebGLRenderingContext | null;
-      webglOk = Boolean(ctx);
-      ctx?.getExtension("WEBGL_lose_context")?.loseContext();
-    } catch {
-      webglOk = false;
-    }
-  }
-  return webglOk;
-}
 const noop = () => () => {};
 
-/** The same concepts as the 3D map, as a readable list by level. Used whenever 3D can't run. */
-function Fallback({ nodes, links, mastery, selectedId, highlight, onSelect, height = 560 }: Map3DProps) {
+/** The same concepts as the constellation, as a readable list by level. Used whenever 3D can't run. */
+function Fallback({ nodes, links, mastery, selectedId, systemId, highlight, onSelect, height = 560 }: Map3DProps) {
   return (
-    <div className="card p-5 overflow-y-auto" style={{ maxHeight: height }} role="region" aria-label="Concept map (list view)">
-      <MapList graph={{ nodes, links }} mastery={mastery} selectedId={selectedId} highlight={highlight} onSelect={onSelect ?? (() => {})} />
+    <div data-map-list className="card p-5 overflow-y-auto text-ink" style={{ maxHeight: height }} role="region" aria-label="Concept map (list view)">
+      <MapList graph={{ nodes, links }} mastery={mastery} selectedId={systemId ?? selectedId} highlight={highlight} onSelect={onSelect} />
     </div>
   );
 }
@@ -65,7 +51,7 @@ class Guard extends Component<{ fallback: ReactNode; children: ReactNode }, { fa
 /** The 3D map, loaded only in the browser and only where WebGL works. */
 export function Map3D(props: Map3DProps) {
   const ok = useSyncExternalStore(noop, hasWebGL, () => null);
-  if (ok === null) return <div className="rounded-[var(--radius)] bg-night" style={{ height: props.height ?? 560 }} />;
+  if (ok === null) return <div className="bg-night" style={{ height: props.height ?? 560 }} />;
   if (!ok) return <Fallback {...props} />;
   return (
     <Guard fallback={<Fallback {...props} />}>

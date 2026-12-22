@@ -1,4 +1,5 @@
 import "server-only";
+import { teachReply } from "./adaption";
 import { FREE_MODEL, openRouter } from "./openrouter";
 import { setTimeout as delay } from "node:timers/promises";
 import { GoogleGenAI, FinishReason } from "@google/genai";
@@ -10,14 +11,19 @@ let ai: GoogleGenAI | null = null;
 
 export function liveDeps(): AIDeps {
   const key = process.env.GEMINI_API_KEY;
+  const adaptionKey = process.env.ADAPTION_API_KEY?.trim();
+  const modelId = process.env.ADAPTION_MODEL?.trim();
+  const teachModel = adaptionKey && modelId ? "adaption:" + modelId : undefined;
   const backup = process.env.OPENROUTER_API_KEY?.trim();
   const gemini = key ? (ai ??= new GoogleGenAI({ apiKey: key })) : null;
   const admin = createAdminSupabase();
 
   return {
     models: gemini ? modelChain(process.env) : [],
+    teachModel,
     backup: backup ? FREE_MODEL : undefined,
     async generate(req) {
+      if (req.model === teachModel && adaptionKey && modelId) return teachReply(req, adaptionKey, modelId);
       if (req.model === FREE_MODEL && backup) return openRouter(req, backup);
       if (!gemini) throw new Error("Gemini unavailable");
       const { model, system, parts, jsonSchema, signal, timeoutMs } = req;
@@ -34,7 +40,8 @@ export function liveDeps(): AIDeps {
           config: {
             abortSignal: signal,
             // Only callJSON schedules retries. Otherwise one SDK request can consume the whole route.
-            httpOptions: { timeout: timeoutMs, retryOptions: { attempts: 1 } },
+            // Google refuses a deadline under ten seconds outright; the signal above still stops us sooner.
+            httpOptions: { timeout: Math.max(timeoutMs, 10_000), retryOptions: { attempts: 1 } },
             systemInstruction: system,
             responseMimeType: "application/json",
             responseJsonSchema: jsonSchema,

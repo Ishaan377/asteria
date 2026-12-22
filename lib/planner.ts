@@ -39,6 +39,11 @@ export function nextExams<T extends Pick<PlannerEvent, "kind" | "starts_at">>(ev
     .slice(0, n);
 }
 
+/** "Tue 22 Dec". A fixed locale, so the server and the browser write the same words. */
+export function formatDay(iso: string) {
+  return new Date(iso).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
+}
+
 export function sameDay(a: Date, b: Date) {
   return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
 }

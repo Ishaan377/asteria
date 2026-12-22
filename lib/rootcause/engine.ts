@@ -72,6 +72,20 @@ export function nextStep(s: RCState): { nodeId: string; followUp: boolean } | nu
   return null;
 }
 
+/** The concept a wrong answer here would lead to, so its questions can be fetched while this one is being answered. */
+export function upNext(s: RCState, graph: Graph): string | null {
+  const now = nextStep(s);
+  if (!now) return null;
+  let after = s;
+  // A wrong answer brings a second question on the same concept first, and only then the one beneath it.
+  for (let i = 0; i < 2; i++) {
+    after = recordAnswer(after, graph, now.nodeId, { grade: "wrong", confidence: "sure", repeatMisconception: false });
+    const step = after.done ? null : nextStep(after);
+    if (step?.nodeId !== now.nodeId) return step?.nodeId ?? null;
+  }
+  return null;
+}
+
 export function recordAnswer(prev: RCState, graph: Graph, nodeId: string, a: Answer): RCState {
   const s: RCState = {
     ...prev,

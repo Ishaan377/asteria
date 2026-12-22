@@ -1,8 +1,11 @@
 import { z } from "zod";
 import { sanitizeGraph } from "@/lib/graph/dag";
+import { setMaths } from "@/lib/maths";
+import { MOODS } from "@/lib/mood";
+import { mixUp } from "./wording";
 
-// These checks run on fresh and cached responses. Leave the original maths, names and answers intact.
-const text = (max: number) => z.string().max(max).refine((s) => s.trim().length > 0, "Provide non-empty text.");
+// These checks run on fresh and cached responses. Only the notation is tidied: x^2 is set as x², never recalculated.
+const text = (max: number) => z.string().overwrite(setMaths).max(max).refine((s) => s.trim().length > 0, "Provide non-empty text.");
 const distinct = (values: string[]) =>
   new Set(values.map((s) => s.trim().replace(/\s+/g, " ").toLowerCase())).size === values.length;
 
@@ -66,7 +69,7 @@ const Option = z.object({
   text: text(200),
   correct: z.boolean(),
   misconceptionTag: z.string().max(40).describe("short kebab-case tag naming the misconception this wrong option reveals; empty for the correct option"),
-  misconception: z.string().max(200).describe("one sentence describing the mistaken belief behind this option; empty for the correct option"),
+  misconception: z.string().overwrite(mixUp).max(200).describe("one sentence naming the mix-up behind this option, starting with a verb; empty for the correct option"),
 });
 const MCQ = z.object({
   prompt: text(400),
@@ -84,7 +87,7 @@ export const DiagnosticSchema = z.object({ main: MCQ, followUp: MCQ })
 export const LessonSchema = z.object({
   keyIdea: text(200).describe("the one sentence to remember"),
   explanation: text(1400).describe("2-4 short paragraphs separated by blank lines, plain words, builds from what the student already knows"),
-  workedExample: text(900).describe("a step-by-step worked example, one step per line"),
+  workedExample: text(900).describe("a worked example: the first line is 'Problem: ...', then one step per line"),
   cites: z.array(z.number().int()).max(6).describe("pages of the student's notes this lesson draws on"),
   check: z.array(MCQ).length(3).refine((items) => distinct(items.map((q) => q.prompt)), "Give three different questions.").describe("three quick check questions, easy to medium"),
 });
@@ -96,12 +99,14 @@ export function lessonForNotes(notes: string) {
 }
 
 export const TeachReplySchema = z.object({
-  reply: text(500).describe("the classmate's next message: one short question or reaction"),
+  // First, so the feeling is settled on what was said before the next question is thought of.
+  mood: z.enum(MOODS).optional().describe("how the student's last message landed, judged only on what it says"),
+  reply: text(500).describe("the classmate's next message: one short question or reaction, in that mood"),
 });
 
 export const TeachReportSchema = z.object({
   good: z.array(text(200)).max(5).describe("things the student explained correctly"),
-  skipped: z.array(text(200)).max(5).describe("important parts they left out"),
+  skipped: z.array(text(200)).max(5).describe("parts they left out, if any"),
   wrong: z
     .array(
       z.object({
@@ -112,7 +117,7 @@ export const TeachReportSchema = z.object({
       }),
     )
     .max(5),
-  verdict: z.enum(["correct", "partial", "wrong"]).describe("correct = sound and complete enough to teach a classmate; partial = right idea with gaps; wrong = a core misconception"),
+  verdict: z.enum(["correct", "partial", "wrong"]).describe("correct = the main idea, shown with a reason or example, and nothing wrong; partial = incomplete, or only a definition repeated; wrong = a core misconception"),
   summary: text(300).describe("one or two encouraging, honest sentences"),
 }).refine((r) => r.verdict === "partial" || (r.verdict === "correct" ? !r.wrong.length : r.wrong.length > 0),
   "A wrong verdict needs a specific incorrect claim and correction. A correct verdict cannot list incorrect claims.");
@@ -131,16 +136,16 @@ export const FlawSchema = z.object({
         text: text(300),
         flawed: z.boolean(),
         misconceptionTag: z.string().max(40).describe("empty for a correct step"),
-        misconception: z.string().max(200).describe("the mistaken belief behind a flawed step; empty for a correct step"),
-        fix: z.string().max(300).describe("the corrected step; empty for a correct step"),
+        misconception: z.string().overwrite(mixUp).max(200).describe("one sentence naming the mix-up behind a flawed step, starting with a verb; empty for a correct step"),
+        fix: z.string().overwrite(setMaths).max(300).describe("the corrected step; empty for a correct step"),
       }),
     )
     .min(4)
     .max(8)
     .refine((steps) => {
       const mistakes = steps.filter((s) => s.flawed);
-      return mistakes.length >= 1 && mistakes.length <= 2 && mistakes.every((s) => s.fix.trim() && s.misconception.trim() && s.fix.trim() !== s.text.trim());
-    }, "Plant one or two mistakes. For each give the misconception and a corrected step different from the original."),
+      return mistakes.length === 1 && mistakes.every((s) => s.fix.trim() && s.misconception.trim() && s.fix.trim() !== s.text.trim());
+    }, "Mark exactly one step as flawed: where it first goes wrong, not the steps that follow from it. Give its misconception and a corrected step different from the original."),
 });
 
 export const XraySchema = z.object({
@@ -149,8 +154,8 @@ export const XraySchema = z.object({
   brokenLine: z.number().int().describe("index (0-based) of the first line where the reasoning goes wrong, or -1 if it is all correct"),
   nodeId: z.string().max(60).describe("id of the concept from the list that the mistake is really about, or empty if none fits"),
   misconceptionTag: z.string().max(40),
-  misconception: z.string().max(240).describe("the mistaken belief that explains the error"),
-  explanation: z.string().max(600).describe("why that line is wrong, in plain words"),
+  misconception: z.string().overwrite(mixUp).max(240).describe("one sentence naming the mix-up that explains the error, starting with a verb"),
+  explanation: z.string().overwrite(setMaths).max(600).describe("why that line is wrong, in plain words"),
   correctedLine: z.string().max(300),
 }).refine((x) => {
   // An unreadable photo must never create a misconception in the student's history.

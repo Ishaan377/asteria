@@ -1,7 +1,8 @@
 /** Which Gemini models the app asks, in order, and how to tell a model that is out of its daily free quota. */
 
-/** Tried after the main model when it is out of its daily free quota or busy: each model has its own quota. */
-const DEFAULT_FALLBACKS = "gemini-3.7-flash,gemini-3.6-flash,gemini-3.5-flash,gemini-3.5-flash-lite";
+/** Tried after the main model when it is out of its daily free quota or busy: each model has its own quota.
+ *  The Lite models come first because they allow far more questions a day and answer fastest. */
+const DEFAULT_FALLBACKS = "gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-3.7-flash,gemini-3.6-flash,gemini-3.5-flash";
 
 /** The main model (GEMINI_MODEL), then the fallbacks (GEMINI_FALLBACK_MODELS, comma-separated; empty turns them off). */
 export function modelChain(env: Record<string, string | undefined>): string[] {

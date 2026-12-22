@@ -61,6 +61,22 @@ const rateLimited = () => Object.assign(new Error("429"), { status: 429 });
 const base = { userId: "user-1", schema, system: "s", parts: [{ text: "q" }] };
 
 describe("callJSON", () => {
+  it("limits Adaption to minimized Teach Back prompts and falls back on invalid JSON or outages", async () => {
+    for (const first of [busy(), { text: "invalid" }, good]) {
+      const { deps, asked } = makeModelDeps({ gemini: [good], teach: [first] });
+      deps.models = ["gemini"];
+      deps.teachModel = "teach";
+      const generate = vi.spyOn(deps, "generate");
+      setAIDepsForTests(deps);
+      await callJSON(base);
+      const served = vi.fn();
+      await expect(callJSON({ ...base, teachPrompt: "summary only", served })).resolves.toEqual({ answer: 4 });
+      expect(served.mock.calls).toEqual([[first === good ? "teach" : "gemini"]]); // a fallback answer is credited to the fallback
+      expect(asked).toEqual(first === good ? ["gemini", "teach"] : ["gemini", "teach", "gemini"]);
+      expect(generate.mock.calls[1][0].parts).toEqual([{ text: "summary only" }]);
+      if (first !== good) expect(generate.mock.calls[2][0].parts).toEqual(base.parts);
+    }
+  });
   it("repairs map links before retrying, caches only the validated map and refuses ambiguous repairs", async () => {
     const nodes = ["one","two","three"].map(id => ({ id, name: id, summary: id, pages: [1], fromNotes: true }));
     const links = [{ source: "one", target: "two", strength: 1 }, { source: "two", target: "three", strength: 1 }];
@@ -362,5 +378,79 @@ describe("callJSON", () => {
     expect(f.asked).toEqual(["a"]);
     vi.advanceTimersByTime(3_600_000);
     await expect(callJSON(base)).resolves.toEqual({ answer: 4 });
+  });
+
+  describe("when a model is slow", () => {
+    /** Each model answers after its own number of milliseconds, or never. */
+    function timed(times: Record<string, number | null>) {
+      const asked: [string, number][] = [], stopped: string[] = [], start = Date.now(), base = makeDeps([]);
+      const deps: AIDeps = {
+        ...base.deps,
+        models: Object.keys(times),
+        generate: ({ model, signal }) => new Promise((resolve, reject) => {
+          asked.push([model, Date.now() - start]);
+          const wait = times[model], timer = wait === null ? undefined : setTimeout(() => resolve({ text: `{"answer":${Object.keys(times).indexOf(model)}}` }), wait);
+          signal.addEventListener("abort", () => { clearTimeout(timer); stopped.push(model); reject(new DOMException("stopped", "AbortError")); }, { once: true });
+        }),
+      };
+      return { deps, asked, stopped, usage: base.usage };
+    }
+    beforeEach(() => void vi.useFakeTimers());
+
+    // Breaks if a student waits out one stuck model before the next is even asked.
+    it("asks the next one while the first is still thinking, and takes whichever answers first", async () => {
+      const f = timed({ a: null, b: 2_000 }), seen: string[] = [];
+      setAIDepsForTests(f.deps);
+      const start = Date.now(), result = callJSON({ ...base, report: (phase: string) => void seen.push(phase) });
+      await vi.advanceTimersByTimeAsync(8_000);
+      await expect(result).resolves.toEqual({ answer: 1 });
+      expect(f.asked).toEqual([["a", 0], ["b", 6_000]]);
+      expect(f.stopped).toEqual(["a"]);
+      expect(seen).toEqual(["generating", "slow", "checking"]);
+      expect(Date.now() - start).toBe(8_000);
+      expect(f.usage.get("user-1")).toBe(1); // still one question for the student's daily limit
+      expect(vi.getTimerCount()).toBe(0);
+    });
+
+    // Breaks if an answer that is nearly there is thrown away to start again somewhere else.
+    it("keeps a slow answer that arrives before the next one's", async () => {
+      const f = timed({ a: 17_000, b: 30_000, c: 30_000 });
+      setAIDepsForTests(f.deps);
+      const result = callJSON(base);
+      await vi.advanceTimersByTimeAsync(17_000);
+      await expect(result).resolves.toEqual({ answer: 0 });
+      expect(f.asked).toEqual([["a", 0], ["b", 6_000], ["c", 12_000]]);
+      expect(f.stopped).toEqual(["b", "c"]);
+    });
+
+    it("starts with the quicker one next time", async () => {
+      const f = timed({ a: null, b: 1_000 });
+      setAIDepsForTests(f.deps);
+      const first = callJSON(base);
+      await vi.advanceTimersByTimeAsync(7_000);
+      await first;
+      const second = callJSON(base);
+      await vi.advanceTimersByTimeAsync(1_000);
+      await second;
+      expect(f.asked.map(([m]) => m)).toEqual(["a", "b", "b"]);
+    });
+
+    it("gives a map more time before asking twice, and stops everyone at the limit", async () => {
+      const f = timed({ a: null, b: null });
+      setAIDepsForTests(f.deps);
+      const result = expect(callJSON({ ...base, budget: aiBudget(undefined, true) })).rejects.toMatchObject({ code: "timeout" });
+      await vi.advanceTimersByTimeAsync(100_000);
+      await result;
+      expect(f.asked[1]).toEqual(["b", 16_000]);
+      expect(f.stopped).toContain("a");
+      expect(vi.getTimerCount()).toBe(0);
+    });
+  });
+
+  it("tries a little longer when there are more models to ask", async () => {
+    const f = makeModelDeps(Object.fromEntries(["a", "b", "c", "d", "e", "f"].map((m) => [m, [busy()]])));
+    setAIDepsForTests(f.deps);
+    await expect(callJSON(base)).rejects.toMatchObject({ code: "busy" });
+    expect(f.asked).toEqual(["a", "b", "c", "d", "e", "f", "a", "b", "c", "d"]);
   });
 });

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { nextStepAfter, stepHref } from "./flow";
+import { nextStepAfter, stepHref, TRY_BASE } from "./flow";
 
 describe("nextStepAfter", () => {
   it("investigates the concept an X-ray flagged", () => {
@@ -21,7 +21,7 @@ describe("nextStepAfter", () => {
     expect(nextStepAfter({ kind: "flaw", nodeId: "f", passed: false })).toEqual({ feature: "lesson", nodeId: "f" });
   });
   it("retests the concept the student was originally stuck on once its root cause is fixed", () => {
-    expect(nextStepAfter({ kind: "flaw", nodeId: "fractions", passed: true, target: "chain-rule" })).toEqual({ feature: "retest", nodeId: "chain-rule" });
+    expect(nextStepAfter({ kind: "flaw", nodeId: "fractions", passed: true, target: "chain-rule" })).toEqual({ feature: "retest", nodeId: "chain-rule", fixed: "fractions" });
     expect(nextStepAfter({ kind: "flaw", nodeId: "fractions", passed: false, target: "chain-rule" })).toEqual({ feature: "lesson", nodeId: "fractions" });
     expect(nextStepAfter({ kind: "flaw", nodeId: "f", passed: true, target: "f" })).toEqual({ feature: "review-scheduled", nodeId: "f" });
   });
@@ -32,5 +32,12 @@ describe("stepHref", () => {
     expect(stepHref("m1", { feature: "lesson", nodeId: "fractions" }, "chain-rule")).toBe("/app/map/m1/lesson?node=fractions&target=chain-rule");
     expect(stepHref("m1", { feature: "review-scheduled", nodeId: "f" })).toBe("/app/map/m1?root=f");
     expect(stepHref("m1", { feature: "retest", nodeId: "chain-rule" }, "chain-rule")).toBe("/app/map/m1/rootcause?node=chain-rule&step=retest");
+  });
+  // Breaks if the public sample sends someone without an account into /app, which would ask them to sign in.
+  it("keeps the public sample's steps under /try", () => {
+    expect(stepHref("sample", { feature: "lesson", nodeId: "fractions" }, "slope", TRY_BASE)).toBe("/try/lesson?node=fractions&target=slope");
+    expect(stepHref("m1", { feature: "retest", nodeId: "chain-rule", fixed: "ohm's law" })).toBe("/app/map/m1/rootcause?node=chain-rule&step=retest&fixed=ohm's%20law");
+    expect(stepHref("sample", { feature: "retest", nodeId: "slope" }, "slope", TRY_BASE)).toBe("/try/rootcause?node=slope&step=retest");
+    expect(stepHref("sample", { feature: "review-scheduled", nodeId: "f" }, null, TRY_BASE)).toBe("/try/map?root=f");
   });
 });

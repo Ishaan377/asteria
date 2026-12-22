@@ -51,3 +51,6 @@ next-env.d.ts
 
 .vercel
 .env*
+
+# the local database of scripts/dev-local.mjs --keep
+/.local-data/

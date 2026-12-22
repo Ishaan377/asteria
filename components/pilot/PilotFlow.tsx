@@ -42,7 +42,7 @@ export function PilotFlow(props: {
     <div className="grid gap-6">
       <ol className="flex flex-wrap gap-2" aria-label="Study steps">
         {STEPS.map((s, i) => (
-          <li key={s.stage} className={`chip ${i === idx ? "bg-mint font-bold" : i < idx ? "text-muted" : ""}`} aria-current={i === idx ? "step" : undefined}>
+          <li key={s.stage} className={`chip ${i === idx ? "bg-indigo text-white font-bold" : i < idx ? "text-muted" : ""}`} aria-current={i === idx ? "step" : undefined}>
             {i < idx ? "✓ " : `${i + 1}. `}{s.label}
           </li>
         ))}
@@ -55,8 +55,8 @@ export function PilotFlow(props: {
         <div className="grid gap-3">
           <p className="max-w-2xl text-muted">
             {props.target
-              ? <>Backtrack will now ask a few questions to find <em>why</em> this topic is hard for you. Tap how sure you are each time; be honest, it helps the diagnosis.</>
-              : <>You got every question in Quiz 1 right, so there&apos;s no obvious weak spot. Pick the topic that still feels hardest and Backtrack will check what&apos;s underneath it.</>}
+              ? <>Asteria will now ask a few questions to find <em>why</em> this topic is hard for you. Tap how sure you are each time; be honest, it helps the diagnosis.</>
+              : <>You got every question in Quiz 1 right, so there&apos;s no obvious weak spot. Pick the topic that still feels hardest and Asteria will check what&apos;s underneath it.</>}
           </p>
           <RootCauseRunner mapId={props.mapId} subjectId={props.subjectId} graph={props.graph} mastery={props.mastery} recentGreen={[]} initialTarget={props.target} onComplete={async (r) => { await finishDiagnosis(code, r); done(); }} />
         </div>
@@ -82,8 +82,8 @@ function FeedbackForm({ code, onDone }: { code: string; onDone: () => void }) {
   return (
     <form className="card p-6 grid gap-4 max-w-2xl" onSubmit={async (e) => { e.preventDefault(); if (!diagnosis) return; setBusy(true); await submitFeedback(code, { diagnosis, comment }); onDone(); }}>
       <fieldset className="grid gap-2">
-        <legend className="font-display text-2xl font-extrabold mb-2">Was the diagnosis right?</legend>
-        <p className="text-muted">Did Backtrack find the real reason this topic was hard for you?</p>
+        <legend className="font-display text-2xl font-bold mb-2">Was the diagnosis right?</legend>
+        <p className="text-muted">Did Asteria find the real reason this topic was hard for you?</p>
         <div className="flex flex-wrap gap-2">
           {(["yes", "partly", "no"] as const).map((d) => (
             <label key={d} className={`btn ${diagnosis === d ? "btn-primary" : "btn-soft"}`}>

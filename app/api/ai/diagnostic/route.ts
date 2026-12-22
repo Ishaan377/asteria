@@ -13,7 +13,7 @@ const Body = z.object({ mapId: z.uuid(), nodeId: z.string().max(60), round: z.nu
 
 /** Two diagnostic questions (main + follow-up) on one concept, plus this student's past misconceptions there. */
 export async function POST(req: Request) {
-  const budget = aiBudget(req.signal, false, req.headers.get("x-backtrack-backup") === "yes");
+  const budget = aiBudget(req.signal, false, req.headers.get("x-asteria-backup") === "yes");
   const user = await getSessionUser();
   if (!user) return NextResponse.json({ error: "Sign in first." }, { status: 401 });
   const parsed = Body.safeParse(await req.json().catch(() => null));

@@ -22,7 +22,7 @@ type Fix = { id: string; text: string; misconceptionTag: string; misconception: 
  * (flaw_rounds is service-role only) and never sent to the browser until grading.
  */
 export async function POST(req: Request) {
-  const budget = aiBudget(req.signal, false, req.headers.get("x-backtrack-backup") === "yes");
+  const budget = aiBudget(req.signal, false, req.headers.get("x-asteria-backup") === "yes");
   const user = await getSessionUser();
   if (!user) return NextResponse.json({ error: "Sign in first." }, { status: 401 });
   const parsed = Body.safeParse(await req.json().catch(() => null));
@@ -37,7 +37,7 @@ export async function POST(req: Request) {
         const out = await callJSON({ budget, report, userId: user.id, schema: FlawSchema, system: FLAW_SYSTEM, parts: [{ text: flawUserText(ctx) }] });
         const steps = out.steps.map((s, i) => ({ ...s, id: `s${i + 1}` }));
         const flawed = steps.filter((s) => s.flawed);
-        if (flawed.length < 1 || flawed.length > 2) throw new AIError("invalid");
+        if (flawed.length !== 1) throw new AIError("invalid");
         const fixes: Fix[] = flawed.map((s) => ({ id: s.id, text: s.text, misconceptionTag: s.misconceptionTag, misconception: s.misconception, fix: s.fix }));
         const { data, error } = await admin
           .from("flaw_rounds")

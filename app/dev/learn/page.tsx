@@ -38,7 +38,7 @@ export default function DevLearn() {
           call={async ({ turns, finish }) => {
             await new Promise((r) => setTimeout(r, 300));
             if (finish) return { report: { good: ["Slope is rise over run"], skipped: ["What a negative slope means"], wrong: [{ claim: "Slope is run over rise", fix: "It's rise over run: vertical change divided by horizontal change.", misconceptionTag: "run-over-rise", page: 3 }], verdict: "partial" as const, summary: "You have the core idea; one mix-up to fix." } };
-            return { reply: turns.length < 3 ? "Wait, why do you divide by the run and not the rise?" : "What would a negative slope look like?" };
+            return { reply: turns.length < 3 ? "Wait, why do you divide by the run and not the rise?" : "What would a negative slope look like?", via: "a scripted sample" };
           }}
         />
       )}

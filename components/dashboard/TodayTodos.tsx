@@ -4,7 +4,7 @@ import { useOptimistic, useState, useTransition } from "react";
 import { Check } from "lucide-react";
 import { createTodo, toggleTodo } from "@/app/app/planner/actions";
 import type { TodoRow } from "@/lib/db/types";
-import { formatDay } from "@/components/planner/Countdown";
+import { DueDay } from "@/components/planner/Countdown";
 
 export function TodayTodos({ todos, subjects }: { todos: TodoRow[]; subjects: { id: string; name: string; color: string }[] }) {
   const [list, apply] = useOptimistic(todos, (l: TodoRow[], id: string) => l.filter((t) => t.id !== id));
@@ -29,7 +29,7 @@ export function TodayTodos({ todos, subjects }: { todos: TodoRow[]; subjects: { 
               </button>
               <span className="w-1.5 h-6 rounded-full" style={{ background: sub(t.subject_id)?.color ?? "var(--line)" }} aria-hidden />
               <span className="flex-1 min-w-0 font-semibold truncate">{t.title}</span>
-              {t.due_date && <span className="text-sm text-muted whitespace-nowrap">{formatDay(t.due_date + "T12:00")}</span>}
+              {t.due_date && <span className="text-sm text-muted whitespace-nowrap"><DueDay date={t.due_date} /></span>}
             </li>
           ))}
         </ul>

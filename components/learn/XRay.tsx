@@ -93,7 +93,7 @@ export function XRay({ maps, defaultMapId }: { maps: MapOption[]; defaultMapId: 
             <input ref={camRef} type="file" accept="image/*" capture="environment" className="sr-only" onChange={pick} aria-label="Take a photo" />
             <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" onChange={pick} aria-label="Upload a photo" />
           </div>
-          <p className="text-xs text-muted">Photos are sent to Google&apos;s free Gemini AI to be read and aren&apos;t stored by Backtrack. Don&apos;t include names or faces.</p>
+          <p className="text-xs text-muted">Photos are sent to Google&apos;s free Gemini AI to be read and aren&apos;t stored by Asteria. Don&apos;t include names or faces.</p>
         </div>
       </div>
 
@@ -101,7 +101,7 @@ export function XRay({ maps, defaultMapId }: { maps: MapOption[]; defaultMapId: 
         {busy && <AIWait phase={progress} label={`Reading your working…`} />}
         {error && (
           <div role="alert" className="card p-5 grid gap-3">
-            <p className="font-semibold text-[#8a2443]">{error}</p>
+            <p className="font-semibold text-bad">{error}</p>
             <button className="btn btn-soft btn-sm justify-self-start" onClick={() => fileRef.current?.click()}><RotateCcw size={16} aria-hidden /> Try another photo</button>
           </div>
         )}
@@ -109,20 +109,20 @@ export function XRay({ maps, defaultMapId }: { maps: MapOption[]; defaultMapId: 
         {result && result.readable && (
           <>
             <section className="card p-5" aria-labelledby="lines-h">
-              <h2 id="lines-h" className="text-xl font-extrabold">Your working</h2>
+              <h2 id="lines-h" className="text-xl font-bold">Your working</h2>
               <ol className="mt-3 grid gap-1.5 font-mono text-[0.95rem]">
                 {result.lines.map((l, i) => (
                   <li key={i} className={`rounded-lg px-3 py-1.5 ${i === result.brokenLine ? "bg-m-gap/15 ring-2 ring-m-gap" : i > result.brokenLine && result.brokenLine >= 0 ? "text-muted" : ""}`}>
                     {l}
-                    {i === result.brokenLine && <span className="block font-sans text-sm font-bold text-[#8a2443]">This is where it goes wrong</span>}
+                    {i === result.brokenLine && <span className="block font-sans text-sm font-bold text-bad">This is where it goes wrong</span>}
                   </li>
                 ))}
               </ol>
             </section>
             {result.brokenLine >= 0 ? (
               <section className="print-card p-6" aria-labelledby="mis-h">
-                <p className="text-sm font-semibold text-muted">The misconception</p>
-                <h2 id="mis-h" className="mt-1 font-display text-2xl font-extrabold">{result.misconception}</h2>
+                <p className="text-sm font-semibold text-muted">The mix-up</p>
+                <h2 id="mis-h" className="mt-1 font-display text-2xl font-bold">{result.misconception}</h2>
                 <p className="mt-3">{result.explanation}</p>
                 {result.correctedLine && <p className="mt-3 rounded-xl bg-m-green/15 px-3 py-2 font-mono">{result.correctedLine}</p>}
                 {result.nodeName && <p className="mt-3 text-muted">This is really about <strong className="text-ink">{result.nodeName}</strong>.</p>}

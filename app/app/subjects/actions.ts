@@ -5,6 +5,8 @@ import { redirect } from "next/navigation";
 import { createServerSupabase } from "@/lib/supabase/server";
 import { SUBJECT_COLORS, SUBJECT_ICONS, type ActionResult } from "@/lib/db/types";
 import type { TopicStatus } from "@/lib/progress";
+import { lookFor } from "@/lib/subject-look";
+import { saveMaterial } from "./materials";
 
 function clean(s: unknown, max: number) {
   return String(s ?? "").trim().slice(0, max);
@@ -20,6 +22,26 @@ export async function createSubject(_: ActionResult, form: FormData): Promise<Ac
   if (error) return { error: "Couldn't save the subject. Try again." };
   revalidatePath("/app", "layout");
   redirect(`/app/subjects/${data.id}`);
+}
+
+/** A new subject and its first notes together, for the one-step start on Home. */
+export async function startSubject(input: { name: string; filename: string; pages: string[] }): Promise<{ id?: string; error?: string }> {
+  const name = clean(input.name, 80);
+  if (!name) return { error: "Say what the notes are for." };
+  const supabase = await createServerSupabase();
+  const { data, error } = await supabase.from("subjects").insert({ name, ...lookFor(name) }).select("id").single();
+  if (error) return { error: "Couldn't save the subject. Try again." };
+  const saved = await saveMaterial({ subjectId: data.id, filename: input.filename, pages: input.pages });
+  // Notes that can't be used shouldn't leave an empty subject behind.
+  if (saved.error) await supabase.from("subjects").delete().eq("id", data.id);
+  // Nothing is refreshed yet: the page would drop the card that is still showing how the map is coming along.
+  return saved.error ? { error: saved.error } : { id: data.id };
+}
+
+/** Opens a map that was just built. Home and Subjects forget what they showed before it existed, so Back is right too. */
+export async function openMap(id: string): Promise<void> {
+  revalidatePath("/app", "layout");
+  redirect(`/app/map/${encodeURIComponent(id)}?new=1`);
 }
 
 export async function renameSubject(id: string, name: string): Promise<ActionResult> {

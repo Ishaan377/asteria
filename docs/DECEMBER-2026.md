@@ -1,0 +1,46 @@
+# What was added for ForgeHacks December 2026
+
+Asteria was called Backtrack until 22 December 2026, and it existed before the hackathon started. This page separates that earlier work from what was built for it.
+
+## Before the kickoff
+
+- The product itself: subjects, notes and PDF import, AI-built concept maps, the Root Cause diagnosis engine, lessons, Teach-Back, Find the Flaw, spaced reviews, Mistake X-ray, planner, classroom pilots, accounts and the database.
+- A public sample at `/try` with a diagnosis, a short lesson and a retest.
+- The first map-first subject page, and a 3D map drawn with `react-force-graph-3d`.
+- An earlier Constellation concept and prototype. Its idea carries over; its code was not copied.
+
+## Added for ForgeHacks
+
+| What | Where |
+| --- | --- |
+| The name Asteria and a new visual design for every screen, including the logo, landing page, Home and learning screens | `app/globals.css`, `components/landing`, `components/dashboard`, [DESIGN.md](../DESIGN.md) |
+| Test maps: type what is on a test and get a map of only those topics and what they rest on. Matching runs in the browser, without AI | `lib/testmap.ts`, `components/tests` |
+| Medals for each subject, a trophy, and five firsts for real learning moments, kept in one cabinet and earned only from answers | `lib/medals.ts`, `lib/milestones.ts`, `components/awards`, `app/app/medals` |
+| Drawings made from a question's own numbers: a wrong answer beside the right one, and lessons whose picture can be dragged. Worked out in code, without AI | `lib/maths.ts`, `components/learn/Figure.tsx`, `components/learn/Play.tsx` |
+| One frame for the app and the sample, with a sidebar on a laptop and a dock on a phone | `components/shell/Frame.tsx` |
+| Landing page showpieces: the X-ray slider, the exploded topic and the departures board | `components/landing` |
+| A new map engine: star shapes that show mastery without relying on colour, a layout that keeps links off other concepts, names that don't collide, a close view with prerequisites and dependents in orbit, and full keyboard control | `components/map/sky`, `lib/graph/constellation.ts`, `lib/graph/system.ts`, `components/map/labels.ts` |
+| The flight between concepts along the real prerequisite route, back to the gap and up again for the retest | `components/travel`, `lib/travel.ts`, `lib/graph/route.ts` |
+| Four synthesized sound cues, off by default | `lib/sound.ts` |
+| The sample now runs the whole loop: diagnosis, lesson, Teach-Back, Find the Flaw, retest and map. Mastery comes from the same scoring rules as the main app | `app/try`, `components/try`, `lib/demo` |
+| Subject page: the map first, with topics behind one disclosure | `components/subjects` |
+| Adaption as an optional provider for Teach-Back questions, and a line on screen naming the model that answered | `lib/ai/adaption.ts`, `lib/ai/provider.ts` |
+| An offline experiment for customizing Teach-Back questions, with original examples, held-out cases and a rule-based scorer | `experiments/teachback` |
+| One-step start: drop in notes on Home, say what they are for, and get the map. A PDF is read in the browser and never uploaded | `components/upload/FirstNotes.tsx`, `components/upload/notes.ts` |
+| Account pages: keep a guest's work with an email, change a name or password, delete everything at once. A plain-words privacy page, and pages for missing links and errors | `app/auth`, `components/settings`, `app/privacy`, `components/shell/Lost.tsx` |
+| Waiting less for the AI: a slow model keeps going while the next one is asked beside it, and the next concept's questions are fetched while you answer | `lib/ai/client.ts`, `components/learn/questions.ts` |
+| AI text tidied before anyone sees it: x^2 set as x², mix-ups written to the student, worked examples split into steps, one planted mistake per round | `lib/ai/wording.ts`, `lib/maths.ts`, `lib/ai/prompts` |
+| A local mode that switches off every hosted service, and one that runs the whole app with a real Postgres and accounts on one computer | `scripts/dev-sandbox.mjs`, `scripts/dev-local.mjs`, `scripts/local` |
+| Aster, the classmate you teach: a character in 3D and 2D, modelled and animated in code, who reacts to each explanation. Both versions follow one movement engine, and each device gets the one it can run | `components/classmate`, `lib/mood.ts` |
+| A sidebar of drifting stars, where the open tab is the stars under it, lit | `components/shell/StarRows.tsx`, `components/shell/stars.ts` |
+| Table permissions as a migration, so a new Supabase project works, and a health page | `supabase/migrations/0003_grants.sql`, `app/api/health` |
+
+## What has and hasn't been shown
+
+- The sample's classmate follows a script. It is not an AI model, and the page says so.
+- With live Gemini, on 22 December: two sets of notes (a physics PDF and pasted biology) went through the whole loop, from map to retest, on a local copy. I checked the answers of the 13 different main questions from one run by hand, and each was right. Mistake X-ray found the wrong line in one made-up photo of working. That is a small sample, checked by the builder.
+- Gemini's free tier was overloaded for part of that evening. Some answers took 10 to 20 seconds.
+- Adaption has been tested with mocked replies only. No model has been trained or scored yet.
+- No student has used it yet, so there is no evidence about learning.
+
+AI tools used while building: Claude Code, for implementation, writing and testing.

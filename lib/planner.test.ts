@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { daysUntil, monthGrid, nextExams, type PlannerEvent } from "./planner";
+import { daysUntil, formatDay, monthGrid, nextExams, type PlannerEvent } from "./planner";
 
 describe("daysUntil", () => {
   it("counts calendar days in local time", () => {
@@ -42,4 +42,8 @@ describe("nextExams", () => {
     const list = [ev("a", "exam", "2026-12-20T10:00:00+05:30"), ev("b", "exam", "2026-12-21T10:00:00+05:30")];
     expect(nextExams(list, now, 1).map((e) => e.id)).toEqual(["a"]);
   });
+});
+
+describe("formatDay", () => {
+  it("writes a day in words, the same on every machine", () => expect(formatDay("2026-12-22T12:00")).toBe("Tue 22 Dec"));
 });

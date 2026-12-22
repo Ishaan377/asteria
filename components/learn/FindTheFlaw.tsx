@@ -1,5 +1,6 @@
 "use client";
 
+import { flawLine } from "@/lib/milestones";
 import { postAI, type AIPhase, type Report } from "@/lib/ai/progress";
 import { AIWait } from "@/components/ui/AIWait";
 import { StudyBackup } from "@/components/learn/StudyBackup";
@@ -10,7 +11,11 @@ import { Check, RotateCcw, ShieldAlert } from "lucide-react";
 import { nextStepAfter } from "@/lib/flow";
 import { recordOutcome } from "@/app/app/map/[id]/learn-actions";
 import { MasteredMoment } from "./MasteredMoment";
+import { MedalEarned } from "@/components/awards/MedalEarned";
+import { MathText } from "@/components/ui/MathText";
+import { looksMath } from "@/lib/maths";
 import { NextStepBar } from "./NextStepBar";
+import { StudyUpdate, useStudy } from "@/components/travel/StudyProvider";
 
 type Round = { roundId: string; problem: string; steps: { id: string; text: string }[]; flawCount: number };
 type Fix = { id: string; text: string; misconceptionTag: string; misconception: string; fix: string };
@@ -27,7 +32,8 @@ function liveApi(mapId: string, nodeId: string, report?: Report): Api {
   return { create: () => post({ mode: "create", mapId, nodeId }), grade: (roundId, picked) => post({ mode: "grade", roundId, picked }) };
 }
 
-export function FindTheFlaw({ mapId, nodeId, nodeName, target, targetName, opens = [], api, persist = true }: { mapId: string; nodeId: string; nodeName: string; target?: string | null; targetName?: string | null; opens?: string[]; api?: Api; persist?: boolean }) {
+export function FindTheFlaw({ mapId, nodeId, nodeName, target, targetName, opens = [], api, persist = true, onGraded }: { mapId: string; nodeId: string; nodeName: string; target?: string | null; targetName?: string | null; opens?: string[]; api?: Api; persist?: boolean; /** Told the result as soon as it is marked. */ onGraded?: (passed: boolean) => void }) {
+  const study = useStudy();
   const { save, retry } = useSave();
   const [round, setRound] = useState<Round | null>(null);
   const [picked, setPicked] = useState<string[]>([]);
@@ -55,13 +61,14 @@ export function FindTheFlaw({ mapId, nodeId, nodeName, target, targetName, opens
     try {
       const g = await (api ?? liveApi(mapId, nodeId)).grade(round.roundId, picked);
       setGraded(g);
+      onGraded?.(g.passed);
       if (persist)
         save(() => recordOutcome({
           mapId,
           nodeId,
           mastery: g.passed ? "green" : "amber",
           misconceptions: g.fixes.filter((f) => g.misses.includes(f.id)).map((f) => ({ tag: f.misconceptionTag, text: f.misconception })),
-          session: `Find the Flaw on ${nodeName}: ${g.passed ? "passed" : "missed something"}`,
+          session: flawLine(nodeName, g.passed),
         }));
     } catch (e) {
       setError(e instanceof Error ? e.message : "Couldn't check your answer.");
@@ -83,15 +90,17 @@ export function FindTheFlaw({ mapId, nodeId, nodeName, target, targetName, opens
       <AIWait phase={progress} label={`Preparing a challenge on ${nodeName}…`} />
     );
 
+  const maths = looksMath(round.problem, ...round.steps.map((s) => s.text));
   const fixFor = (id: string) => graded?.fixes.find((f) => f.id === id);
   return (
-    <div className="grid gap-4 max-w-3xl">
+    <div className="grid gap-4">
       <SaveNotice retry={retry} />
-      <section className="card p-6">
+      <div className="grid items-start gap-x-8 gap-y-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      <section className="card p-6 lg:sticky lg:top-6">
         <p className="flex items-center gap-2 text-sm font-semibold text-muted"><ShieldAlert size={16} aria-hidden /> A classmate&apos;s solution</p>
-        <p className="mt-2 font-display text-xl font-extrabold whitespace-pre-wrap">{round.problem}</p>
+        <p className="mt-2 font-display text-2xl font-bold whitespace-pre-wrap"><MathText text={round.problem} maths={maths} /></p>
         <p className="mt-2 text-muted">
-          {round.flawCount === 1 ? "There is one mistake" : `There are ${round.flawCount} mistakes`} in the working below. Tap the {round.flawCount === 1 ? "step" : "steps"} where it goes wrong.
+          {round.flawCount === 1 ? "There is one mistake" : `There are ${round.flawCount} mistakes`} in the working below. {round.flawCount === 1 ? "Tap the step where it first goes wrong. The ones that only follow from it are fine." : "Tap the steps where it goes wrong."}
         </p>
       </section>
       <ol className="grid gap-2" aria-label="Solution steps">
@@ -106,20 +115,20 @@ export function FindTheFlaw({ mapId, nodeId, nodeName, target, targetName, opens
                 aria-pressed={on}
                 onClick={() => setPicked((p) => (on ? p.filter((x) => x !== s.id) : [...p, s.id]))}
                 className={`w-full text-left rounded-2xl border-2 px-4 py-3 flex gap-3 transition-colors ${
-                  g === "hit" ? "border-m-green bg-m-green/10" : g === "miss" ? "border-m-gap bg-m-gap/10" : g === "false" ? "border-m-amber bg-m-amber/10" : on ? "border-ink bg-mint/30" : "border-line bg-card hover:border-ink/50"
+                  g === "hit" ? "border-m-green bg-m-green/10" : g === "miss" ? "border-m-gap bg-m-gap/10" : g === "false" ? "border-m-amber bg-m-amber/10" : on ? "border-ink bg-indigo/10" : "border-line bg-card hover:border-ink/50"
                 }`}
               >
                 <span className="grid place-items-center size-7 shrink-0 rounded-full bg-paper-2 text-sm font-bold" aria-hidden>{i + 1}</span>
                 <span className="flex-1">
-                  <span className="block whitespace-pre-wrap">{s.text}</span>
-                  {g === "hit" && <span className="block mt-1 text-sm font-semibold text-[#24603a]">Caught it.</span>}
-                  {g === "miss" && <span className="block mt-1 text-sm font-semibold text-[#8a2443]">You missed this one.</span>}
+                  <span className="block whitespace-pre-wrap"><MathText text={s.text} maths={maths} /></span>
+                  {g === "hit" && <span className="block mt-1 text-sm font-semibold text-good">Caught it.</span>}
+                  {g === "miss" && <span className="block mt-1 text-sm font-semibold text-bad">You missed this one.</span>}
                   {g === "false" && <span className="block mt-1 text-sm font-semibold">This step was actually fine.</span>}
                   {fix && (
                     <span className="block mt-2 rounded-xl bg-paper px-3 py-2 text-sm">
-                      <strong>Should be:</strong> {fix.fix}
+                      <strong>Should be:</strong> <MathText text={fix.fix} maths={maths} />
                       <br />
-                      <span className="text-muted">The mistake comes from thinking: {fix.misconception}</span>
+                      <span className="text-muted">The mix-up: {fix.misconception}</span>
                     </span>
                   )}
                 </span>
@@ -128,21 +137,27 @@ export function FindTheFlaw({ mapId, nodeId, nodeName, target, targetName, opens
             </li>
           );
         })}
-      </ol>
-      {!graded ? (
-        <button className="btn btn-primary justify-self-start" disabled={busy || picked.length === 0} onClick={submit}>
+      {!graded && (
+        <li className="mt-2"><button className="btn btn-primary" disabled={busy || picked.length === 0} onClick={submit}>
           {busy ? "Checking…" : picked.length ? `Check my ${picked.length === 1 ? "pick" : "picks"}` : "Tap a step first"}
-        </button>
-      ) : (
+        </button></li>
+      )}
+      </ol>
+      </div>
+      {graded && (
         <>
           {graded.passed ? (
-            <MasteredMoment nodeName={nodeName} opens={opens} target={targetName} />
+            <>
+              <MasteredMoment nodeName={nodeName} opens={opens} target={targetName} />
+              {study && <MedalEarned graph={study.graph} mastery={{ ...study.mastery, [nodeId]: "green" }} gained={nodeId} subject={study.subject?.name ?? "this subject"} icon={study.subject?.icon} />}
+            </>
           ) : (
-            <p className="font-display text-2xl font-extrabold" role="status">Not quite. Look at the fixes above.</p>
+            <p className="font-display text-2xl font-bold" role="status">Not quite. Look at the fixes above.</p>
           )}
           {(() => {
             const step = nextStepAfter({ kind: "flaw", nodeId, passed: graded.passed, target });
             return (
+              <StudyUpdate mastery={{ [nodeId]: graded.passed ? "green" : "amber" }}>
               <NextStepBar
                 mapId={mapId}
                 step={step}
@@ -153,9 +168,10 @@ export function FindTheFlaw({ mapId, nodeId, nodeName, target, targetName, opens
                     ? "Let's go over the idea once more."
                     : step.feature === "retest"
                       ? `${nodeName} is fixed and will be checked again tomorrow. Now see if ${targetName ?? "the original topic"} makes sense.`
-                      : "It's now marked understood. Backtrack will check it again tomorrow so it sticks."
+                      : "It's now marked understood. Asteria will check it again tomorrow so it sticks."
                 }
               />
+              </StudyUpdate>
             );
           })()}
         </>

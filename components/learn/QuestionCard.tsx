@@ -4,6 +4,9 @@ import { useId, useState } from "react";
 import { Check, X } from "lucide-react";
 import type { MCQ } from "@/lib/rootcause/mcq";
 import type { Confidence } from "@/lib/rootcause/engine";
+import { MathText } from "@/components/ui/MathText";
+import { figureFor, looksMath } from "@/lib/maths";
+import { AnswerFigure } from "./Figure";
 
 export type QuestionResult = { correct: boolean; confidence: Confidence; chosen: MCQ["options"][number] };
 
@@ -35,6 +38,7 @@ export function QuestionCard({
   const [conf, setConf] = useState<Confidence | null>(askConfidence ? null : "unsure");
   const [submitted, setSubmitted] = useState(false);
   const chosen = pick === null ? null : question.options[pick];
+  const maths = looksMath(question.prompt, question.explanation), figure = submitted && chosen ? figureFor(question, chosen.text) : null;
 
   function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -50,21 +54,21 @@ export function QuestionCard({
     <form onSubmit={submit} className="card panel-enter p-5 sm:p-7 grid gap-5">
       {label && <p className="text-sm font-semibold text-muted">{label}</p>}
       <fieldset className="grid gap-2.5" disabled={submitted}>
-        <legend className="font-display text-[clamp(20px,2.4vw,26px)] font-extrabold leading-tight mb-3 whitespace-pre-line">{question.prompt}</legend>
+        <legend className="font-display text-[clamp(20px,2.4vw,26px)] font-bold leading-tight mb-3 whitespace-pre-line"><MathText text={question.prompt} maths={maths} /></legend>
         {question.options.map((o, i) => {
           const state = submitted ? (o.correct ? "right" : i === pick ? "wrong" : "idle") : pick === i ? "picked" : "idle";
           return (
             <label
               key={i}
-              className={`flex items-center gap-3 min-h-13 rounded-2xl border-2 px-4 py-2.5 cursor-pointer transition-colors has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-[#5b61f0] ${
-                state === "right" ? "border-m-green bg-m-green/15" : state === "wrong" ? "border-m-gap bg-m-gap/10" : state === "picked" ? "border-ink bg-mint/30" : "border-line bg-paper hover:border-ink/50"
+              className={`flex items-center gap-3 min-h-13 rounded-2xl border-2 px-4 py-2.5 cursor-pointer transition-colors has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-indigo ${
+                state === "right" ? "border-m-green bg-m-green/15" : state === "wrong" ? "border-m-gap bg-m-gap/10" : state === "picked" ? "border-indigo bg-indigo/10" : "border-line bg-paper hover:border-ink/50"
               }`}
             >
               <input type="radio" name={`${id}-opt`} value={i} aria-label={`${String.fromCharCode(65 + i)}: ${o.text}`} className="sr-only" checked={pick === i} onChange={() => setPick(i)} />
-              <span className={`grid place-items-center size-7 shrink-0 rounded-full border-2 text-sm font-bold ${pick === i ? "bg-ink text-paper border-ink" : "border-line"}`} aria-hidden>
+              <span className={`grid place-items-center size-7 shrink-0 rounded-full border-2 text-sm font-bold ${pick === i ? "bg-indigo text-white border-indigo" : "border-line"}`} aria-hidden>
                 {String.fromCharCode(65 + i)}
               </span>
-              <span className="flex-1 whitespace-pre-line">{o.text}</span>
+              <span className="flex-1 whitespace-pre-line text-lg"><MathText text={o.text} maths={maths} /></span>
               {state === "right" && <Check className="text-m-green" aria-label="Correct answer" />}
               {state === "wrong" && <X className="text-m-gap" aria-label="Your answer, incorrect" />}
             </label>
@@ -79,7 +83,7 @@ export function QuestionCard({
             {CONF.map((c) => (
               <label key={c.id} className="cursor-pointer">
                 <input type="radio" name={`${id}-conf`} value={c.id} aria-label={`${c.label}: ${c.hint}`} className="peer sr-only" checked={conf === c.id} onChange={() => setConf(c.id)} />
-                <span className="grid min-h-13 place-items-center rounded-2xl border-2 border-line bg-paper px-2 py-1.5 text-center peer-checked:border-ink peer-checked:bg-ink peer-checked:text-paper peer-focus-visible:outline-3 peer-focus-visible:outline-[#5b61f0]">
+                <span className="grid min-h-13 place-items-center rounded-2xl border-2 border-line bg-paper px-2 py-1.5 text-center peer-checked:border-indigo peer-checked:bg-indigo peer-checked:text-white peer-focus-visible:outline-3 peer-focus-visible:outline-indigo">
                   <span className="font-bold">{c.label}</span>
                   <span className="text-xs opacity-75">{c.hint}</span>
                 </span>
@@ -90,10 +94,13 @@ export function QuestionCard({
       )}
 
       {submitted && chosen && (
-        <div role="status" className={`rounded-2xl p-4 ${chosen.correct ? "bg-m-green/15" : "bg-m-gap/10"}`}>
+        <div role="status" className={`rounded-2xl p-4 sm:p-5 ${chosen.correct ? "bg-m-green/15" : "bg-m-gap/10"} ${figure ? "grid items-center gap-x-8 gap-y-5 sm:grid-cols-2" : ""}`}>
+          <div>
           <p className="font-bold">{chosen.correct ? (conf === "guess" ? "Right, but you were guessing, so let's make sure." : "Right.") : "Not quite."}</p>
-          {!chosen.correct && chosen.misconception && <p className="mt-1">This answer usually comes from thinking: <em>{chosen.misconception}</em></p>}
-          <p className="mt-1 text-muted">{question.explanation}</p>
+          {!chosen.correct && chosen.misconception && <p className="mt-1">The mix-up behind it: <em><MathText text={chosen.misconception} maths={maths} /></em></p>}
+          <p className="mt-2 text-ink-2"><MathText text={question.explanation} maths={maths} /></p>
+          </div>
+          {figure && <AnswerFigure figure={figure} />}
         </div>
       )}
 

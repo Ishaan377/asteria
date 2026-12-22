@@ -13,6 +13,8 @@ export type JourneyInput = {
   /** Which lesson-and-retest round this is. The demo has one set of checks and retest questions per concept, so
    *  from round 2 on they repeat: still worth practising, but no longer proof of anything. */
   round?: number;
+  /** How many times the lesson's checks have been taken, when that differs from the round. */
+  lessonRound?: number;
 };
 
 export type Journey = {
@@ -37,7 +39,7 @@ export type Journey = {
  * `phrase` gives a concept's name as it reads mid-sentence ("fractions", "the chain rule"). Sentences never hang
  * a verb on a concept name, so plural names ("Related rates") read as well as singular ones.
  */
-export function journey({ target, found, lesson, retest, round = 1 }: JourneyInput, name: (id: string) => string, phrase: (id: string) => string = name): Journey {
+export function journey({ target, found, lesson, retest, round = 1, lessonRound = round }: JourneyInput, name: (id: string) => string, phrase: (id: string) => string = name): Journey {
   const t = phrase(target);
   const F = name(found.focus);
   const f = phrase(found.focus);
@@ -55,7 +57,7 @@ export function journey({ target, found, lesson, retest, round = 1 }: JourneyInp
         : `You got ${f} right, but you weren't sure.`;
 
   const unsureRight = lesson.right - lesson.sure;
-  const practised = `${F}: ${lesson.right} of ${lesson.total} checks right${unsureRight > 0 ? `, ${unsureRight === 1 ? "one" : unsureRight} of them without being sure` : ""}${seen ? `, on try ${round} with the same checks` : ""}.`;
+  const practised = `${F}: ${lesson.right} of ${lesson.total} checks right${unsureRight > 0 ? `, ${unsureRight === 1 ? "one" : unsureRight} of them without being sure` : ""}${lessonRound > 1 ? `, on try ${lessonRound} with the same checks` : ""}.`;
 
   const after = [...new Set(retest.attempts.map((a) => a.nodeId))].map((id) => describe(phrase(id), retest.attempts.filter((a) => a.nodeId === id), seen));
 
@@ -98,7 +100,7 @@ export function journey({ target, found, lesson, retest, round = 1 }: JourneyInp
     // Right answers on repeated questions can't confirm a fix.
     verdict = "nearly";
     headline = found.focus === target ? `You got ${t} right, on questions you'd seen before.` : `You got ${f} and ${t} right, on questions you'd seen before.`;
-    note = "The demo reuses its questions, so this can't confirm the fix. With your own notes, Backtrack writes new questions every round.";
+    note = "The demo reuses its questions, so this can't confirm the fix. With your own notes, Asteria writes new questions every round.";
   }
 
   return { verdict, headline, before, why: found.kind === "unsure" ? null : found.why[0] ?? null, practised, after, note, next };

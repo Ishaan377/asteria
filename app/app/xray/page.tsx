@@ -18,8 +18,8 @@ export default async function XRayPage({ searchParams }: { searchParams: Promise
     .filter((m) => !seen.has(m.label) && seen.add(m.label));
   return (
     <>
-      <PageHeader title="Mistake X-ray" sub="Snap a question you got wrong. Backtrack finds the exact line and the belief behind it." />
-      <div className="px-5 md:px-10 pb-12">
+      <PageHeader title="Mistake X-ray" sub="Snap a question you got wrong. Asteria finds the exact line and the belief behind it." />
+      <div className="px-4 sm:px-6 lg:px-8 pb-12">
         <XRay maps={maps} defaultMapId={map ?? null} />
       </div>
     </>

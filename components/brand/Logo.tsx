@@ -1,36 +1,23 @@
 type Props = { size?: number; className?: string; animate?: boolean; title?: string };
 
-/** Backtrack mark: a concept node with its prerequisites branching down like roots. */
-export function LogoMark({ size = 36, className, animate = false, title = "Backtrack" }: Props) {
+/** The Asteria mark: four concepts joined into a star. The long arm reaches down to the foundation, in mint. */
+export function LogoMark({ size = 36, className, animate = false, title = "Asteria" }: Props) {
   return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 48 48"
-      className={className}
-      role="img"
-      aria-label={title}
-      data-animate={animate || undefined}
-    >
-      <g fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" className="logo-roots">
-        <path d="M24 13 V24" />
-        <path d="M24 24 C24 30 15 29 13 36" />
-        <path d="M24 24 C24 30 33 29 35 36" />
-        <path d="M24 24 V39" />
+    <svg width={size} height={size} viewBox="0 0 48 48" className={className} role="img" aria-label={title} data-animate={animate || undefined}>
+      <path className="logo-star" d="M24 5C25 15.5 28.5 18 40 19C28.5 20 25 24 24 41C23 24 19.5 20 8 19C19.5 18 23 15.5 24 5Z" fill="var(--indigo-soft)" stroke="var(--indigo-soft)" strokeWidth="1.6" strokeLinejoin="round" />
+      <g className="logo-node" fill="currentColor">
+        <circle cx="24" cy="5.5" r="3.4" /><circle cx="40" cy="19" r="3.4" /><circle cx="8" cy="19" r="3.4" />
       </g>
-      <circle cx="24" cy="11" r="6.5" fill="var(--mint)" stroke="currentColor" strokeWidth="2.6" className="logo-node logo-top" />
-      <circle cx="13" cy="37.5" r="4" fill="var(--indigo-soft)" className="logo-node" />
-      <circle cx="35" cy="37.5" r="4" fill="currentColor" className="logo-node" />
-      <circle cx="24" cy="41" r="3.2" fill="currentColor" className="logo-node" />
+      <circle className="logo-node" cx="24" cy="41.5" r="4.6" fill="var(--logo-root, #1fae86)" />
     </svg>
   );
 }
 
 export function Wordmark({ className }: { className?: string }) {
   return (
-    <span className={`inline-flex items-center gap-2 font-display font-extrabold tracking-[-0.04em] ${className ?? ""}`}>
-      <LogoMark size={30} />
-      <span className="text-[1.35rem] leading-none">backtrack</span>
+    <span className={`inline-flex items-center gap-2.5 font-display font-bold tracking-[-0.03em] ${className ?? ""}`}>
+      <LogoMark size={32} />
+      <span className="text-[1.5rem] leading-none">Asteria</span>
     </span>
   );
 }

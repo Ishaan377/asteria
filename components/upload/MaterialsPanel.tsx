@@ -2,16 +2,18 @@
 
 import { BackupChoice } from "@/components/ui/BackupChoice";
 
-import { useRef, useState, useTransition } from "react";
+import { startTransition, useRef, useState, useTransition } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Check, ClipboardPaste, FileText, Network, Trash2, Upload } from "lucide-react";
+import { openMap } from "@/app/app/subjects/actions";
 import { deleteMaterial, saveMaterial } from "@/app/app/subjects/materials";
 import type { MaterialRow } from "@/lib/db/types";
-import { createBrowserSupabase } from "@/lib/supabase/client";
 import { postAI, type AIPhase } from "@/lib/ai/progress";
 import { AIWait } from "@/components/ui/AIWait";
+import { NotesError, readNotes } from "./notes";
 
-export function MaterialsPanel({ subjectId, materials, hasMap }: { subjectId: string; materials: MaterialRow[]; hasMap: boolean; topicTitles: string[] }) {
+export function MaterialsPanel({ subjectId, materials, hasMap }: { subjectId: string; materials: MaterialRow[]; hasMap: boolean }) {
   const router = useRouter();
   const fileRef = useRef<HTMLInputElement>(null);
   const pasteRef = useRef<HTMLDialogElement>(null);
@@ -25,47 +27,24 @@ export function MaterialsPanel({ subjectId, materials, hasMap }: { subjectId: st
   const [pending, start] = useTransition();
 
   async function handleFiles(files: FileList | File[]) {
-    if (uploading || building) return;
+    if (uploading || building || !files.length) return;
     setError(null);
-    const list = [...files].filter((f) => f.type === "application/pdf" || f.name.toLowerCase().endsWith(".pdf"));
-    if (!list.length) {
-      setError("Drop a PDF, or paste your notes as text.");
-      return;
-    }
     setUploading(true);
     let notice: string | null = null;
-    for (const file of list) {
-      if (file.size > 25 * 1024 * 1024) {
-        setError(`${file.name} is over 25 MB. Try a smaller chapter.`);
-        continue;
-      }
+    for (const file of [...files]) {
       try {
         setStatus(`Reading ${file.name}…`);
-        const { extractPdfPages } = await import("@/lib/pdf/extract");
-        const pages = await extractPdfPages(file, (n, t) => {
-          setStatus(`Reading ${file.name} · page ${n} of ${t}`);
-          setPagesRead({ count: n, total: t });
+        const notes = await readNotes(file, (count, total) => {
+          setStatus(`Reading ${file.name}, page ${count} of ${total}`);
+          setPagesRead({ count, total });
         });
         setPagesRead(null);
-        setStatus(`Uploading ${file.name}…`);
-        let storagePath: string | null = null;
-        try {
-          const sb = createBrowserSupabase();
-          const { data } = await sb.auth.getUser();
-          if (data.user) {
-            const path = `${data.user.id}/${subjectId}/${Date.now()}-${file.name.replace(/[^\w.-]+/g, "_")}`;
-            const up = await sb.storage.from("materials").upload(path, file, { contentType: "application/pdf" });
-            if (!up.error) storagePath = path;
-          }
-        } catch {
-          /* storing the original file is optional */
-        }
         setStatus(`Saving notes from ${file.name}…`);
-        const r = await saveMaterial({ subjectId, filename: file.name, pages, storagePath });
+        const r = await saveMaterial({ subjectId, filename: notes.label, pages: notes.pages });
         if (r.error) setError(r.error);
-        else if (r.truncated) notice = `Backtrack used the first part of ${file.name}.`;
-      } catch {
-        setError(`Couldn't read ${file.name}. Is it a normal (not password-protected) PDF?`);
+        else if (notes.truncated) notice = `Asteria used the first ${notes.pages.length} pages of ${file.name}.`;
+      } catch (e) {
+        setError(e instanceof NotesError ? e.message : `Couldn't save ${file.name}. Try again.`);
       }
     }
     setStatus(notice);
@@ -100,7 +79,7 @@ export function MaterialsPanel({ subjectId, materials, hasMap }: { subjectId: st
         return;
       }
       setBuilding("ready");
-      router.push(`/app/map/${body.id}?new=1`);
+      startTransition(() => openMap(body.id));
     } catch {
       setBuilding(null);
       setError("Couldn't reach the server. Check your connection.");
@@ -113,7 +92,7 @@ export function MaterialsPanel({ subjectId, materials, hasMap }: { subjectId: st
         onDragOver={(e) => { e.preventDefault(); setDrag(true); }}
         onDragLeave={() => setDrag(false)}
         onDrop={(e) => { e.preventDefault(); setDrag(false); void handleFiles(e.dataTransfer.files); }}
-        className={`rounded-2xl border-2 border-dashed p-5 text-center transition-colors ${drag ? "border-ink bg-mint/30" : "border-line bg-paper"}`}
+        className={`rounded-2xl border-2 border-dashed p-5 text-center transition-colors ${drag ? "border-indigo bg-indigo/10" : "border-line bg-paper"}`}
       >
         <Upload className="mx-auto" aria-hidden />
         <p className="mt-2 font-bold">Drop your notes here</p>
@@ -124,14 +103,12 @@ export function MaterialsPanel({ subjectId, materials, hasMap }: { subjectId: st
         </div>
         <input disabled={uploading || !!building} ref={fileRef} type="file" accept="application/pdf,.pdf" multiple className="sr-only" onChange={(e) => e.target.files && handleFiles(e.target.files)} aria-label="Choose PDF files" />
       </div>
-      <p className="text-xs text-muted">
-        AI maps send note text to Google Gemini. Starter maps use your saved notes without contacting an AI provider. Free-tier data may be used by Google to improve its products, so don&apos;t upload anything private. Your files are never shared with other students.
-      </p>
+      <p className="text-sm text-muted">Google&apos;s AI reads your notes to build the map, so leave out anything private. <Link href="/privacy" className="font-semibold underline underline-offset-2">What we keep</Link></p>
       <BackupChoice />
 
       {status && <p role="status" className="text-sm font-semibold">{status}</p>}
       {pagesRead && <progress className="w-full accent-mint-dark" aria-label="PDF pages read" value={pagesRead.count} max={pagesRead.total} />}
-      {error && <p role="alert" className="rounded-xl bg-[#b23a5b14] text-[#8a2443] px-4 py-3 text-sm font-semibold">{error}</p>}
+      {error && <p role="alert" className="rounded-xl bg-m-gap/10 text-bad px-4 py-3 text-sm font-semibold">{error}</p>}
 
       {materials.length > 0 && (
         <ul className="grid gap-1.5" aria-label="Uploaded notes">
@@ -157,18 +134,18 @@ export function MaterialsPanel({ subjectId, materials, hasMap }: { subjectId: st
         </div>
       ) : (
         materials.length > 0 && (
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
           <button className={`btn ${hasMap ? "btn-ghost" : "btn-primary"}`} onClick={() => build()} disabled={pending || uploading}>
             <Network size={18} aria-hidden /> {hasMap ? "Rebuild map from notes" : "Build my concept map"}
           </button>
-          <button className="btn btn-soft" onClick={() => build(true)} disabled={pending || uploading}>Starter map without AI</button>
+          <button className="inline-flex min-h-11 items-center text-sm font-semibold text-ink-2 underline underline-offset-4" onClick={() => build(true)} disabled={pending || uploading}>Make a simple one without AI</button>
           </div>
         )
       )}
 
       <dialog ref={pasteRef} className="sheet" aria-labelledby="paste-h">
         <form onSubmit={savePaste} className="p-6 grid gap-4">
-          <h2 id="paste-h" className="text-2xl font-extrabold">Paste your notes</h2>
+          <h2 id="paste-h" className="text-2xl font-bold">Paste your notes</h2>
           <label className="grid gap-1.5 font-semibold">
             Title
             <input className="field font-normal" value={paste.title} onChange={(e) => setPaste({ ...paste, title: e.target.value })} placeholder="Chapter 3 notes" />
@@ -177,7 +154,7 @@ export function MaterialsPanel({ subjectId, materials, hasMap }: { subjectId: st
             Notes
             <textarea className="field font-normal min-h-56" value={paste.text} onChange={(e) => setPaste({ ...paste, text: e.target.value })} required maxLength={120_000} />
           </label>
-          {error && <p role="alert" className="text-[#8a2443] font-semibold">{error}</p>}
+          {error && <p role="alert" className="text-bad font-semibold">{error}</p>}
           <div className="flex gap-2 justify-end">
             <button type="button" className="btn btn-ghost" onClick={() => pasteRef.current?.close()}>Cancel</button>
             <button className="btn btn-primary" disabled={pending || !paste.text.trim()}>Save notes</button>

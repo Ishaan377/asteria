@@ -1,6 +1,6 @@
 export default function Loading() {
   return (
-    <div className="px-5 md:px-10 py-9 grid gap-7" role="status">
+    <div className="px-4 sm:px-6 lg:px-8 py-9 grid gap-7" role="status">
       <p className="sr-only">Loading your study space…</p>
       <div aria-hidden className="grid gap-4">
         <div className="skeleton h-4 w-28" />

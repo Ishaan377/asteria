@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { daysUntil } from "@/lib/planner";
+import { daysUntil, formatDay } from "@/lib/planner";
 
 // Countdown is computed in the browser so it uses the student's own time zone.
 const noop = () => () => {};
@@ -13,9 +13,11 @@ export function Countdown({ iso, className }: { iso: string; className?: string 
   return <span className={className}>{text}</span>;
 }
 
-/** A fixed locale, so the server and the browser write the same words ("Tue 22 Dec"). */
-export function formatDay(iso: string) {
-  return new Date(iso).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
+/** When a to-do is due, in words. A late one says so: colour alone is easy to miss. */
+export function DueDay({ date, done = false }: { date: string; done?: boolean }) {
+  const iso = `${date}T12:00`, days = useSyncExternalStore(noop, () => daysUntil(iso, new Date()), () => null);
+  if (days === null || done || days > 1) return <>{formatDay(iso)}</>;
+  return days < 0 ? <span className="font-semibold text-bad">Overdue since {formatDay(iso)}</span> : <span className="font-semibold text-ink">{days ? "Tomorrow" : "Today"}</span>;
 }
 
 /** The day of a timestamp, worked out in the browser so it is the student's own day, not the server's. */

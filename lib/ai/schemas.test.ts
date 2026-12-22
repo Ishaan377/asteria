@@ -76,13 +76,14 @@ describe("Gemini response integrity", () => {
     expect(schema.safeParse({ ...report, wrong: [{ ...wrong[0], page: 12 }] }).success).toBe(false);
   });
 
-  it("requires one or two flaws with actual corrections and preserves step positions", () => {
+  // Breaks if a step that only follows from the mistake counts as a second one: nobody could tell which to tap.
+  it("requires exactly one flaw with an actual correction and preserves step positions", () => {
     const step = { text: "x+2=5", flawed: false, fix: "", misconception: "", misconceptionTag: "" };
     const flaw = { ...step, text: "x=5+2", fix: "x=5-2", misconception: "Wrong sign", flawed: true };
     const test = (...steps: typeof step[]) => FlawSchema.safeParse({ problem: "Solve", steps }).success;
     expect(test(step, flaw, step, step)).toBe(true);
     expect(test(step, step, step, step)).toBe(false);
-    expect(test(step, flaw, flaw, flaw)).toBe(false);
+    expect(test(step, flaw, flaw, step)).toBe(false);
     expect(test(step, { ...flaw, fix: "" }, step, step)).toBe(false);
     expect(test(...Array(8).fill(step), flaw)).toBe(false);
   });

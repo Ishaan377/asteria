@@ -1,6 +1,6 @@
 /** Only public, finite states go over the wire. Never stream raw model replies or prompts. */
 export const progressType = "application/x-ndjson";
-export type AIPhase = "cache" | "cached" | "generating" | "checking" | "correcting" | "busy" | "fallback" | "backup" | "timeout" | "rate" | "local" | "saving";
+export type AIPhase = "cache" | "cached" | "generating" | "checking" | "correcting" | "busy" | "fallback" | "backup" | "slow" | "timeout" | "rate" | "local" | "saving";
 export type Report = (phase: AIPhase) => void;
 
 type Packet = { phase: AIPhase } | { status: number; result: unknown };
@@ -54,7 +54,7 @@ export async function readProgress(response: Response, report: Report): Promise<
 }
 
 export function backupAllowed() {
-  try { return window.sessionStorage.getItem("backtrack.openrouter") === "yes"; }
+  try { return window.sessionStorage.getItem("asteria.openrouter") === "yes"; }
   catch { return false; }
 }
 
@@ -68,7 +68,7 @@ export async function postAI(url: string, data: unknown, report?: Report) {
   if (prior) return (await prior).clone();
   const request = fetch(url, {
     method: "POST",
-    headers: { "content-type": "application/json", "x-backtrack-backup": backup ? "yes" : "no", accept: report ? progressType : "application/json" },
+    headers: { "content-type": "application/json", "x-asteria-backup": backup ? "yes" : "no", accept: report ? progressType : "application/json" },
     body: payload,
   }).then(response => report ? readProgress(response, report) : response);
   sending.set(key, request);

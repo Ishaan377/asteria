@@ -6,36 +6,35 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "reac
 import Link from "next/link";
 import { AlertTriangle, CalendarPlus, CircleCheck, CircleHelp, Crosshair, Network, Search } from "lucide-react";
 import type { Graph, Mastery } from "@/lib/graph/types";
-import { diagRound, finishRound } from "@/lib/rootcause/round";
-import { nextStep, outcome, recordAnswer, startRun, type NodeResult, type Outcome, type RCState } from "@/lib/rootcause/engine";
+import { finishRound } from "@/lib/rootcause/round";
+import { nextStep, outcome, recordAnswer, startRun, upNext, type NodeResult, type Outcome, type RCState } from "@/lib/rootcause/engine";
 import type { Attempt } from "@/lib/journey";
 import type { MCQ } from "@/lib/rootcause/mcq";
 import { estimateMinutes, recoveryPath, unlocks } from "@/lib/graph/unlock";
 import { depths } from "@/lib/graph/dag";
-import { nextStepAfter } from "@/lib/flow";
+import { RESULT_MASTERY } from "@/lib/mastery";
+import { appBase, nextStepAfter, STEP_LABEL, stepHref } from "@/lib/flow";
+import { StudyUpdate, useStudy } from "@/components/travel/StudyProvider";
+import { TravelLink } from "@/components/travel/TravelLink";
 import { saveNodeResult, saveSession } from "@/app/app/map/[id]/learn-actions";
 import { createTodos } from "@/app/app/planner/actions";
 import { Map3D, type Map3DHandle } from "@/components/map/Map3D";
 import { AIWait } from "@/components/ui/AIWait";
 import { StudyBackup } from "@/components/learn/StudyBackup";
 import { QuestionCard, type QuestionResult } from "./QuestionCard";
+import { MasteredMoment } from "./MasteredMoment";
 import { NextStepBar } from "./NextStepBar";
+import { MedalEarned } from "@/components/awards/MedalEarned";
+import { AnswerFigure } from "./Figure";
+import { MathText } from "@/components/ui/MathText";
+import { figureFor, looksMath } from "@/lib/maths";
+import { browserStore, fetchDiagnostic, type Diagnostic } from "./questions";
 
-type Diag = { main: MCQ; followUp: MCQ; repeatTags: string[] };
-const RESULT_TO_MASTERY: Record<NodeResult, Mastery> = { understood: "green", shaky: "amber", gap: "gap" };
+export type { Diagnostic };
 
-export type Diagnostic = Diag;
-
-const browserStore = () => (typeof window === "undefined" ? null : window.localStorage);
-
-async function fetchDiagnostic(mapId: string, nodeId: string, report?: Report): Promise<Diag> {
-  // A new round after each finished diagnosis, so a retest gets fresh questions instead of the cached ones.
-  const round = diagRound(browserStore(), mapId, nodeId);
-  const res = await postAI("/api/ai/diagnostic", { mapId, nodeId, round }, report);
-  const body = await res.json();
-  if (!res.ok) throw new Error(body.error ?? "Couldn't get a question.");
-  return body;
-}
+/** What a finished diagnosis points at: the confirmed gap, else the likeliest weak spot. */
+const focusOf = (o: Outcome) => (o.kind === "gap" || o.kind === "slip" ? o.nodeId : o.kind === "unsure" ? o.nodeIds[0] : null);
+const reasons = (notes: Record<string, { text: string }[]>, id: string) => [...new Set((notes[id] ?? []).map((n) => n.text).filter(Boolean))];
 
 function subscribeWide(cb: () => void) {
   const mq = window.matchMedia("(min-width: 1024px)");
@@ -53,13 +52,16 @@ export function RootCauseRunner({
   loadQuestions = fetchDiagnostic,
   persist = true,
   onComplete,
-  demoActions,
+  sample = false,
+  onResult,
+  onFinish,
   continueLabel,
   allowRestart = true,
   onStart,
   checkFirst,
   confirm,
   summary,
+  retest,
 }: {
   mapId: string;
   subjectId: string;
@@ -68,7 +70,7 @@ export function RootCauseRunner({
   recentGreen: string[];
   initialTarget: string | null;
   /** Override for previews; defaults to the AI route. */
-  loadQuestions?: (mapId: string, nodeId: string, report?: Report) => Promise<Diag>;
+  loadQuestions?: (mapId: string, nodeId: string, report?: Report) => Promise<Diagnostic>;
   /** Save results to the account (off in previews). */
   persist?: boolean;
   /** Pilot mode: replaces the next-step links with one Continue button. */
@@ -81,17 +83,24 @@ export function RootCauseRunner({
   continueLabel?: (focusName: string | null) => string;
   /** Show "Diagnose something else" at the end (off when the page offers its own way to start over). */
   allowRestart?: boolean;
-  /** Public demo: no links into an account; these actions replace the next step. */
-  demoActions?: React.ReactNode;
+  /** The public sample map: fixed questions, and nothing that needs an account. */
+  sample?: boolean;
+  /** Called with what the answers say about each concept, as soon as they say it. */
+  onResult?: (nodeId: string, result: NodeResult) => void;
+  /** Called once, when the last answer ends the diagnosis. */
+  onFinish?: (r: { target: string; kind: Outcome["kind"]; focus: string | null; why: string[] }) => void;
   /** Called when the student picks the concept to diagnose. */
   onStart?: (target: string) => void;
   /** Concepts to check before the target: a retest after a lesson whose checks went badly. */
   checkFirst?: string[];
   /** Concepts that need two right, sure answers: the target, after a lesson on it whose checks failed. */
   confirm?: string[];
-  /** Replaces the result card at the end (the demo's journey). Gets the finished run and every answer, in order. */
+  /** Coming back to the concept they were stuck on, after closing `fixed` underneath it. */
+  retest?: { fixed: string | null };
+  /** Replaces the result card and the next step at the end (the sample map's retest). Gets the finished run and every answer, in order. */
   summary?: (r: { state: RCState; attempts: Attempt[]; mastery: Record<string, Mastery> }) => React.ReactNode;
 }) {
+  const study = useStudy();
   // The 3D map is only shown on wide screens: don't start WebGL on phones where it's hidden.
   const wide = useSyncExternalStore(subscribeWide, () => window.matchMedia("(min-width: 1024px)").matches, () => false);
   const name = (id: string) => graph.nodes.find((n) => n.id === id)?.name ?? id;
@@ -103,9 +112,9 @@ export function RootCauseRunner({
   // When a diagnosis finishes, move its concepts to a new round of questions for next time (the demo has fixed questions).
   const finished = state?.done ? state.order.join("|") : null;
   useEffect(() => {
-    if (finished && !demoActions) finishRound(browserStore(), mapId, finished.split("|"));
-  }, [finished, mapId, demoActions]);
-  const [diag, setDiag] = useState<Record<string, Diag>>({});
+    if (finished && !sample) finishRound(browserStore(), mapId, finished.split("|"));
+  }, [finished, mapId, sample]);
+  const [diag, setDiag] = useState<Record<string, Diagnostic>>({});
   const [progress, setProgress] = useState<AIPhase>();
   const [error, setError] = useState<{ id: string; message: string } | null>(null);
   const [retry, setRetry] = useState(0);
@@ -120,7 +129,7 @@ export function RootCauseRunner({
   const step = state && !state.done ? nextStep(state) : null;
   const live = useMemo(() => {
     const m = { ...mastery };
-    for (const [id, r] of Object.entries(state?.results ?? {})) m[id] = RESULT_TO_MASTERY[r];
+    for (const [id, r] of Object.entries(state?.results ?? {})) m[id] = RESULT_MASTERY[r];
     return m;
   }, [mastery, state]);
 
@@ -148,6 +157,31 @@ export function RootCauseRunner({
     };
   }, [askId, mapId, retry, loadQuestions]);
 
+  // The next questions are fetched while this one is being answered, so a slow AI is rarely waited for. If this fails,
+  // they are simply asked for again when they are needed.
+  const soon = !sample && state && askId && diag[askId] ? upNext(state, graph) : null;
+  useEffect(() => {
+    if (!soon || loaded.current.has(soon)) return;
+    let cancelled = false;
+    loadQuestions(mapId, soon).then((body) => {
+      if (cancelled) return;
+      loaded.current.add(soon);
+      setDiag((d) => ({ ...d, [soon]: body }));
+    }, () => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [soon, mapId, loadQuestions]);
+
+  // The same for the lesson on the gap that was found: it is written while the result is being read.
+  const lessonOn = persist && !sample && !onComplete && state?.done ? state.root : null;
+  useEffect(() => {
+    if (!lessonOn) return;
+    // A moment later, so the mix-ups just found are saved and the lesson can speak to them.
+    const timer = setTimeout(() => postAI("/api/ai/lesson", { mapId, nodeId: lessonOn }).catch(() => {}), 1500);
+    return () => clearTimeout(timer);
+  }, [lessonOn, mapId]);
+
   function begin(id: string) {
     setTarget(id);
     setState(startRun(graph, id, { knownGreen: new Set(recentGreen), checkFirst, confirm }));
@@ -166,7 +200,12 @@ export function RootCauseRunner({
     const result = next.results[step.nodeId];
     if (result && !state.results[step.nodeId]) {
       handle.current?.pulse(step.nodeId);
+      onResult?.(step.nodeId, result);
       if (persist) saveNodeResult({ mapId, nodeId: step.nodeId, result, misconceptions: nodeNotes.filter((x) => x.tag) }).catch(() => setSaveFailed(true));
+    }
+    if (next.done && target && onFinish) {
+      const o = outcome(next, graph), at = focusOf(o);
+      onFinish({ target, kind: o.kind, focus: at, why: at ? reasons({ ...notes, [step.nodeId]: nodeNotes }, at) : [] });
     }
     if (next.done && target && persist) {
       saveSession({ mapId, text: next.root ? `Root Cause on ${name(target)} found ${name(next.root)}` : `Root Cause on ${name(target)}: no gap found` }).catch(() => setSaveFailed(true));
@@ -180,7 +219,7 @@ export function RootCauseRunner({
     const matches = query.trim() ? graph.nodes.filter((n) => n.name.toLowerCase().includes(query.trim().toLowerCase())).slice(0, 8) : [...graph.nodes].sort((a, b) => (levels[b.id] ?? 0) - (levels[a.id] ?? 0)).slice(0, 8);
     return (
       <div className="card p-6 max-w-2xl grid gap-4">
-        <h2 className="text-2xl font-extrabold">What are you stuck on?</h2>
+        <h2 className="text-2xl font-bold">What are you stuck on?</h2>
         <label htmlFor="stuck" className="sr-only">Concept you are stuck on</label>
         <input id="stuck" className="field" placeholder="e.g. chain rule" value={query} onChange={(e) => setQuery(e.target.value)} autoFocus />
         <ul className="flex flex-wrap gap-2">
@@ -189,24 +228,30 @@ export function RootCauseRunner({
           ))}
         </ul>
         {matches.length === 0 && <p role="status" className="text-sm font-semibold">No matching concept. Try one word from its name.</p>}
-        <p className="text-sm text-muted">Backtrack asks a few quick questions, working down from this concept to what it builds on, until it finds where your understanding breaks.</p>
+        <p className="text-sm text-muted">Asteria asks a few quick questions, working down from this concept to what it builds on, until it finds where your understanding breaks.</p>
       </div>
     );
   }
 
   const out = state.done ? outcome(state, graph) : null;
-  const focus = !out ? null : out.kind === "gap" || out.kind === "slip" ? out.nodeId : out.kind === "unsure" ? out.nodeIds[0] : null;
+  const focus = out ? focusOf(out) : null;
   const trace = askId && !state.order.includes(askId) ? [...state.order, askId] : state.order;
   const tracking = askId ?? state.root;
   const path = tracking ? recoveryPath(graph, tracking, target) : [];
-  const caption = state.root ? `Root cause · ${name(state.root)}`
+  const caption = state.root ? `Root cause: ${name(state.root)}`
     : step?.followUp ? `Double-checking ${name(step.nodeId)}`
     : path.length > 1 ? `${name(path[1])} builds on ${name(path[0])}.`
     : askId ? `Checking ${name(askId)}` : "Checks complete";
   const opened = state.root ? unlocks(graph, state.root, live) : [];
+  // The wrong answer that gave the gap away, drawn, when its numbers can be.
+  const seen = state.root ? log.filter((x) => x.nodeId === state.root && !x.r.correct).map((x) => figureFor(x.q, x.r.chosen.text)).find(Boolean) : null;
+  const base = study?.base ?? appBase(mapId);
+  // The end of the loop: the thing they were stuck on now makes sense.
+  const solved = retest && out?.kind === "clear" ? retest.fixed ?? target : null;
   const minutes = estimateMinutes(path.length ? path : state.root ? [state.root] : [], live);
 
   return (
+    <StudyUpdate mastery={live} current={target}>
     <div className="grid gap-5 lg:grid-cols-[1fr_380px]">
       <div className="grid gap-4 content-start min-w-0">
         <section aria-label="Diagnosis trail" className="grid min-w-0 gap-2">
@@ -223,9 +268,9 @@ export function RootCauseRunner({
                 : result === "shaky" ? "Uncertain" : "Gap";
               const Icon = root ? Crosshair : active ? Search : result === "understood" ? CircleCheck : CircleHelp;
               return (
-                <li key={id} aria-current={active ? "step" : undefined} className="trace-item min-w-0 border-l-2 pl-2" style={{ borderColor: active ? "var(--indigo)" : `var(--m-${RESULT_TO_MASTERY[result]})` }}>
+                <li key={id} aria-current={active ? "step" : undefined} className="trace-item min-w-0 border-l-2 pl-2" style={{ borderColor: active ? "var(--indigo)" : `var(--m-${RESULT_MASTERY[result]})` }}>
                   <span className="block text-sm font-bold break-words">{name(id)}</span>
-                  <span key={status} className={`inline-flex items-center gap-1 text-xs font-bold ${root ? "text-[#8a2443]" : active ? "text-indigo" : result === "understood" ? "text-[#24603a]" : "text-muted"}`}>
+                  <span key={status} className={`inline-flex items-center gap-1 text-xs font-bold ${root ? "text-bad" : active ? "text-indigo" : result === "understood" ? "text-good" : "text-muted"}`}>
                     <Icon size={14} aria-hidden />{status}
                   </span>
                 </li>
@@ -238,12 +283,12 @@ export function RootCauseRunner({
         {!state.done && step && (
           <>
             {error?.id === step.nodeId && (
-              <div role="alert" className="rounded-2xl bg-m-gap/10 text-[#8a2443] p-4 font-semibold flex flex-wrap items-center gap-3">
+              <div role="alert" className="rounded-2xl bg-m-gap/10 text-bad p-4 font-semibold flex flex-wrap items-center gap-3">
                 <AlertTriangle size={18} aria-hidden /> <span className="flex-1">{error.message}</span>
                 <button className="btn btn-soft btn-sm" onClick={() => { setProgress(undefined); setError(null); setRetry((r) => r + 1); }}>Try again</button>
               </div>
             )}
-            {error?.id === step.nodeId && !demoActions && <StudyBackup mapId={mapId} nodeId={step.nodeId} mode="diagnostic" />}
+            {error?.id === step.nodeId && !sample && <StudyBackup mapId={mapId} nodeId={step.nodeId} mode="diagnostic" />}
             {!diag[step.nodeId] ? (
               error?.id !== step.nodeId && (
                 <AIWait phase={progress} label={`Getting a question on ${name(step.nodeId)}…`} />
@@ -251,7 +296,7 @@ export function RootCauseRunner({
             ) : (
               <QuestionCard
                 key={`${step.nodeId}-${step.followUp}`}
-                label={step.followUp ? `${name(step.nodeId)} · one more, from a different angle` : `${name(step.nodeId)} · question ${state.tested + 1}`}
+                label={step.followUp ? `${name(step.nodeId)}, once more from a different angle` : `${name(step.nodeId)}, question ${state.tested + 1}`}
                 question={step.followUp ? diag[step.nodeId].followUp : diag[step.nodeId].main}
                 revealAnswer={false}
                 onDone={answer}
@@ -264,9 +309,14 @@ export function RootCauseRunner({
           <div className="grid gap-4">
             {summary ? (
               summary({ state, mastery: live, attempts: log.map(({ nodeId, r }) => ({ nodeId, correct: r.correct, confidence: r.confidence })) })
+            ) : solved ? (
+              <>
+                <MasteredMoment nodeName={name(solved)} opens={unlocks(graph, solved, live).map(name)} target={solved !== target ? name(target) : null} retested />
+                <MedalEarned graph={graph} mastery={live} gained={target} subject={study?.subject?.name ?? "this subject"} icon={study?.subject?.icon} />
+              </>
             ) : state.root ? (
-              <section className="reveal print-card p-6 sm:p-8 rotate-[-0.4deg]" aria-labelledby="root-h">
-                <h2 id="root-h" className="font-display text-[clamp(34px,5vw,56px)] font-extrabold leading-none"><span className="block text-lg font-semibold text-muted tracking-normal mb-2">Your root cause is</span>{name(state.root)}</h2>
+              <section className="reveal print-card p-6 sm:p-8" aria-labelledby="root-h">
+                <h2 id="root-h" className="font-display text-[clamp(34px,5vw,56px)] font-bold leading-none"><span className="block text-lg font-semibold text-muted tracking-normal mb-2">Your root cause is</span>{name(state.root)}</h2>
                 <p className="mt-3 text-lg">
                   {state.root === target
                     ? `The trouble is in ${name(target)} itself, not further down.`
@@ -276,28 +326,41 @@ export function RootCauseRunner({
                   <p className="mt-2 text-muted">Fixing it unlocks <strong className="text-ink">{opened.length}</strong> {opened.length === 1 ? "concept" : "concepts"}{minutes ? `. About ${minutes} min to get back on track (rough estimate).` : "."}</p>
                 )}
                 {(notes[state.root] ?? []).length > 0 && (
-                  <div className="mt-4 rounded-2xl bg-paper-2 p-4">
-                    <p className="font-bold">What your answers suggest</p>
-                    <ul className="mt-1 list-disc pl-5">{[...new Map((notes[state.root] ?? []).map((n) => [n.tag, n.text])).values()].map((t) => <li key={t}>{t}</li>)}</ul>
+                  <div className={`mt-5 rounded-2xl bg-paper-2 p-5 ${seen ? "grid items-center gap-x-8 gap-y-5 sm:grid-cols-2" : ""}`}>
+                    <div>
+                      <p className="font-bold">What your answers suggest</p>
+                      <ul className="mt-1 list-disc pl-5">{[...new Map((notes[state.root] ?? []).map((n) => [n.tag, n.text])).values()].map((t) => <li key={t}><MathText text={t} /></li>)}</ul>
+                    </div>
+                    {seen && <AnswerFigure figure={seen} />}
                   </div>
                 )}
               </section>
             ) : out?.kind === "slip" ? (
-              <section className="reveal print-card p-6 sm:p-8 rotate-[-0.4deg]" aria-labelledby="root-h">
-                <h2 id="root-h" className="font-display text-[clamp(30px,4.4vw,48px)] font-extrabold leading-none"><span className="block text-lg font-semibold text-muted tracking-normal mb-2">Most likely weak spot, not confirmed</span>{name(out.nodeId)}</h2>
-                <p className="mt-3 text-lg">You got one question on {name(out.nodeId)} wrong and the next one right, and everything Backtrack checked underneath it held up. That looks like a slip rather than a missing foundation. A short lesson is the quickest way to find out.</p>
+              <section className="reveal print-card p-6 sm:p-8" aria-labelledby="root-h">
+                <h2 id="root-h" className="font-display text-[clamp(30px,4.4vw,48px)] font-bold leading-none"><span className="block text-lg font-semibold text-muted tracking-normal mb-2">Most likely weak spot, not confirmed</span>{name(out.nodeId)}</h2>
+                <p className="mt-3 text-lg">You got one question on {name(out.nodeId)} wrong and the next one right, and everything Asteria checked underneath it held up. That looks like a slip rather than a missing foundation. A short lesson is the quickest way to find out.</p>
               </section>
             ) : out?.kind === "unsure" ? (
               <section className="reveal card p-6" aria-labelledby="root-h">
-                <h2 id="root-h" className="text-2xl font-extrabold">No gap found, but you weren&apos;t sure</h2>
-                <p className="mt-2">Every answer was right, but you weren&apos;t sure about {out.nodeIds.map(name).join(", ")}. That&apos;s uncertainty, not a weakness Backtrack can confirm. Explaining it in your own words is a quick way to check.</p>
+                <h2 id="root-h" className="text-2xl font-bold">No gap found, but you weren&apos;t sure</h2>
+                <p className="mt-2">Every answer was right, but you weren&apos;t sure about {out.nodeIds.map(name).join(", ")}. That&apos;s uncertainty, not a weakness Asteria can confirm. Explaining it in your own words is a quick way to check.</p>
               </section>
             ) : (
               <section className="reveal card p-6" aria-labelledby="root-h">
-                <h2 id="root-h" className="text-2xl font-extrabold">No gap found</h2>
+                <h2 id="root-h" className="text-2xl font-bold">No gap found</h2>
                 <p className="mt-2">You answered {name(target)} correctly and confidently. If it still feels hard, try Teach-Back to explain it in your own words.</p>
               </section>
             )}
+
+            {!summary && !onComplete && (solved ? (
+              <NextStepBar mapId={mapId} step={{ feature: "review-scheduled", nodeId: solved }} nodeName={study?.subject?.name ?? name(target)} note="See what changed, and what is within reach now." />
+            ) : state.root ? (
+              <NextStepBar mapId={mapId} step={nextStepAfter({ kind: "rootcause", root: state.root })} nodeName={name(state.root)} target={target} note={sample ? "A short lesson, then two quick checks." : "A short lesson built from your own notes."} />
+            ) : out?.kind === "slip" ? (
+              <NextStepBar mapId={mapId} step={{ feature: "lesson", nodeId: out.nodeId }} nodeName={name(out.nodeId)} target={target} note={sample ? "A short lesson, then two quick checks." : "A short lesson built from your own notes, with three quick checks."} />
+            ) : (
+              <NextStepBar mapId={mapId} step={{ feature: "teachback", nodeId: out?.kind === "unsure" ? out.nodeIds[0] : target }} nodeName={name(out?.kind === "unsure" ? out.nodeIds[0] : target)} target={target} />
+            ))}
 
             {state.confidentMisconceptions.length > 0 && (
               <div className="rounded-2xl border-2 border-m-gap/40 bg-m-gap/5 p-4">
@@ -308,24 +371,24 @@ export function RootCauseRunner({
 
             {log.length > 0 && (
               <details className="card p-5">
-                <summary className="cursor-pointer font-extrabold text-lg min-h-11 flex items-center">Check your answers ({log.filter((x) => x.r.correct).length} of {log.length} right)</summary>
+                <summary className="cursor-pointer font-bold text-lg min-h-11 flex items-center">Check your answers ({log.filter((x) => x.r.correct).length} of {log.length} right)</summary>
                 <ol className="mt-3 grid gap-4">
                   {log.map(({ nodeId, q, r }, i) => (
                     <li key={i} className="grid gap-1">
                       <p className="text-sm font-bold text-muted">{name(nodeId)}</p>
-                      <p className="font-semibold whitespace-pre-line">{q.prompt}</p>
-                      <p className={r.correct ? "text-[#24603a] font-semibold" : "text-[#8a2443] font-semibold"}>
-                        {r.correct ? "✓" : "✗"} You chose: {r.chosen.text}{r.confidence === "sure" ? " (sure)" : r.confidence === "guess" ? " (guessing)" : " (not sure)"}
+                      <p className="font-semibold whitespace-pre-line"><MathText text={q.prompt} maths={looksMath(q.prompt, q.explanation)} /></p>
+                      <p className={r.correct ? "text-good font-semibold" : "text-bad font-semibold"}>
+                        {r.correct ? "✓" : "✗"} You chose: <MathText text={r.chosen.text} maths={looksMath(q.prompt, q.explanation)} />{r.confidence === "sure" ? " (sure)" : r.confidence === "guess" ? " (guessing)" : " (not sure)"}
                       </p>
-                      {!r.correct && <p>Answer: <strong>{q.options.find((o) => o.correct)?.text}</strong>{r.chosen.misconception ? <span className="text-muted"> · Your choice usually comes from thinking: {r.chosen.misconception}</span> : null}</p>}
-                      <p className="text-muted text-sm">{q.explanation}</p>
+                      {!r.correct && <p>Answer: <strong><MathText text={q.options.find((o) => o.correct)?.text ?? ""} maths={looksMath(q.prompt, q.explanation)} /></strong>{r.chosen.misconception ? <span className="text-muted">. The mix-up: {r.chosen.misconception}</span> : null}</p>}
+                      <p className="text-muted text-sm"><MathText text={q.explanation} /></p>
                     </li>
                   ))}
                 </ol>
               </details>
             )}
 
-            {onComplete && (focus || !demoActions) ? (
+            {summary ? null : onComplete ? (
               <button
                 className="btn btn-primary justify-self-start"
                 onClick={() =>
@@ -336,7 +399,7 @@ export function RootCauseRunner({
                     rootName: state.root ? name(state.root) : null,
                     confident: state.confidentMisconceptions.map(name),
                     kind: out?.kind ?? "clear",
-                    why: focus ? [...new Set((notes[focus] ?? []).map((n) => n.text).filter(Boolean))] : [],
+                    why: focus ? reasons(notes, focus) : [],
                   }, live)
                 }
               >
@@ -346,25 +409,21 @@ export function RootCauseRunner({
             <>
             {path.length > 1 && (
               <section className="card p-5" aria-labelledby="path-h">
-                <h3 id="path-h" className="text-xl font-extrabold">Your way back</h3>
+                <h3 id="path-h" className="text-xl font-bold">Your way back</h3>
                 <ol className="mt-3 flex flex-wrap items-center gap-2">
                   {path.map((id, i) => (
                     <li key={id} className="flex items-center gap-2">
-                      {demoActions ? (
-                        <span className="chip min-h-10 px-3"><span className="dot" style={{ background: `var(--m-${live[id] ?? "untested"})` }} aria-hidden /> {i + 1}. {name(id)}</span>
-                      ) : (
-                        <Link href={`/app/map/${mapId}/lesson?node=${encodeURIComponent(id)}&target=${encodeURIComponent(target)}`} className="chip min-h-10 px-3">
-                          <span className="dot" style={{ background: `var(--m-${live[id] ?? "untested"})` }} aria-hidden /> {i + 1}. {name(id)}
-                        </Link>
-                      )}
+                      <TravelLink href={stepHref(mapId, { feature: "lesson", nodeId: id }, target, base)} to={id} why={STEP_LABEL.lesson} className="chip min-h-11 px-3">
+                        <span className="dot" style={{ background: `var(--m-${live[id] ?? "untested"})` }} aria-hidden /> {i + 1}. {name(id)}
+                      </TravelLink>
                       {i < path.length - 1 && <span aria-hidden>→</span>}
                     </li>
                   ))}
                 </ol>
-                {!demoActions && <div className="mt-4 flex flex-wrap gap-2">
-                  <Link href={`/app/map/${mapId}?root=${encodeURIComponent(state.root!)}&target=${encodeURIComponent(target)}`} className="btn btn-ghost btn-sm"><Network size={16} aria-hidden /> See before and after on the map</Link>
-                  <button
-                    className="btn btn-ghost btn-sm"
+                <div className="mt-4 flex flex-wrap gap-2">
+                  <Link href={`${base.map}?root=${encodeURIComponent(state.root!)}&target=${encodeURIComponent(target)}`} className="btn btn-ghost btn-sm"><Network size={16} aria-hidden /> See before and after on the map</Link>
+                  {!sample && <button
+                    className={`btn btn-ghost btn-sm ${planned ? "pulse-ok" : ""}`}
                     disabled={planned}
                     onClick={async () => {
                       const today = new Date();
@@ -375,19 +434,12 @@ export function RootCauseRunner({
                       setPlanned(true);
                     }}
                   >
-                    <CalendarPlus size={16} aria-hidden /> {planned ? "Added to your planner" : "Add to my planner"}
-                  </button>
-                </div>}
+                    <span className="icon-swap" aria-hidden><CalendarPlus size={16} className="pop-icon" data-off={planned || undefined} /><CircleCheck size={16} className="pop-icon" data-off={!planned || undefined} /></span> {planned ? "Added to your planner" : "Add to my planner"}
+                  </button>}
+                </div>
               </section>
             )}
 
-            {demoActions ? demoActions : state.root ? (
-              <NextStepBar mapId={mapId} step={nextStepAfter({ kind: "rootcause", root: state.root })} nodeName={name(state.root)} target={target} note="A short lesson built from your own notes." />
-            ) : out?.kind === "slip" ? (
-              <NextStepBar mapId={mapId} step={{ feature: "lesson", nodeId: out.nodeId }} nodeName={name(out.nodeId)} target={target} note="A short lesson built from your own notes, with three quick checks." />
-            ) : (
-              <NextStepBar mapId={mapId} step={{ feature: "teachback", nodeId: out?.kind === "unsure" ? out.nodeIds[0] : target }} nodeName={name(out?.kind === "unsure" ? out.nodeIds[0] : target)} />
-            )}
             {allowRestart && <button className="btn btn-ghost justify-self-start" onClick={() => { loaded.current.clear(); setDiag({}); setNotes({}); setLog([]); setState(null); setTarget(null); }}>
               <Search size={16} aria-hidden /> Diagnose something else
             </button>}
@@ -399,10 +451,11 @@ export function RootCauseRunner({
 
       <div className="hidden lg:block">
         <div className="sticky top-6">
-          {wide && <Map3D handleRef={handle} nodes={graph.nodes} links={graph.links} mastery={live} selectedId={tracking} follow={tracking} highlight={path.length ? path : trace} height={460} />}
-          <p className="mt-2 text-sm text-muted">{state.done ? "The map shows what your answers confirmed." : "The ring follows each check. Mint lines trace the route back to your topic."}</p>
+          {wide && <div className="overflow-hidden rounded-[var(--radius)] bg-night"><Map3D handleRef={handle} nodes={graph.nodes} links={graph.links} mastery={live} selectedId={tracking} follow={tracking} highlight={path.length ? path : trace} height={460} /></div>}
+          <p className="mt-2 text-sm text-muted">{state.done ? "The map shows what your answers confirmed." : "The ring follows each check. Bright lines trace the route back to your topic."}</p>
         </div>
       </div>
     </div>
+    </StudyUpdate>
   );
 }

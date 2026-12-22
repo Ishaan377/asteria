@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { Wordmark } from "@/components/brand/Logo";
+import { MiniMap } from "@/components/map/MiniMap";
+import { demoGraph, demoMastery } from "@/lib/demo/calculus";
+import { AccountsOff } from "@/components/auth/AccountsOff";
 import { LoginForm } from "@/components/auth/LoginForm";
+import { accountsOn } from "@/lib/supabase/env";
+import { getSessionUser } from "@/lib/auth";
 import { safeNext } from "@/lib/safe-next";
 
 export const metadata: Metadata = { title: "Sign in" };
@@ -9,33 +15,26 @@ export const metadata: Metadata = { title: "Sign in" };
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string; error?: string; mode?: string }> }) {
   const sp = await searchParams;
   const next = safeNext(sp.next);
+  // Already signed in: nothing to do here. A guest may be on the way to an account they had before, so they can stay.
+  const user = accountsOn() ? await getSessionUser() : null;
+  if (user && !user.isGuest) redirect(next);
   return (
-    <main id="main" className="min-h-dvh grid lg:grid-cols-[1.05fr_1fr] bg-paper">
-      <section className="relative hidden lg:flex flex-col justify-between bg-sand text-ink p-12 overflow-clip isolate">
-        <Link href="/" aria-label="Backtrack home" className="inline-flex items-center min-h-11">
-          <Wordmark />
-        </Link>
-        <div className="max-w-md">
-          <p className="font-display text-[clamp(40px,4.4vw,64px)] font-extrabold leading-[0.98] tracking-[-0.045em] -rotate-2 origin-bottom-left [text-shadow:-2px_3px_#5e4470,-4px_6px_#14081a]">
-            Stuck on one topic? The gap is usually underneath it.
-          </p>
-          <p className="mt-6 text-ink-2 text-lg max-w-sm">
-            Backtrack turns your own notes into a map of what you need to know first, and keeps track of what you&apos;ve mastered.
-          </p>
+    <main id="main" className="min-h-svh grid lg:grid-cols-[1.05fr_1fr] bg-paper">
+      <section className="on-night relative isolate hidden flex-col justify-between overflow-clip bg-night p-12 lg:flex [--logo-root:#63e6be]">
+        <Link href="/" aria-label="Asteria home" className="inline-flex min-h-11 w-fit items-center"><Wordmark /></Link>
+        <MiniMap graph={demoGraph} mastery={demoMastery} shape="square" className="mx-auto max-h-[46svh] w-full max-w-[560px]" />
+        <div className="max-w-lg">
+          <p className="font-display text-[clamp(32px,3.2vw,46px)] font-bold leading-[1.02] tracking-[-0.035em]">Stuck on one topic? The gap is usually underneath it.</p>
+          <p className="mt-4 text-lg text-[#c9cff5]">Your notes become a map of what depends on what, and it remembers what you&apos;ve proven.</p>
         </div>
-        <svg aria-hidden className="absolute -right-24 -bottom-24 -z-10 w-[520px] text-white/10" viewBox="0 0 200 200" fill="none" stroke="currentColor">
-          {Array.from({ length: 9 }).map((_, i) => (
-            <ellipse key={i} cx="100" cy="100" rx={20 + i * 11} ry={14 + i * 9} transform={`rotate(${i * 7} 100 100)`} />
-          ))}
-        </svg>
       </section>
       <section className="flex flex-col justify-center px-5 py-10 sm:px-12">
         <div className="lg:hidden mb-8">
-          <Link href="/" aria-label="Backtrack home" className="text-plum inline-flex items-center min-h-11">
+          <Link href="/" aria-label="Asteria home" className="text-ink inline-flex items-center min-h-11">
             <Wordmark />
           </Link>
         </div>
-        <LoginForm next={next} initialError={sp.error} initialMode={sp.mode === "signup" ? "signup" : "signin"} />
+        {accountsOn() ? <LoginForm next={next} initialError={sp.error} initialMode={sp.mode === "signup" ? "signup" : "signin"} /> : <AccountsOff />}
       </section>
     </main>
   );

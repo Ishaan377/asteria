@@ -48,7 +48,7 @@ export const EventDialog = forwardRef<EventDialogHandle, { subjects: Subject[] }
     <dialog ref={dlg} className="sheet" aria-labelledby="ev-title">
       <form onSubmit={save} className="p-6 grid gap-4">
         <div className="flex items-center justify-between">
-          <h2 id="ev-title" className="text-2xl font-extrabold">{mode === "event" ? "Add exam or quiz" : "Add a to-do"}</h2>
+          <h2 id="ev-title" className="text-2xl font-bold">{mode === "event" ? "Add exam or quiz" : "Add a to-do"}</h2>
           <button type="button" className="grid place-items-center size-11 rounded-full hover:bg-paper-2" onClick={() => dlg.current?.close()} aria-label="Close">
             <X size={20} aria-hidden />
           </button>
@@ -64,9 +64,9 @@ export const EventDialog = forwardRef<EventDialogHandle, { subjects: Subject[] }
           onChange={setMode}
           className="gap-1 p-1 rounded-xl bg-paper-2 w-fit"
           itemClass="min-h-11 px-4 rounded-lg font-bold text-sm"
-          activeClass="bg-card text-ink shadow-[0_1px_2px_#2a1f1a1f] ring-1 ring-ink/10"
+          activeClass="bg-card text-ink shadow-[0_1px_2px_#0d11301f] ring-1 ring-ink/10"
           idleClass="text-ink-2"
-          indicatorClass="bg-card shadow-[0_1px_2px_#2a1f1a1f] ring-1 ring-ink/10"
+          indicatorClass="bg-card shadow-[0_1px_2px_#0d11301f] ring-1 ring-ink/10"
         />
         <label className="grid gap-1.5 font-semibold">
           {mode === "event" ? "Name" : "What do you need to do?"}
@@ -78,7 +78,7 @@ export const EventDialog = forwardRef<EventDialogHandle, { subjects: Subject[] }
             {(["exam", "quiz", "deadline"] as const).map((k) => (
               <label key={k} className="cursor-pointer">
                 <input type="radio" name="kind" className="peer sr-only" checked={kind === k} onChange={() => setKind(k)} />
-                <span className="chip min-h-10 px-4 capitalize peer-checked:bg-ink peer-checked:text-paper peer-focus-visible:outline-3 peer-focus-visible:outline-[#5b61f0]">{k}</span>
+                <span className="chip min-h-10 px-4 capitalize peer-checked:bg-indigo peer-checked:text-white peer-focus-visible:outline-3 peer-focus-visible:outline-indigo">{k}</span>
               </label>
             ))}
           </fieldset>
@@ -104,7 +104,7 @@ export const EventDialog = forwardRef<EventDialogHandle, { subjects: Subject[] }
             ))}
           </select>
         </label>
-        {error && <p role="alert" className="text-[#8a2443] font-semibold">{error}</p>}
+        {error && <p role="alert" className="text-bad font-semibold">{error}</p>}
         <button className="btn btn-primary" disabled={pending}>{pending ? "Saving…" : mode === "event" ? "Add to calendar" : "Add to-do"}</button>
       </form>
     </dialog>
