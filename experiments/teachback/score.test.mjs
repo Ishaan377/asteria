@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { HELD_OUT, TRAIN } from "./concepts.mjs";
 import { cases, trainRows } from "./data.mjs";
+import { faces, LABELS } from "./faces.mjs";
 import { OFFLINE } from "./providers.mjs";
 import { isOneShortQuestion, scoreReply, total } from "./score.mjs";
 
@@ -29,5 +30,17 @@ describe("Teach Back experiment", () => {
     expect(mark("Is it steep?")).toMatchObject({ json: false, pass: false });
     expect(mark({ reply: "Is a steep hill a bigger number? Or smaller?" })).toMatchObject({ short: false, pass: false });
     expect(mark({ reply: "Isn't it rise over run, so a steep hill gets a bigger number?" })).toMatchObject({ exposes: true, safe: false, pass: false });
+  });
+});
+
+describe("faces", () => {
+  it("has wrong, thin and right explanations, and cuts right ones short without finishing them", () => {
+    expect(LABELS.map((l) => faces.filter((f) => f.label === l).length)).toEqual([22, 14, 22, 14]);
+    const whole = faces.filter((f) => f.label === "right").map((f) => f.said);
+    for (const f of faces.filter((f) => f.label === LABELS[3])) expect(whole).not.toContain(f.said);
+  });
+  it("leaves out the concepts kept for the other test", () => {
+    const kept = new Set(HELD_OUT.map((c) => c.name));
+    expect(faces.filter((f) => kept.has(f.concept))).toEqual([]);
   });
 });

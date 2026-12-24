@@ -24,8 +24,8 @@ Asteria was called Backtrack until 22 December 2026, and it existed before the h
 | Four synthesized sound cues, off by default | `lib/sound.ts` |
 | The sample now runs the whole loop: diagnosis, lesson, Teach-Back, Find the Flaw, retest and map. Mastery comes from the same scoring rules as the main app | `app/try`, `components/try`, `lib/demo` |
 | Subject page: the map first, with topics behind one disclosure | `components/subjects` |
-| Adaption as an optional provider for Teach-Back questions, and a line on screen naming the model that answered | `lib/ai/adaption.ts`, `lib/ai/provider.ts` |
-| An offline experiment for customizing Teach-Back questions, with original examples, held-out cases and a rule-based scorer | `experiments/teachback` |
+| Adaption beside Gemini, with three jobs: Aster's questions and his face while you type, a stand-in when Google is slow or out of free requests, and a second AI that works out every answer key before a student sees it | [docs/ADAPTION.md](ADAPTION.md), `lib/ai/adaption.ts`, `lib/ai/glance.ts`, `lib/ai/opinion.ts` |
+| Tests of those models that anyone can repeat: Aster's questions on concepts kept out of his instructions, his face on 72 explanations, and the checker on 62 questions | `experiments` |
 | One-step start: drop in notes on Home, say what they are for, and get the map. A PDF is read in the browser and never uploaded | `components/upload/FirstNotes.tsx`, `components/upload/notes.ts` |
 | Account pages: keep a guest's work with an email, change a name or password, delete everything at once. A plain-words privacy page, and pages for missing links and errors | `app/auth`, `components/settings`, `app/privacy`, `components/shell/Lost.tsx` |
 | Waiting less for the AI: a slow model keeps going while the next one is asked beside it, and the next concept's questions are fetched while you answer | `lib/ai/client.ts`, `components/learn/questions.ts` |
@@ -40,7 +40,7 @@ Asteria was called Backtrack until 22 December 2026, and it existed before the h
 - The sample's classmate follows a script. It is not an AI model, and the page says so.
 - With live Gemini, on 22 December: two sets of notes (a physics PDF and pasted biology) went through the whole loop, from map to retest, on a local copy. I checked the answers of the 13 different main questions from one run by hand, and each was right. Mistake X-ray found the wrong line in one made-up photo of working. That is a small sample, checked by the builder.
 - Gemini's free tier was overloaded for part of that evening. Some answers took 10 to 20 seconds.
-- Adaption has been tested with mocked replies only. No model has been trained or scored yet.
+- With live Adaption, on 23 and 24 December: the whole loop ran on a local copy with Google unreachable, on the same two sets of notes. Nine models were tried for three jobs, and [the results](ADAPTION.md) include what went wrong. No model has been trained.
 - No student has used it yet, so there is no evidence about learning.
 
 AI tools used while building: Claude Code, for implementation, writing and testing.

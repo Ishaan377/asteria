@@ -1,4 +1,5 @@
 import type { TeachReport } from "@/lib/ai/schemas";
+import type { Glance } from "@/lib/glance";
 import type { Mood } from "@/lib/mood";
 import type { Turn } from "@/lib/teachback";
 
@@ -223,6 +224,13 @@ export function classmateTurn(nodeId: string, turns: Turn[]): { reply: string; m
   return { reply: asked(turns, script.stretch) ? "I think I could have a go at the homework now. Anything I should watch out for?" : script.stretch, mood: "got it" };
 }
 const SHORT = "Can you say a bit more? Pretend I've never seen this before.";
+
+/** His face while they are still explaining. The script knows the usual mix-ups and the ideas it is listening for, and nothing else. */
+export function classmateGlance(nodeId: string, turns: Turn[], soFar: string): Glance {
+  const script = demoClassmate[nodeId], lines = said([...turns, { role: "student", text: soFar }]);
+  if (open(script, lines).length) return "puzzled";
+  return script.points.every((p) => lines.some((l) => p.heard.test(l))) ? "got it" : "curious";
+}
 
 export function classmateReport(nodeId: string, turns: Turn[]): TeachReport {
   const script = demoClassmate[nodeId], lines = said(turns);

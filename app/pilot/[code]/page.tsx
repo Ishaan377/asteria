@@ -1,4 +1,5 @@
-import { BackupChoice, BackupOffered } from "@/components/ui/BackupChoice";
+import { AIHelpers, BackupChoice } from "@/components/ui/BackupChoice";
+import { aiHelpers } from "@/lib/ai/helpers";
 import type { Metadata } from "next";
 import { ShieldCheck } from "lucide-react";
 import { Wordmark } from "@/components/brand/Logo";
@@ -19,7 +20,7 @@ function Shell({ children, label }: { children: React.ReactNode; label?: string 
         <Wordmark />
         {label && <span className="chip bg-ink/5 text-ink">You are {label}</span>}
       </header>
-      <div className="px-5 md:px-10 py-8"><BackupOffered on={Boolean(process.env.OPENROUTER_API_KEY)}>{children}</BackupOffered></div>
+      <div className="px-5 md:px-10 py-8"><AIHelpers {...aiHelpers()}>{children}</AIHelpers></div>
     </main>
   );
 }
@@ -45,12 +46,12 @@ export default async function PilotPage({ params, searchParams }: { params: Prom
           <p className="flex items-center gap-2 text-sm font-semibold text-muted"><ShieldCheck size={16} aria-hidden /> Before you start</p>
           <h1 className="font-display text-3xl font-bold">{pilot.title}</h1>
           <p className="text-lg">
-            You&apos;re helping test a student hackathon project. No personal information is collected. You can stop at any time. The Google AI in it is for ages 18 and up, so please only take part if you are.
+            You&apos;re helping test a student hackathon project. No personal information is collected. You can stop at any time. The AI in it is for ages 18 and up, so please only take part if you are.
           </p>
           <ul className="list-disc pl-5 grid gap-1 text-muted">
             <li>About 25 minutes: a short quiz, a diagnosis, a lesson, explaining it back, and a second quiz.</li>
             <li>You&apos;ll be shown as an anonymous label (like P3). Don&apos;t type your name anywhere.</li>
-            <li>Google Gemini processes explanations and study material. The before and after quizzes are scored without AI.</li>
+            <li>{aiHelpers().adaption ? "AI from Google and Adaption reads" : "Google's AI reads"} your explanations and the study notes. The before and after quizzes are scored without AI.</li>
             <li>The lessons use study notes shared by the person running this study. You get your own private copy for the session.</li>
             <li>Results are reported honestly, including if Asteria didn&apos;t help.</li>
           </ul>

@@ -2,10 +2,12 @@ import { z } from "zod";
 import { sanitizeGraph } from "@/lib/graph/dag";
 import { setMaths } from "@/lib/maths";
 import { MOODS } from "@/lib/mood";
-import { mixUp } from "./wording";
+import { mixUp, tidyTag } from "./wording";
 
 // These checks run on fresh and cached responses. Only the notation is tidied: x^2 is set as x², never recalculated.
 const text = (max: number) => z.string().overwrite(setMaths).max(max).refine((s) => s.trim().length > 0, "Provide non-empty text.");
+/** Tags are how a mix-up is recognised when it comes back, so they all take one shape. */
+const Tag = z.string().overwrite(tidyTag).max(40);
 const distinct = (values: string[]) =>
   new Set(values.map((s) => s.trim().replace(/\s+/g, " ").toLowerCase())).size === values.length;
 
@@ -68,7 +70,7 @@ export function mapForNotes(notes: string) {
 const Option = z.object({
   text: text(200),
   correct: z.boolean(),
-  misconceptionTag: z.string().max(40).describe("short kebab-case tag naming the misconception this wrong option reveals; empty for the correct option"),
+  misconceptionTag: Tag.describe("short kebab-case tag naming the misconception this wrong option reveals, like adds-denominators; empty for the correct option"),
   misconception: z.string().overwrite(mixUp).max(200).describe("one sentence naming the mix-up behind this option, starting with a verb; empty for the correct option"),
 });
 const MCQ = z.object({
@@ -106,13 +108,13 @@ export const TeachReplySchema = z.object({
 
 export const TeachReportSchema = z.object({
   good: z.array(text(200)).max(5).describe("things the student explained correctly"),
-  skipped: z.array(text(200)).max(5).describe("parts they left out, if any"),
+  skipped: z.array(text(200)).max(5).describe("the one or two most important parts they left out, if any"),
   wrong: z
     .array(
       z.object({
         claim: text(240).describe("what the student said that is wrong"),
         fix: text(300).describe("the correct idea, kindly"),
-        misconceptionTag: z.string().max(40),
+        misconceptionTag: Tag.describe("short kebab-case tag naming the mix-up, like adds-denominators"),
         page: z.number().int().describe("page of the notes that explains it, or 0"),
       }),
     )
@@ -135,7 +137,7 @@ export const FlawSchema = z.object({
       z.object({
         text: text(300),
         flawed: z.boolean(),
-        misconceptionTag: z.string().max(40).describe("empty for a correct step"),
+        misconceptionTag: Tag.describe("short kebab-case tag naming the mix-up, like adds-denominators; empty for a correct step"),
         misconception: z.string().overwrite(mixUp).max(200).describe("one sentence naming the mix-up behind a flawed step, starting with a verb; empty for a correct step"),
         fix: z.string().overwrite(setMaths).max(300).describe("the corrected step; empty for a correct step"),
       }),
@@ -153,7 +155,7 @@ export const XraySchema = z.object({
   lines: z.array(z.string().max(300)).max(20).describe("the student's working, transcribed line by line"),
   brokenLine: z.number().int().describe("index (0-based) of the first line where the reasoning goes wrong, or -1 if it is all correct"),
   nodeId: z.string().max(60).describe("id of the concept from the list that the mistake is really about, or empty if none fits"),
-  misconceptionTag: z.string().max(40),
+  misconceptionTag: Tag.describe("short kebab-case tag naming the mix-up, like adds-denominators; empty if there is none"),
   misconception: z.string().overwrite(mixUp).max(240).describe("one sentence naming the mix-up that explains the error, starting with a verb"),
   explanation: z.string().overwrite(setMaths).max(600).describe("why that line is wrong, in plain words"),
   correctedLine: z.string().max(300),

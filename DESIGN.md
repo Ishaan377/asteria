@@ -66,10 +66,18 @@ The classmate who missed the lesson: curious, shy, and never quite aware of what
 
 - **Drawn like a sign, not a painting.** Flat colour, one darker tone where something needs an edge, no outlines, no gradients, no gloss. He is made of balls and tubes. If a detail doesn't tell a joke or carry a feeling, it goes. The jokes: the pencil he can't find is in his hair, his glasses are taped, his socks don't match and one lace is undone.
 - **Two versions, one actor.** `components/classmate/actor.ts` works out every movement; the drawing (`Flat`) and the 3D model (`solid.ts`) only follow it, from the same measurements (`build.ts`). Change a pose once and both change. `Classmate` picks 3D for a device that can run it well and goes back to the drawing if it drops frames.
-- **Feelings come from the answer.** The AI (or the sample's script) says how he took the last explanation: curious, puzzled, surprised or got it. He listens while the student types, thinks while he waits, and beams only when it was right.
+- **Feelings come from the answer.** The AI (or the sample's script) says how he took the last explanation: curious, puzzled, surprised or got it. He thinks while he waits, and beams only when it was right.
+- **He reacts while they are still typing**, after a full stop or a pause: lost at something wrong, delighted when it makes sense, otherwise just listening. A line under the box says the same in words. Change the sentence and he goes back to listening. If he isn't sure, he shows nothing: looking confused at someone who is right would be worse than no reaction. It is a hint, never a mark, and can be switched off beside the box.
+- On a phone the keyboard covers him, so his head looks over the top of the text box while someone types (`.peek`). The box never moves for it.
 - His loose curl bends into a question mark when he is unsure and an exclamation mark when he is startled. The star over his head is only for "I get it".
 - He never sits still and never fidgets for attention: breathing, blinking, now and then pushing his glasses up. With motion turned down he only changes pose.
 - `/dev/classmate` shows him pose by pose, `/dev/classmate/sheet?film=think,gotit` the way between two.
+
+## Trust, said quietly
+
+- A question whose answer a second AI worked out by itself carries **Answer double-checked** on its label line: small, muted, with an indigo tick. It is a fact about the question, not a reward, so it never moves or grows. When the check couldn't be made, nothing is shown.
+- Wherever someone's words, notes or photos go to an AI, the line beside the form names the companies that may read them. It comes from what is switched on (`useAIHelpers`), so it is always true.
+- Waiting says what is really happening: asking another AI, a second AI checking, next in line.
 
 ## Drawings that teach
 

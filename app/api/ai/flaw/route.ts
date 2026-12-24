@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getSessionUser } from "@/lib/auth";
 import { aiBudget, aiErrorResponse, AIError, callJSON } from "@/lib/ai/client";
+import { checkFlaw } from "@/lib/ai/opinion";
 import { loadNodeContext } from "@/lib/ai/context";
 import { FlawSchema } from "@/lib/ai/schemas";
 import { FLAW_SYSTEM, flawUserText } from "@/lib/ai/prompts/flaw";
@@ -34,7 +35,7 @@ export async function POST(req: Request) {
       if (parsed.data.mode === "create") {
         const ctx = await loadNodeContext(parsed.data.mapId, parsed.data.nodeId);
         if (!ctx) return NextResponse.json({ error: "Concept not found." }, { status: 404 });
-        const out = await callJSON({ budget, report, userId: user.id, schema: FlawSchema, system: FLAW_SYSTEM, parts: [{ text: flawUserText(ctx) }] });
+        const out = await callJSON({ budget, report, userId: user.id, schema: FlawSchema, system: FLAW_SYSTEM, parts: [{ text: flawUserText(ctx) }], verify: checkFlaw });
         const steps = out.steps.map((s, i) => ({ ...s, id: `s${i + 1}` }));
         const flawed = steps.filter((s) => s.flawed);
         if (flawed.length !== 1) throw new AIError("invalid");

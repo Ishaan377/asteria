@@ -17,3 +17,9 @@ export function workedSteps(text: string): { problem: string | null; steps: stri
   const steps = lines.slice(lead ? 1 : 0).map((l) => l.replace(/^(?:step\s*\d+\s*[:.)]\s*|\d+[:.)]\s+)/i, "")).filter(Boolean);
   return { problem: lead ? lines[0].replace(asks, "") : null, steps };
 }
+
+/** "Adds the denominators, too" becomes adds-the-denominators-too, ending on a whole word. */
+export function tidyTag(s: string): string {
+  const tag = s.trim().toLowerCase().replace(/['’]/g, "").replace(/[^\p{L}\p{M}\p{N}]+/gu, "-").replace(/^-+|-+$/g, "");
+  return tag.length < 40 ? tag : tag.slice(0, 40).replace(/-[^-]*$/, "");
+}

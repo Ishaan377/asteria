@@ -4,6 +4,7 @@ import { validCites } from "@/lib/pdf/pages";
 import { z } from "zod";
 import { getSessionUser } from "@/lib/auth";
 import { aiBudget, aiErrorResponse, AIError, callJSON } from "@/lib/ai/client";
+import { checkQuestions } from "@/lib/ai/opinion";
 import { loadNodeContext } from "@/lib/ai/context";
 import { lessonForNotes } from "@/lib/ai/schemas";
 import { LESSON_SYSTEM, lessonUserText } from "@/lib/ai/prompts/lesson";
@@ -22,6 +23,7 @@ export async function POST(req: Request) {
   if (!ctx) return NextResponse.json({ error: "Concept not found." }, { status: 404 });
 
   return aiResponse(req, user.id, parsed.data, async (report) => {
+    let checked = false;
     try {
       const out = await callJSON({
         budget,
@@ -32,10 +34,12 @@ export async function POST(req: Request) {
         parts: [{ text: lessonUserText(ctx) }],
         cacheKey: `lesson:v1:${ctx.map.id}:${ctx.node.id}:${ctx.memories.join("|").length}`,
         cacheTtlH: 24 * 7,
+        verify: (l, writer, signal) => checkQuestions(l.check, writer, signal),
+        served: (_, agreed) => { checked = agreed; },
       });
       const check = out.check.map((q, i) => tidyMCQ(q, `${user.id}:${ctx.node.id}:l${i}`));
       if (check.some((q) => !q)) throw new AIError("invalid");
-      return NextResponse.json({ ...out, check, cites: validCites(out.cites, ctx.pageText) });
+      return NextResponse.json({ ...out, check: check.map((q) => ({ ...q, checked })), cites: validCites(out.cites, ctx.pageText) });
     } catch (e) {
       const { body, status } = aiErrorResponse(e);
       return NextResponse.json(body, { status });

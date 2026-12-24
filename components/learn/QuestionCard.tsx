@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { Check, X } from "lucide-react";
+import { BadgeCheck, Check, X } from "lucide-react";
 import type { MCQ } from "@/lib/rootcause/mcq";
 import type { Confidence } from "@/lib/rootcause/engine";
 import { MathText } from "@/components/ui/MathText";
@@ -52,7 +52,12 @@ export function QuestionCard({
 
   return (
     <form onSubmit={submit} className="card panel-enter p-5 sm:p-7 grid gap-5">
-      {label && <p className="text-sm font-semibold text-muted">{label}</p>}
+      {(label || question.checked) && (
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm font-semibold text-muted">
+          {label && <p>{label}</p>}
+          {question.checked && <p className="flex items-center gap-1.5 font-medium" title="A second AI worked this out without seeing the answer, and got the same one."><BadgeCheck size={16} className="text-indigo" aria-hidden /> Answer double-checked</p>}
+        </div>
+      )}
       <fieldset className="grid gap-2.5" disabled={submitted}>
         <legend className="font-display text-[clamp(20px,2.4vw,26px)] font-bold leading-tight mb-3 whitespace-pre-line"><MathText text={question.prompt} maths={maths} /></legend>
         {question.options.map((o, i) => {

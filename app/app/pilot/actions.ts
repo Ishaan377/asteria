@@ -7,6 +7,7 @@ import { createServerSupabase } from "@/lib/supabase/server";
 import { requireUser } from "@/lib/auth";
 import { operationKey, once } from "@/lib/ai/once";
 import { aiBudget, AIError, callJSON } from "@/lib/ai/client";
+import { checkQuestions } from "@/lib/ai/opinion";
 import { pilotForConcepts } from "@/lib/ai/schemas";
 import { PILOT_TESTS_SYSTEM, pilotUserText } from "@/lib/ai/prompts/pilot";
 import { depths } from "@/lib/graph/dag";
@@ -54,6 +55,8 @@ export async function draftTests(pilotId: string, backup = false): Promise<{ err
         schema: pilotForConcepts(new Set(m.nodes.map((n) => n.id))),
         system: PILOT_TESTS_SYSTEM,
         parts: [{ text: pilotUserText(pilot.title, m.nodes.map((n) => ({ ...n, depth: d[n.id] ?? 0 })), notes) }],
+        // A wrong answer key would spoil the study's before and after scores, so these get the same second look.
+        verify: (t, writer, signal) => checkQuestions(t.pairs.flatMap((p) => [p.a, p.b]).map((q) => ({ prompt: q.prompt, explanation: "", options: q.options.map((text, i) => ({ text, correct: i === q.answer, misconceptionTag: "", misconception: "" })) })), writer, signal),
       });
       const pairs = out.pairs;
       // Spread the right answers over A–D: a draft often puts them first, and participants would spot it.

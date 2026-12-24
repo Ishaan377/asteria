@@ -1,6 +1,6 @@
 "use client";
 
-import { BackupChoice } from "@/components/ui/BackupChoice";
+import { BackupChoice, useAIHelpers } from "@/components/ui/BackupChoice";
 
 import { startTransition, useRef, useState, useTransition } from "react";
 import Link from "next/link";
@@ -14,7 +14,7 @@ import { AIWait } from "@/components/ui/AIWait";
 import { NotesError, readNotes } from "./notes";
 
 export function MaterialsPanel({ subjectId, materials, hasMap }: { subjectId: string; materials: MaterialRow[]; hasMap: boolean }) {
-  const router = useRouter();
+  const router = useRouter(), { adaption } = useAIHelpers();
   const fileRef = useRef<HTMLInputElement>(null);
   const pasteRef = useRef<HTMLDialogElement>(null);
   const [drag, setDrag] = useState(false);
@@ -103,7 +103,7 @@ export function MaterialsPanel({ subjectId, materials, hasMap }: { subjectId: st
         </div>
         <input disabled={uploading || !!building} ref={fileRef} type="file" accept="application/pdf,.pdf" multiple className="sr-only" onChange={(e) => e.target.files && handleFiles(e.target.files)} aria-label="Choose PDF files" />
       </div>
-      <p className="text-sm text-muted">Google&apos;s AI reads your notes to build the map, so leave out anything private. <Link href="/privacy" className="font-semibold underline underline-offset-2">What we keep</Link></p>
+      <p className="text-sm text-muted">Google&apos;s AI reads your notes to build the map{adaption && ", or Adaption's when Google is busy"}, so leave out anything private. <Link href="/privacy" className="font-semibold underline underline-offset-2">What we keep</Link></p>
       <BackupChoice />
 
       {status && <p role="status" className="text-sm font-semibold">{status}</p>}

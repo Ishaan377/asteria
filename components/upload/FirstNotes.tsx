@@ -5,6 +5,7 @@ import { startTransition, useEffect, useId, useRef, useState } from "react";
 import { ArrowRight, Check, ClipboardPaste, FileText, Upload, X } from "lucide-react";
 import { openMap, startSubject } from "@/app/app/subjects/actions";
 import { AIWait } from "@/components/ui/AIWait";
+import { useAIHelpers } from "@/components/ui/BackupChoice";
 import { postAI, type AIPhase } from "@/lib/ai/progress";
 import { nameFrom, NotesError, readNotes, type Notes } from "./notes";
 
@@ -16,7 +17,7 @@ export function FirstNotes() {
   const [work, setWork] = useState<"saving" | "building" | null>(null), [phase, setPhase] = useState<AIPhase>();
   // Kept if the map fails, so trying again doesn't make a second subject.
   const [saved, setSaved] = useState<string | null>(null);
-  const ready = Boolean(notes || text.trim().length > 40);
+  const ready = Boolean(notes || text.trim().length > 40), { adaption } = useAIHelpers();
 
   // Someone who went to look at another page while it was working shouldn't be pulled back to the map.
   useEffect(() => {
@@ -108,7 +109,7 @@ export function FirstNotes() {
       </label>
       {error && <p role="alert" className="rounded-xl bg-m-gap/10 px-4 py-3 text-sm font-semibold text-bad">{error}</p>}
       <button className="btn btn-primary" disabled={!ready || !name.trim()}>{saved ? "Try again" : "Build my map"} <ArrowRight size={18} aria-hidden /></button>
-      <p className="text-sm text-muted">Google&apos;s AI reads your notes to build it, so leave out anything private. <Link href="/privacy" className="font-semibold underline underline-offset-2">What we keep</Link></p>
+      <p className="text-sm text-muted">Google&apos;s AI reads your notes to build it{adaption && ", or Adaption's when Google is busy"}, so leave out anything private. <Link href="/privacy" className="font-semibold underline underline-offset-2">What we keep</Link></p>
     </form>
   );
 }

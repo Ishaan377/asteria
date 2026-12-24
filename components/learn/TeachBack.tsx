@@ -3,6 +3,7 @@
 import { taughtLine } from "@/lib/milestones";
 import { postAI, type AIPhase } from "@/lib/ai/progress";
 import { AIWait } from "@/components/ui/AIWait";
+import { useAIHelpers } from "@/components/ui/BackupChoice";
 import type { PoseName } from "@/components/classmate/actor";
 import { Bubble } from "@/components/classmate/Bubble";
 import { Classmate } from "@/components/classmate/Classmate";
@@ -11,11 +12,13 @@ import { StudyUpdate, useStudy } from "@/components/travel/StudyProvider";
 import { TravelLink } from "@/components/travel/TravelLink";
 
 import { SaveNotice, useSave } from "./SaveNotice";
+import { askGlance, useGlance, useReacting } from "./useGlance";
 import { useEffect, useRef, useState } from "react";
 import { CheckCircle2, Mic, MicOff, Send, XCircle } from "lucide-react";
 import type { TeachReport } from "@/lib/ai/schemas";
 import { canFinish, mustFinish, type Turn } from "@/lib/teachback";
 import { doubtedConcepts } from "@/lib/doubts";
+import type { Glance } from "@/lib/glance";
 import { appBase, nextStepAfter, STEP_LABEL, stepHref } from "@/lib/flow";
 import { nextMastery } from "@/lib/mastery";
 import { moodOf, type Mood } from "@/lib/mood";
@@ -31,8 +34,10 @@ type Call = (body: { turns: Turn[]; finish?: boolean }) => Promise<{ reply?: str
 /** How Aster stands while he asks, and once he has heard you out. */
 const STANCE: Record<Mood, PoseName> = { curious: "ask", puzzled: "unclear", surprised: "surprised", "got it": "gotit" };
 const VERDICT: Record<TeachReport["verdict"], PoseName> = { correct: "gotit", partial: "think", wrong: "unclear" };
+/** What his face says while you are still explaining, for anyone looking at their words and not at him. */
+const FACE: Record<Glance, string> = { curious: "", puzzled: "Aster looks lost. Does that last part hold up?", "got it": "This is making sense to Aster." };
 
-export function TeachBack({ mapId, nodeId, nodeName, target, concepts = [], call: callOverride, persist = true, onReport, disclosure, onComplete }: {
+export function TeachBack({ mapId, nodeId, nodeName, target, concepts = [], call: callOverride, persist = true, onReport, disclosure, look, onComplete }: {
   mapId: string; nodeId: string; nodeName: string; target?: string | null;
   /** Every concept on the map, so a doubt the student mentions about another one can be suggested next. */
   concepts?: { id: string; name: string }[];
@@ -41,6 +46,8 @@ export function TeachBack({ mapId, nodeId, nodeName, target, concepts = [], call
   onReport?: (r: TeachReport) => void;
   /** Where the words go, when that isn't the app's AI. */
   disclosure?: string;
+  /** How he takes an unfinished explanation, when that isn't the app's AI. */
+  look?: (soFar: string, turns: Turn[]) => Promise<Glance | null>;
 }) {
   const { save, retry } = useSave();
   const { lang } = useLang();
@@ -57,6 +64,9 @@ export function TeachBack({ mapId, nodeId, nodeName, target, concepts = [], call
   const [report, setReport] = useState<TeachReport | null>(null);
   const speech = useSpeechToText(lang);
   const endRef = useRef<HTMLDivElement>(null);
+  const { adaption } = useAIHelpers(), [reacting, setReacting] = useReacting();
+  // Only a fast AI can keep up with someone typing. In a study everyone gets the same, quieter Aster.
+  const canReact = adaption && !callOverride && !onComplete;
 
   const call: Call =
     callOverride ??
@@ -124,6 +134,8 @@ export function TeachBack({ mapId, nodeId, nodeName, target, concepts = [], call
   // His first words join the conversation once they've been answered. His latest are never in it: he is saying them.
   const opening = `Hey, I missed the class on ${nodeName}. Can you explain it to me like I've never heard of it?`, said: Turn[] = turns.length ? [{ role: "classmate", text: opening }, ...turns] : [];
   const asking = said.at(-1)?.role === "classmate" ? said.at(-1)!.text : turns.length ? "Sorry, I lost you for a second there." : opening, before = said.at(-1)?.role === "classmate" ? said.slice(0, -1) : said;
+  const glance = useGlance(busy ? "" : value, look ? (soFar) => look(soFar, turns) : canReact && reacting ? (soFar) => askGlance({ concept: nodeName, said: soFar, asked: asking }) : undefined);
+  const pose: PoseName = busy ? "think" : error ? "shy" : glance ? STANCE[glance] : draft || speech.listening ? "listen" : turns.length ? STANCE[mood] : "ask";
   // One mention of maths anywhere settles it for the whole conversation.
   const maths = looksMath(nodeName, ...turns.map((t) => t.text));
 
@@ -195,7 +207,7 @@ export function TeachBack({ mapId, nodeId, nodeName, target, concepts = [], call
           ),
         )}
         <div className="flex flex-col-reverse sm:flex-row sm:items-end">
-          <Classmate pose={busy ? "think" : error ? "shy" : draft || speech.listening ? "listen" : turns.length ? STANCE[mood] : "ask"} className="h-[230px] w-[164px] shrink-0 sm:-ml-3 sm:h-[300px] sm:w-[212px]" />
+          <Classmate pose={pose} className="h-[230px] w-[164px] shrink-0 sm:-ml-3 sm:h-[300px] sm:w-[212px]" />
           <div className="grid min-w-0 gap-1.5 max-sm:pl-5 sm:mb-[126px]">
             <Bubble text={asking} thinking={!!busy} maths={maths} topic={turns.length ? undefined : nodeName} className="!bg-paper-2" />
             {asker && !busy && <p className="pl-2 text-xs text-muted">Question written by {asker}. AI can be wrong.</p>}
@@ -208,9 +220,20 @@ export function TeachBack({ mapId, nodeId, nodeName, target, concepts = [], call
       {error && <p role="alert" className="rounded-xl bg-m-gap/10 text-bad px-4 py-3 font-semibold">{error}</p>}
       {error && persist && <StudyBackup mapId={mapId} nodeId={nodeId} mode="teachback" />}
       <form onSubmit={send} className="grid gap-2">
-        <label htmlFor="tb-input" className="font-semibold">Your explanation</label>
-        <p className="text-xs text-muted">{disclosure ?? "Your explanation and concept summary may go to Adaption or Gemini. Leave out personal details."}</p>
+        <div className="flex items-end justify-between gap-2">
+          <div className="grid gap-2 max-lg:pb-1">
+            <label htmlFor="tb-input" className="font-semibold">Your explanation</label>
+            <p className="text-xs leading-relaxed text-muted">
+              {disclosure ?? (canReact && reacting ? "Aster reacts as you explain, so Adaption's AI reads along while you type." : `Your words go to ${adaption ? "Adaption's AI, or Google's," : "Google's AI"} when you press Send.`)}
+              {!disclosure && " Leave out personal details."}
+              {canReact && <> <button type="button" className="inline min-h-6 font-semibold text-indigo underline underline-offset-2" onClick={() => setReacting(!reacting)}>{reacting ? "Don't react while I type" : "React while I type"}</button></>}
+            </p>
+          </div>
+          {/* A phone's keyboard hides him, so while someone types he looks over the top of the box. */}
+          <div className="peek -mb-2 lg:hidden" aria-hidden><Classmate version="flat" pose={pose} className="h-[156px] w-[100px]" /></div>
+        </div>
         <textarea id="tb-input" className="field min-h-40" value={value} onChange={(e) => setDraft(e.target.value)} placeholder="Explain it in your own words…" readOnly={speech.listening} maxLength={2000} />
+        <p role="status" className="min-h-6 text-sm font-medium text-ink-2">{glance && FACE[glance]}</p>
         <div className="flex flex-wrap gap-2">
           {speech.supported && (
             <button type="button" className={`btn ${speech.listening ? "bg-m-gap text-white" : "btn-soft"}`} onClick={() => (speech.listening ? (setDraft(speech.transcript), speech.stop()) : speech.start())} aria-pressed={speech.listening}>

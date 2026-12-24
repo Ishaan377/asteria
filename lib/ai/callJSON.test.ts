@@ -61,21 +61,114 @@ const rateLimited = () => Object.assign(new Error("429"), { status: 429 });
 const base = { userId: "user-1", schema, system: "s", parts: [{ text: "q" }] };
 
 describe("callJSON", () => {
-  it("limits Adaption to minimized Teach Back prompts and falls back on invalid JSON or outages", async () => {
+  it("asks Adaption first for Aster's questions, without the notes, and falls back on invalid JSON or outages", async () => {
     for (const first of [busy(), { text: "invalid" }, good]) {
-      const { deps, asked } = makeModelDeps({ gemini: [good], teach: [first] });
+      const { deps, asked } = makeModelDeps({ gemini: [good], adaption: [first] });
       deps.models = ["gemini"];
-      deps.teachModel = "teach";
+      deps.aster = "adaption";
       const generate = vi.spyOn(deps, "generate");
       setAIDepsForTests(deps);
-      await callJSON(base);
       const served = vi.fn();
       await expect(callJSON({ ...base, teachPrompt: "summary only", served })).resolves.toEqual({ answer: 4 });
-      expect(served.mock.calls).toEqual([[first === good ? "teach" : "gemini"]]); // a fallback answer is credited to the fallback
-      expect(asked).toEqual(first === good ? ["gemini", "teach"] : ["gemini", "teach", "gemini"]);
-      expect(generate.mock.calls[1][0].parts).toEqual([{ text: "summary only" }]);
-      if (first !== good) expect(generate.mock.calls[2][0].parts).toEqual(base.parts);
+      expect(served.mock.calls).toEqual([[first === good ? "adaption" : "gemini", false]]); // a fallback answer is credited to the fallback
+      expect(asked).toEqual(first === good ? ["adaption"] : ["adaption", "gemini"]);
+      expect(generate.mock.calls[0][0].parts).toEqual([{ text: "summary only" }]);
+      if (first !== good) expect(generate.mock.calls[1][0].parts).toEqual(base.parts);
     }
+  });
+
+  // Breaks if a busy evening at Google stops the app again, or Adaption is used up on work Google could have done.
+  it("has Adaption step in for everything else, right after the main model fails, and only then", async () => {
+    for (const first of [good, busy(), outOfQuota(), { text: "not json" }]) {
+      const { deps, asked } = makeModelDeps({ main: [first, first], lite: [good], adaption: [good] });
+      deps.models = ["main", "lite"];
+      deps.standIn = "adaption";
+      setAIDepsForTests(deps);
+      const generate = vi.spyOn(deps, "generate");
+      await expect(callJSON(base)).resolves.toEqual({ answer: 4 });
+      expect(asked.filter((m) => m !== "main")).toEqual(first === good ? [] : ["adaption"]);
+      // It works things out before it writes: that is what made its answer keys right.
+      expect(generate.mock.calls.every(([r]) => r.think === (r.model === "adaption"))).toBe(true);
+    }
+    // With no Google key at all, Adaption can run the app by itself.
+    const alone = makeModelDeps({ adaption: [good] });
+    alone.deps.models = [];
+    alone.deps.standIn = "adaption";
+    setAIDepsForTests(alone.deps);
+    await expect(callJSON(base)).resolves.toEqual({ answer: 4 });
+  });
+
+  it("asks a model once, even if the settings give it two jobs", async () => {
+    const { deps, asked } = makeModelDeps({ gemini: [good], both: [{ text: "invalid" }] });
+    Object.assign(deps, { models: ["gemini"], aster: "both", standIn: "both" });
+    setAIDepsForTests(deps);
+    await expect(callJSON({ ...base, teachPrompt: "summary only" })).resolves.toEqual({ answer: 4 });
+    expect(asked).toEqual(["both", "gemini"]);
+  });
+
+  // Breaks if Aster leaves a student waiting on a slow answer when the other company could already have replied.
+  it("gives Adaption three seconds for one of Aster's questions, then asks Gemini as well", async () => {
+    vi.useFakeTimers();
+    const { deps, asked } = makeModelDeps({ gemini: [good], adaption: [good] });
+    const answer = deps.generate;
+    deps.models = ["gemini"];
+    deps.aster = "adaption";
+    deps.generate = (req) => (req.model === "adaption" ? (void asked.push("adaption"), new Promise(() => {})) : answer(req));
+    setAIDepsForTests(deps);
+    const reply = callJSON({ ...base, teachPrompt: "summary only", budget: aiBudget() });
+    await vi.advanceTimersByTimeAsync(2_900);
+    expect(asked).toEqual(["adaption"]);
+    await vi.advanceTimersByTimeAsync(200);
+    await expect(reply).resolves.toEqual({ answer: 4 });
+    expect(asked).toEqual(["adaption", "gemini"]);
+  });
+  // Breaks if a crowded minute turns into an error, when the AI said it would be free again in half of one.
+  it("waits for the one AI that said when to come back, once nobody else can answer", async () => {
+    vi.useFakeTimers();
+    const { deps, asked } = makeModelDeps({ google: [busy()], adaption: [good] }), answer = deps.generate, freeAt = Date.now() + 30_000;
+    deps.models = ["google"];
+    deps.standIn = "adaption";
+    deps.sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    deps.generate = async (req) => {
+      if (req.model === "adaption" && Date.now() < freeAt) throw Object.assign(rateLimited(), { freeAt });
+      return answer(req);
+    };
+    setAIDepsForTests(deps);
+    const phases: string[] = [], reply = callJSON({ ...base, budget: aiBudget(), report: (p) => { phases.push(p); } });
+    await vi.advanceTimersByTimeAsync(29_000);
+    expect(phases.at(-1)).toBe("queue");
+    expect(asked).not.toContain("adaption");
+    await vi.advanceTimersByTimeAsync(2_000);
+    await expect(reply).resolves.toEqual({ answer: 4 });
+    expect(asked.at(-1)).toBe("adaption");
+  });
+  it("still gives up when nobody says when to come back", async () => {
+    const { deps } = makeModelDeps({ google: [busy()] });
+    setAIDepsForTests(deps);
+    await expect(callJSON({ ...base, budget: aiBudget() })).rejects.toMatchObject({ code: "busy" });
+  });
+
+  // Breaks if an answer another AI found wrong is shown anyway, or the check's result is forgotten once it's saved.
+  it("has an answer written again when a second opinion objects, and remembers who agreed with it", async () => {
+    const { deps, asked } = makeModelDeps({ main: [{ text: '{"answer": 5}' }, good], next: [good] });
+    const generate = vi.spyOn(deps, "generate");
+    setAIDepsForTests(deps);
+    const served = vi.fn(), phases: string[] = [];
+    const verify = vi.fn(async (d: { answer: number }) => (d.answer === 4 ? { checked: true, objection: null } : { checked: false, objection: "The marked answer was wrong." }));
+    const opts = { ...base, cacheKey: "checked", served, verify, report: (p: string) => { phases.push(p); } };
+    await expect(callJSON(opts)).resolves.toEqual({ answer: 4 });
+    expect(asked).toEqual(["main", "main"]);
+    expect(generate.mock.calls[1][0].system).toContain("The marked answer was wrong.");
+    expect(phases).toContain("opinion");
+    await expect(callJSON(opts)).resolves.toEqual({ answer: 4 });
+    expect(verify).toHaveBeenCalledTimes(2);
+    expect(served.mock.calls).toEqual([["main", true], ["main", true]]);
+  });
+  it("moves on to the next AI when the same one gets it wrong twice", async () => {
+    const { deps, asked } = makeModelDeps({ main: [{ text: '{"answer": 5}' }], next: [good] });
+    setAIDepsForTests(deps);
+    await expect(callJSON({ ...base, verify: async (d) => ({ checked: false, objection: d.answer === 4 ? null : "Wrong." }) })).resolves.toEqual({ answer: 4 });
+    expect(asked).toEqual(["main", "main", "next"]);
   });
   it("repairs map links before retrying, caches only the validated map and refuses ambiguous repairs", async () => {
     const nodes = ["one","two","three"].map(id => ({ id, name: id, summary: id, pages: [1], fromNotes: true }));
@@ -165,23 +258,6 @@ describe("callJSON", () => {
     await callJSON({ ...base, cacheKey: "k2" });
     await callJSON({ ...base, cacheKey: "k2" });
     expect(f.usage.get("user-1")).toBe(1);
-  });
-
-  // Breaks if the strict format goes back to Gemini, which refuses it ("too many states for serving").
-  it("sends Gemini the answer format without length, count or range limits", async () => {
-    let sent: unknown;
-    const f = makeDeps([{ text: '{"note":"ok","answer":3}' }]);
-    setAIDepsForTests({
-      ...f.deps,
-      generate: async (req) => {
-        sent = req.jsonSchema;
-        return { text: '{"note":"ok","answer":3}' };
-      },
-    });
-    await callJSON({ ...base, schema: z.object({ note: z.string().max(5), answer: z.number().int().max(10) }) });
-    const text = JSON.stringify(sent);
-    for (const k of ["maxLength", "maximum", "minimum"]) expect(text).not.toContain(`"${k}"`);
-    expect(text).toContain('"note"');
   });
 
   // Breaks if a model that is out of today's quota (or busy) fails the request instead of handing it to the next model.

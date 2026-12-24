@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getSessionUser } from "@/lib/auth";
 import { aiBudget, aiErrorResponse, AIError, callJSON } from "@/lib/ai/client";
+import { checkQuestions } from "@/lib/ai/opinion";
 import { loadNodeContext } from "@/lib/ai/context";
 import { DiagnosticSchema } from "@/lib/ai/schemas";
 import { DIAGNOSTIC_SYSTEM, diagnosticUserText } from "@/lib/ai/prompts/diagnostic";
@@ -24,6 +25,7 @@ export async function POST(req: Request) {
   if (!ctx) return NextResponse.json({ error: "Concept not found." }, { status: 404 });
 
   return aiResponse(req, user.id, parsed.data, async (report) => {
+    let checked = false;
     try {
       // Cached per concept and round, so retrying a run soon after gets the same questions, and a new round gets fresh ones.
       const out = await callJSON({
@@ -35,12 +37,14 @@ export async function POST(req: Request) {
         parts: [{ text: diagnosticUserText(ctx) }],
         cacheKey: `diag:v1:${mapId}:${nodeId}:${round}:${ctx.memories.length}`,
         cacheTtlH: 24 * 3,
+        verify: (d, writer, signal) => checkQuestions([d.main, d.followUp], writer, signal),
+        served: (_, agreed) => { checked = agreed; },
       });
       const main = tidyMCQ(out.main, `${user.id}:${nodeId}:m`);
       const followUp = tidyMCQ(out.followUp, `${user.id}:${nodeId}:f`);
       if (!main || !followUp) throw new AIError("invalid");
       const repeatTags = [...new Set(out.main.options.concat(out.followUp.options).map((o) => o.misconceptionTag))].filter((t) => isRepeatMisconception(t, ctx.memoryRows));
-      return NextResponse.json({ main, followUp, repeatTags });
+      return NextResponse.json({ main: { ...main, checked }, followUp: { ...followUp, checked }, repeatTags });
     } catch (e) {
       const { body, status } = aiErrorResponse(e);
       return NextResponse.json(body, { status });

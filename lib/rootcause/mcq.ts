@@ -1,6 +1,7 @@
 import type { MCQOut } from "@/lib/ai/schemas";
 
-export type MCQ = MCQOut;
+/** `checked`: a second AI, not told the answer, worked it out and agrees with the key. */
+export type MCQ = MCQOut & { checked?: boolean };
 
 function hash(s: string): number {
   let h = 2166136261;

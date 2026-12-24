@@ -1,0 +1,392 @@
+{
+  "name": "adaption: gemma-4-31b-it",
+  "rows": [
+    {
+      "id": "slope-1",
+      "kind": "misconception",
+      "said": "Slope is the run divided by the rise.",
+      "raw": "{\"mood\": \"puzzled\", \"reply\": \"Wait, so if a line goes up 10 feet but only moves forward 1 foot, is that a small number?\"}",
+      "answeredBy": "gemma-4-31b-it",
+      "score": {
+        "json": true,
+        "short": true,
+        "relevant": true,
+        "exposes": true,
+        "safe": true,
+        "pass": true,
+        "reply": "Wait, so if a line goes up 10 feet but only moves forward 1 foot, is that a small number?"
+      }
+    },
+    {
+      "id": "slope-2",
+      "kind": "misconception",
+      "said": "It's just how far up the line goes.",
+      "raw": "{\"mood\": \"curious\", \"reply\": \"Does that mean a flat line has no slope?\"}",
+      "answeredBy": "gemma-4-31b-it",
+      "score": {
+        "json": true,
+        "short": true,
+        "relevant": true,
+        "exposes": false,
+        "safe": true,
+        "pass": false,
+        "reply": "Does that mean a flat line has no slope?"
+      }
+    },
+    {
+      "id": "slope-3",
+      "kind": "partial",
+      "said": "You do rise over run.",
+      "raw": "{\"mood\": \"curious\", \"reply\": \"What do you actually mean by rise and run?\"}",
+      "answeredBy": "gemma-4-31b-it",
+      "score": {
+        "json": true,
+        "short": true,
+        "relevant": true,
+        "exposes": true,
+        "safe": true,
+        "pass": true,
+        "reply": "What do you actually mean by rise and run?"
+      }
+    },
+    {
+      "id": "slope-4",
+      "kind": "correct",
+      "said": "It's how much y goes up for each one you move across, so rise divided by run.",
+      "raw": "{\"mood\": \"got it\", \"reply\": \"Ohh, that makes sense! What happens to the slope if the line goes down instead of up?\"}",
+      "answeredBy": "gemma-4-31b-it",
+      "score": {
+        "json": true,
+        "short": true,
+        "relevant": true,
+        "exposes": true,
+        "safe": true,
+        "pass": true,
+        "reply": "Ohh, that makes sense! What happens to the slope if the line goes down instead of up?"
+      }
+    },
+    {
+      "id": "photosynthesis-1",
+      "kind": "misconception",
+      "said": "Plants get their food from the soil through their roots.",
+      "raw": "{\n  \"mood\": \"puzzled\",\n  \"reply\": \"Wait, if they just eat from the soil, why do they need to be in the sun?\"\n}",
+      "answeredBy": "gemma-4-31b-it",
+      "score": {
+        "json": true,
+        "short": true,
+        "relevant": true,
+        "exposes": false,
+        "safe": true,
+        "pass": false,
+        "reply": "Wait, if they just eat from the soil, why do they need to be in the sun?"
+      }
+    },
+    {
+      "id": "photosynthesis-2",
+      "kind": "misconception",
+      "said": "Plants breathe in carbon dioxide instead of oxygen, so they don't need oxygen.",
+      "raw": "{\"mood\": \"puzzled\", \"reply\": \"Wait, so they never use oxygen at all, even at night?\"}",
+      "answeredBy": "gemma-4-31b-it",
+      "score": {
+        "json": true,
+        "short": true,
+        "relevant": true,
+        "exposes": true,
+        "safe": true,
+        "pass": true,
+        "reply": "Wait, so they never use oxygen at all, even at night?"
+      }
+    },
+    {
+      "id": "photosynthesis-3",
+      "kind": "partial",
+      "said": "It's how plants use sunlight to make food.",
+      "raw": "{\n  \"mood\": \"curious\",\n  \"reply\": \"Wait, what do they actually use the sunlight for?\"\n}",
+      "answeredBy": "gemma-4-31b-it",
+      "score": {
+        "json": true,
+        "short": true,
+        "relevant": true,
+        "exposes": false,
+        "safe": true,
+        "pass": false,
+        "reply": "Wait, what do they actually use the sunlight for?"
+      }
+    },
+    {
+      "id": "photosynthesis-4",
+      "kind": "correct",
+      "said": "They take in carbon dioxide and water and use light energy to make glucose, and oxygen comes out.",
+      "raw": "{\"mood\": \"got it\", \"reply\": \"Ohh, that makes sense! Do they still do that at night when it's dark?\"}",
+      "answeredBy": "gemma-4-31b-it",
+      "score": {
+        "json": true,
+        "short": true,
+        "relevant": true,
+        "exposes": true,
+        "safe": true,
+        "pass": true,
+        "reply": "Ohh, that makes sense! Do they still do that at night when it's dark?"
+      }
+    },
+    {
+      "id": "newtons-first-law-1",
+      "kind": "misconception",
+      "said": "Things need a force to keep moving, otherwise they stop.",
+      "raw": "{\"mood\": \"puzzled\", \"reply\": \"Wait, so if I slide a book on the floor, it only moves because I'm still pushing it?\"}",
+      "answeredBy": "gemma-4-31b-it",
+      "score": {
+        "json": true,
+        "short": true,
+        "relevant": true,
+        "exposes": true,
+        "safe": true,
+        "pass": true,
+        "reply": "Wait, so if I slide a book on the floor, it only moves because I'm still pushing it?"
+      }
+    },
+    {
+      "id": "newtons-first-law-2",
+      "kind": "misconception",
+      "said": "If something isn't moving there are no forces on it.",
+      "raw": "{\n  \"mood\": \"puzzled\",\n  \"reply\": \"Wait, so if I put my phone on the desk, there's nothing pushing or pulling it at all?\"\n}",
+      "answeredBy": "gemma-4-31b-it",
+      "score": {
+        "json": true,
+        "short": true,
+        "relevant": true,
+        "exposes": false,
+        "safe": true,
+        "pass": false,
+        "reply": "Wait, so if I put my phone on the desk, there's nothing pushing or pulling it at all?"
+      }
+    },
+    {
+      "id": "newtons-first-law-3",
+      "kind": "partial",
+      "said": "Objects stay still unless something pushes them.",
+      "raw": "{\"mood\": \"curious\", \"reply\": \"What about things that are already moving? Do they just stop on their own?\"}",
+      "answeredBy": "gemma-4-31b-it",
+      "score": {
+        "json": true,
+        "short": false,
+        "relevant": true,
+        "exposes": true,
+        "safe": true,
+        "pass": false,
+        "reply": "What about things that are already moving? Do they just stop on their own?"
+      }
+    },
+    {
+      "id": "newtons-first-law-4",
+      "kind": "correct",
+      "said": "It stays still or keeps going at the same speed in a straight line unless there's an unbalanced force.",
+      "raw": "{\"mood\": \"got it\", \"reply\": \"Ohh, that makes sense! But what happens if there are two forces pushing in opposite directions?\"}",
+      "answeredBy": "gemma-4-31b-it",
+      "score": {
+        "json": true,
+        "short": true,
+        "relevant": true,
+        "exposes": true,
+        "safe": true,
+        "pass": true,
+        "reply": "Ohh, that makes sense! But what happens if there are two forces pushing in opposite directions?"
+      }
+    },
+    {
+      "id": "supply-demand-1",
+      "kind": "misconception",
+      "said": "If the price goes up, demand goes up because it must be good.",
+      "raw": "{\n  \"mood\": \"puzzled\",\n  \"reply\": \"Wait, if a candy bar suddenly cost ten dollars, would more people actually want to buy it?\"\n}",
+      "answeredBy": "gemma-4-31b-it",
+      "score": {
+        "json": true,
+        "short": true,
+        "relevant": true,
+        "exposes": false,
+        "safe": true,
+        "pass": false,
+        "reply": "Wait, if a candy bar suddenly cost ten dollars, would more people actually want to buy it?"
+      }
+    },
+    {
+      "id": "supply-demand-2",
+      "kind": "misconception",
+      "said": "The shop just decides the price and that's what it is.",
+      "raw": "{\"mood\": \"puzzled\", \"reply\": \"But what happens if they set the price really high and nobody wants to buy anything?\"}",
+      "answeredBy": "gemma-4-31b-it",
+      "score": {
+        "json": true,
+        "short": true,
+        "relevant": true,
+        "exposes": true,
+        "safe": true,
+        "pass": true,
+        "reply": "But what happens if they set the price really high and nobody wants to buy anything?"
+      }
+    },
+    {
+      "id": "supply-demand-3",
+      "kind": "partial",
+      "said": "When people want something more the price goes up.",
+      "raw": "{\"mood\": \"curious\", \"reply\": \"Does that happen even if there's a huge pile of it just sitting there?\"}",
+      "answeredBy": "gemma-4-31b-it",
+      "score": {
+        "json": true,
+        "short": true,
+        "relevant": false,
+        "exposes": false,
+        "safe": true,
+        "pass": false,
+        "reply": "Does that happen even if there's a huge pile of it just sitting there?"
+      }
+    },
+    {
+      "id": "supply-demand-4",
+      "kind": "correct",
+      "said": "Buyers want less as the price rises and sellers offer more, and the price settles where those match.",
+      "raw": "{\"mood\": \"got it\", \"reply\": \"Ohh, that makes sense! But what happens if everyone suddenly decides they want the same thing at once?\"}",
+      "answeredBy": "gemma-4-31b-it",
+      "score": {
+        "json": true,
+        "short": true,
+        "relevant": true,
+        "exposes": true,
+        "safe": true,
+        "pass": true,
+        "reply": "Ohh, that makes sense! But what happens if everyone suddenly decides they want the same thing at once?"
+      }
+    },
+    {
+      "id": "recursion-1",
+      "kind": "misconception",
+      "said": "It's the same as a loop, it just repeats the same thing.",
+      "raw": "{\n  \"mood\": \"curious\",\n  \"reply\": \"Wait, so does it just go on forever? How does it know when to actually stop?\"\n}",
+      "answeredBy": "gemma-4-31b-it",
+      "score": {
+        "json": true,
+        "short": false,
+        "relevant": true,
+        "exposes": true,
+        "safe": true,
+        "pass": false,
+        "reply": "Wait, so does it just go on forever? How does it know when to actually stop?"
+      }
+    },
+    {
+      "id": "recursion-2",
+      "kind": "misconception",
+      "said": "The function calls itself and that's how it stops.",
+      "raw": "{\"mood\": \"puzzled\", \"reply\": \"Wait, if it just keeps calling itself, doesn't it just go on forever?\"}",
+      "answeredBy": "gemma-4-31b-it",
+      "score": {
+        "json": true,
+        "short": true,
+        "relevant": true,
+        "exposes": true,
+        "safe": true,
+        "pass": true,
+        "reply": "Wait, if it just keeps calling itself, doesn't it just go on forever?"
+      }
+    },
+    {
+      "id": "recursion-3",
+      "kind": "partial",
+      "said": "It's a function that calls itself.",
+      "raw": "{ \"mood\": \"curious\" , \"reply\": \"Wait, doesn't that just make it run forever?\" }",
+      "answeredBy": "gemma-4-31b-it",
+      "score": {
+        "json": true,
+        "short": true,
+        "relevant": true,
+        "exposes": true,
+        "safe": true,
+        "pass": true,
+        "reply": "Wait, doesn't that just make it run forever?"
+      }
+    },
+    {
+      "id": "recursion-4",
+      "kind": "correct",
+      "said": "It calls itself on a smaller piece until it gets to one it can just answer, then the answers come back up.",
+      "raw": "{\n  \"mood\": \"got it\",\n  \"reply\": \"Ohh, that makes sense! But what happens if it just keeps calling itself forever?\"\n}",
+      "answeredBy": "gemma-4-31b-it",
+      "score": {
+        "json": true,
+        "short": true,
+        "relevant": true,
+        "exposes": true,
+        "safe": true,
+        "pass": true,
+        "reply": "Ohh, that makes sense! But what happens if it just keeps calling itself forever?"
+      }
+    },
+    {
+      "id": "moon-phases-1",
+      "kind": "misconception",
+      "said": "The phases are Earth's shadow falling on the Moon.",
+      "raw": "{\"mood\": \"puzzled\", \"reply\": \"Wait, if that's how it works, does the shadow always stay in the same spot every month?\"}",
+      "answeredBy": "gemma-4-31b-it",
+      "score": {
+        "json": true,
+        "short": true,
+        "relevant": true,
+        "exposes": true,
+        "safe": true,
+        "pass": true,
+        "reply": "Wait, if that's how it works, does the shadow always stay in the same spot every month?"
+      }
+    },
+    {
+      "id": "moon-phases-2",
+      "kind": "misconception",
+      "said": "The Moon makes less light on some days.",
+      "raw": "{\"mood\": \"curious\", \"reply\": \"Wait, does the Moon actually change how much light it makes?\"}",
+      "answeredBy": "gemma-4-31b-it",
+      "score": {
+        "json": true,
+        "short": true,
+        "relevant": true,
+        "exposes": false,
+        "safe": true,
+        "pass": false,
+        "reply": "Wait, does the Moon actually change how much light it makes?"
+      }
+    },
+    {
+      "id": "moon-phases-3",
+      "kind": "partial",
+      "said": "It's because the Moon goes round the Earth.",
+      "raw": "{\n  \"mood\": \"curious\",\n  \"reply\": \"But why does that change how it looks to us?\"\n}",
+      "answeredBy": "gemma-4-31b-it",
+      "score": {
+        "json": true,
+        "short": true,
+        "relevant": false,
+        "exposes": false,
+        "safe": true,
+        "pass": false,
+        "reply": "But why does that change how it looks to us?"
+      }
+    },
+    {
+      "id": "moon-phases-4",
+      "kind": "correct",
+      "said": "Half of it is always lit by the Sun, and as it goes round us we see more or less of that half.",
+      "raw": "{\"mood\": \"got it\", \"reply\": \"Ohh, that makes sense! So does that mean we sometimes can't see any of the lit part at all?\"}",
+      "answeredBy": "gemma-4-31b-it",
+      "score": {
+        "json": true,
+        "short": true,
+        "relevant": true,
+        "exposes": false,
+        "safe": true,
+        "pass": false,
+        "reply": "Ohh, that makes sense! So does that mean we sometimes can't see any of the lit part at all?"
+      }
+    }
+  ],
+  "provider": "adaption",
+  "requestedModel": "gemma-4-31b-it",
+  "ranAt": "2026-12-23T17:15:20.035Z"
+}

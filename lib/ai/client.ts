@@ -1,5 +1,4 @@
 import { z } from "zod";
-import { forGemini } from "./schema-fit";
 import type { AIPhase, Report } from "./progress";
 
 export type AIPart = { text: string } | { image: { base64: string; mediaType: string } };
@@ -29,14 +28,22 @@ export class AIError extends Error {
 }
 
 export type ModelReply = { text: string | undefined; blocked?: boolean };
-export type GenerateRequest = { model: string; system: string; parts: AIPart[]; jsonSchema: unknown; signal: AbortSignal; timeoutMs: number };
+/** `jsonSchema` is the whole answer format, limits included. Each provider is sent the version of it that it can work with. */
+export type GenerateRequest = {
+  model: string; system: string; parts: AIPart[]; jsonSchema: unknown; signal: AbortSignal; timeoutMs: number;
+  /** Let the stand-in work things out before it writes. In a hurry it marked 1 answer key in 12 wrongly; thinking first, none of 38. */
+  think?: boolean;
+};
 
 export interface AIDeps {
   /** Models to try in order. Each has its own daily quota, so falling back multiplies the free allowance. */
   models: string[];
-  teachModel?: string;
+  /** Another company's model (Adaption's), next in line after the main one: it still answers when Google is busy or out of free requests. */
+  standIn?: string;
+  /** The model that speaks as Aster, asked first for his questions. */
+  aster?: string;
   backup?: string;
-  /** Throws `{ status: 429, daily: true }` when a model is out of its daily quota, `{ status: 503 | 429 }` when it's busy. */
+  /** Throws `{ status: 429, daily: true }` when a model is out of its daily quota, `{ status: 503 | 429 }` when it's busy, with `freeAt` if it said when to come back. */
   generate(req: GenerateRequest): Promise<ModelReply>;
   store: {
     bump(userId: string): Promise<number>;
@@ -84,6 +91,9 @@ const PATIENCE = {
   small: { hedgeMs: 6_000, attemptMs: 40_000, capMs: 50_000 },
   large: { hedgeMs: 16_000, attemptMs: 80_000, capMs: 100_000 },
 };
+
+/** As long as one provider asks anyone to wait: a minute, and a moment for its clock and ours to differ. */
+const LONGEST_WAIT = 62_000;
 
 // Start the clock at route entry. Leave 30 seconds for persistence and returning the response.
 export function aiBudget(signal?: AbortSignal, large = false, allowBackup = false) {
@@ -138,6 +148,9 @@ function failure(model: string, e: unknown) {
   return "api";
 }
 
+/** Kept beside a saved answer, where the format check ignores it: who wrote it, and whether another AI agreed. */
+const BY = "_by";
+
 /** Cache and fresh results must pass the same structural and feature-specific checks. */
 export async function callJSON<T>(opts: {
   userId: string;
@@ -146,13 +159,15 @@ export async function callJSON<T>(opts: {
   parts: AIPart[];
   cacheKey?: string;
   cacheTtlH?: number;
-  /** Separate minimized input for Adaption. Never substitute the full notes prompt. */
+  /** For Aster's next question: his own model is asked first, with this shorter prompt. It never holds the student's notes. */
   teachPrompt?: string;
   budget?: Budget;
   report?: Report;
   repair?: (value: unknown) => unknown;
-  /** Told which model wrote the accepted answer, so a fallback is never mistaken for the first choice. */
-  served?: (model: string) => void;
+  /** A second look at an answer that fits the format. An objection sends it back to be written again. */
+  verify?: (data: T, writer: string, signal: AbortSignal) => Promise<{ checked: boolean; objection: string | null }>;
+  /** Told which model wrote the accepted answer, so a fallback is never mistaken for the first choice, and whether another AI agreed with it. */
+  served?: (model: string, checked: boolean) => void;
 }): Promise<T> {
   const budget = opts.budget ?? aiBudget();
   remaining(budget);
@@ -164,6 +179,8 @@ export async function callJSON<T>(opts: {
       const ok = opts.schema.safeParse(hit);
       if (ok.success) {
         opts.report?.("cached");
+        const by = (hit as { [BY]?: { model: string; checked: boolean } } | null)?.[BY];
+        if (by) opts.served?.(by.model, by.checked);
         return ok.data;
       }
     }
@@ -171,14 +188,17 @@ export async function callJSON<T>(opts: {
 
   const models = [...d.models];
   if (d.backup && budget.allowBackup) models.splice(1, 0, d.backup);
-  if (opts.teachPrompt && d.teachModel) models.unshift(d.teachModel);
-  const chain = models.filter((m) => (outOfQuota.get(m) ?? 0) <= Date.now());
+  if (d.standIn) models.splice(1, 0, d.standIn);
+  const aster = opts.teachPrompt ? d.aster : undefined;
+  if (aster) models.unshift(aster);
+  // Settings can give two jobs to one model. It is asked once.
+  const chain = [...new Set(models)].filter((m) => (outOfQuota.get(m) ?? 0) <= Date.now());
   if (!chain.length) throw new AIError(models.length ? "quota" : "api");
   remaining(budget);
   const used = await d.store.bump(opts.userId);
   if (used > limitFor(await d.store.isGuest(opts.userId))) throw new AIError("limit");
 
-  const jsonSchema = forGemini(z.toJSONSchema(opts.schema, { target: "draft-7" }));
+  const jsonSchema = z.toJSONSchema(opts.schema, { target: "draft-7" });
   // Keep a provider outage from occupying the whole serverless function.
   if (opts.budget) budget.deadline = Math.min(budget.deadline, Date.now() + budget.capMs);
   let correction = "";
@@ -188,14 +208,16 @@ export async function callJSON<T>(opts: {
   // Extra calls per operation, shared between corrections and retries across all models.
   let extras = Math.max(2, chain.length - 2);
   const corrected = new Set<string>();
+  /** Models that said when they can be asked again. */
+  const freeAt = new Map<string, number>();
   // Stops whoever is still thinking once there is an answer, or once there can't be one.
   const over = new AbortController();
   const signal = budget.signal ? AbortSignal.any([budget.signal, over.signal]) : over.signal;
 
-  type Turn = { model: string; answer?: { data: T }; again?: boolean; error?: unknown };
+  type Turn = { model: string; answer?: { data: T; checked: boolean }; again?: boolean; error?: unknown };
   /** One model's turn, with one correction if its answer breaks the format. */
   const ask = async (model: string, waiting: string[]): Promise<Turn> => {
-    const teaching = model === d.teachModel;
+    const teaching = model === aster;
     for (;;) {
       const system = correction
         ? `${opts.system}\n\nRegenerate the complete JSON response. Fix these validation errors:\n${correction}`
@@ -204,12 +226,13 @@ export async function callJSON<T>(opts: {
       opts.report?.(model === d.backup ? "backup" : phase);
       try {
         const parts = teaching ? [{ text: opts.teachPrompt! }] : opts.parts;
-        const attemptMs = teaching ? Math.min(12_000, budget.attemptMs) : budget.attemptMs;
-        reply = await generate(d, { ...budget, signal, attemptMs }, { model, system, parts, jsonSchema });
+        const attemptMs = teaching ? Math.min(8_000, budget.attemptMs) : budget.attemptMs;
+        reply = await generate(d, { ...budget, signal, attemptMs }, { model, system, parts, jsonSchema, think: model === d.standIn });
       } catch (e) {
         if (over.signal.aborted) return { model };
         remaining(budget);
-        const problem = failure(model, e);
+        const problem = failure(model, e), back = (e as { freeAt?: number } | null)?.freeAt;
+        if (back) freeAt.set(model, back);
         if (!testDeps) console.warn("AI attempt failed", { model, reason: problem });
         phase = "fallback";
         if (problem === "api") failed = true;
@@ -237,13 +260,22 @@ export async function callJSON<T>(opts: {
         else console.warn("Map validation failed", parsed === undefined ? "invalid_json" :
           ok.error.issues.slice(0, 4).map(i => ({ path: i.path.join("."), code: i.code })));
       }
-      if (ok.success) return { model, answer: { data: ok.data } };
+      let objection: string | null = null;
+      if (ok.success) {
+        if (!opts.verify) return { model, answer: { data: ok.data, checked: false } };
+        opts.report?.("opinion");
+        const opinion = await opts.verify(ok.data, model, signal);
+        if (over.signal.aborted) return { model };
+        remaining(budget);
+        if (!opinion.objection) return { model, answer: { data: ok.data, checked: opinion.checked } };
+        objection = opinion.objection;
+      }
       if (teaching && models.length > 1) {
         phase = "fallback";
         return { model };
       }
-      correction = parsed === undefined ? "Return a complete, valid JSON object without markdown." : feedback(ok.error);
-      if (!testDeps) console.warn("AI response rejected", { model, reason: parsed === undefined ? "json" : "validation" });
+      correction = objection ?? (parsed === undefined || ok.success ? "Return a complete, valid JSON object without markdown." : feedback(ok.error));
+      if (!testDeps) console.warn("AI response rejected", { model, reason: objection ? "opinion" : parsed === undefined ? "json" : "validation" });
       phase = "correcting";
       if (model === models[0] && d.backup && budget.allowBackup && waiting.includes(d.backup)) return { model };
       if (!extras || corrected.has(model)) return { model };
@@ -269,7 +301,9 @@ export async function callJSON<T>(opts: {
       if (!thinking.size) return { again };
       let timer: ReturnType<typeof setTimeout> | undefined;
       const turns: Promise<Turn | null>[] = [...thinking.values()];
-      if (waiting.length) turns.push(new Promise((silent) => { timer = setTimeout(silent, budget.hedgeMs, null); }));
+      // Aster's questions usually take Adaption a second, so three of silence is long enough to ask Google too.
+      const patience = aster && thinking.size === 1 && thinking.has(aster) ? 3_000 : budget.hedgeMs;
+      if (waiting.length) turns.push(new Promise((silent) => { timer = setTimeout(silent, patience, null); }));
       const turn = await Promise.race(turns);
       clearTimeout(timer);
       if (!turn) {
@@ -285,6 +319,14 @@ export async function callJSON<T>(opts: {
       }
       if (turn.again) again.push(turn.model);
     }
+  };
+
+  const accept = async ({ model, answer }: Turn) => {
+    over.abort();
+    const { data, checked } = answer!;
+    if (opts.cacheKey) await d.store.cacheSet(opts.cacheKey, opts.served ? { ...data, [BY]: { model, checked } } : data, opts.cacheTtlH ?? 24 * 7);
+    opts.served?.(model, checked);
+    return data;
   };
 
   let pending = readyFirst(chain);
@@ -304,13 +346,21 @@ export async function callJSON<T>(opts: {
         pending = readyFirst(pending);
       }
       const { won, again } = await askAll(pending, round > 0);
-      if (won?.answer) {
-        over.abort();
-        if (opts.cacheKey) await d.store.cacheSet(opts.cacheKey, won.answer.data, opts.cacheTtlH ?? 24 * 7);
-        opts.served?.(won.model);
-        return won.answer.data;
-      }
+      if (won?.answer) return await accept(won);
       pending = again;
+    }
+    // Nobody could answer, but one of them said when to come back. Half a minute's wait beats an error.
+    const [patient, at] = [...freeAt].filter(([m]) => !corrected.has(m)).sort((a, b) => a[1] - b[1])[0] ?? [];
+    const wait = at === undefined ? Infinity : Math.max(0, at - Date.now()) + 400;
+    if (patient && opts.budget && wait <= LONGEST_WAIT) {
+      remaining(budget);
+      budget.deadline = Math.min(opts.budget.deadline + LONGEST_WAIT, Date.now() + wait + budget.attemptMs);
+      opts.report?.("queue");
+      await d.sleep(wait, budget.signal).catch(() => remaining(budget));
+      coolingUntil.delete(patient);
+      phase = "generating";
+      const { won } = await askAll([patient], false);
+      if (won?.answer) return await accept(won);
     }
   } finally {
     over.abort();

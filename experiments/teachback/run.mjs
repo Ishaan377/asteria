@@ -2,9 +2,12 @@
 // npm run eval:teachback -- data                                 write the training and held-out files
 // npm run eval:teachback -- adaption --model <id> --live         one paid-or-metered request per held-out case (24)
 // npm run eval:teachback -- compare results/a.json results/b.json
+// npm run eval:teachback -- faces --model <id> --live           his face while someone types: 72 requests to Adaption
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { SYSTEM, cases, trainRows } from "./data.mjs";
+import { live } from "../ask.mjs";
+import { face, faces, table as faceTable } from "./faces.mjs";
 import { LIVE, OFFLINE } from "./providers.mjs";
 import { MARKS, scoreReply, total } from "./score.mjs";
 
@@ -52,6 +55,11 @@ if (what === "data") {
   const better = b.rows.filter((r, i) => r.score.pass && !a.rows[i].score.pass).map((r) => r.id);
   const worse = b.rows.filter((r, i) => !r.score.pass && a.rows[i].score.pass).map((r) => r.id);
   console.log(`\nPassed only by ${b.name}: ${better.join(", ") || "none"}\nPassed only by ${a.name}: ${worse.join(", ") || "none"}`);
+} else if (what === "faces") {
+  const { model, key, file } = live(args, faces.length), rows = [];
+  for (const f of faces) rows.push({ ...f, mood: await face(f, model, key).catch((e) => `failed: ${e.message}`) });
+  console.log(faceTable(rows) + `\n\n${rows.filter((r) => r.mood.startsWith("failed")).length} of ${rows.length} requests failed.`);
+  save(`faces-${file}.json`, JSON.stringify({ model, ranAt: new Date().toISOString(), rows }, null, 2) + "\n");
 } else if (what && LIVE[what]) {
   const { key, ask } = LIVE[what], model = option("model"), secret = process.env[key];
   if (!model) throw new Error("Name the model with --model.");

@@ -1,4 +1,5 @@
 import type { GenerateRequest, ModelReply } from "./client";
+import { forGemini } from "./schema-fit";
 
 export const FREE_MODEL = "nvidia/nemotron-3.5-super-vl:free";
 
@@ -15,7 +16,7 @@ export async function openRouter(req: GenerateRequest, key: string): Promise<Mod
         { role: "user", content: req.parts.map(p => "text" in p ? { type: "text", text: p.text } :
           { type: "image_url", image_url: { url: "data:" + p.image.mediaType + ";base64," + p.image.base64 } }) },
       ],
-      response_format: { type: "json_schema", json_schema: { name: "asteria", strict: true, schema: req.jsonSchema } },
+      response_format: { type: "json_schema", json_schema: { name: "asteria", strict: true, schema: forGemini(req.jsonSchema) } },
     }),
   });
   const data = await response.json().catch(() => null);

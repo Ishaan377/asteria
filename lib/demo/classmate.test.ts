@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { TeachReportSchema } from "@/lib/ai/schemas";
 import type { Turn } from "@/lib/teachback";
 import { demoGraph } from "./calculus";
-import { classmateReply, classmateReport, demoClassmate } from "./classmate";
+import { classmateGlance, classmateReply, classmateReport, demoClassmate } from "./classmate";
 
 /** For every concept: a sound explanation, one with a usual mix-up, and one that puts the mix-up right. */
 const SAID: Record<string, { sound: string; mixup: string; tag: string; mend: string }> = {
@@ -70,5 +70,17 @@ describe("the sample classmate", () => {
     const r = classmateReport("fractions", student("I like pizza a lot to be honest"));
     expect(r).toMatchObject({ verdict: "partial", good: [], wrong: [] });
     expect(TeachReportSchema.safeParse(r).success).toBe(true);
+  });
+});
+
+describe("his face while someone is still typing", () => {
+  const face = (soFar: string, turns: Parameters<typeof classmateGlance>[1] = []) => classmateGlance("fractions", turns, soFar);
+  // Breaks if the sample's Aster looks confused at someone who is right, or pleased with someone who isn't.
+  it("follows the explanation: lost at a mix-up, just listening to a start, delighted when it's all there", () => {
+    expect(face("You only divide the top number.")).toBe("puzzled");
+    expect(face("Fractions are parts of a whole thing.")).toBe("curious");
+    expect(face("You divide the top and the bottom by the same number, so it's still the same amount.")).toBe("got it");
+    // What was already explained in an earlier turn still counts.
+    expect(face("And it is still the same amount.", [{ role: "student", text: "You divide both the top and bottom by the same number." }, { role: "classmate", text: "Ok" }])).toBe("got it");
   });
 });

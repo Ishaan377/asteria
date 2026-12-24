@@ -46,8 +46,14 @@ Drop in a PDF or paste notes, say what they are for, and get a map. Explore the 
 
 1. **Trace a mistake.** Open a concept and choose **Find out why I'm stuck** to start a Root Cause diagnosis. If you already have a worked solution, **Mistake X-ray** can trace a photo of your work to the first step that went wrong.
 2. **Rebuild the missing skill.** Read a short lesson with a worked example and three checks. Page references say where in your notes it came from.
-3. **Explain it back.** In **Teach-Back**, type or speak an explanation to Aster, a classmate who missed the lesson. He asks about the part you skipped, scratches his head when it doesn't add up, and lights up when it does. The AI writes his questions and says how he took your answer. In **Find the Flaw**, spot the one planted mistake in someone else's solution.
+3. **Explain it back.** In **Teach-Back**, type or speak an explanation to Aster, a classmate who missed the lesson. He looks lost while you are still typing the sentence that doesn't hold up, and lights up once it does. Then he asks about the part you skipped, without giving the answer away. In **Find the Flaw**, spot the one planted mistake in someone else's solution.
 4. **Check what sticks.** Quick checks revisit mastered concepts after 1, 3, 7 and 14 days. Review or delete recurring mix-ups in **Memory**, and plan study tasks and exam dates in **Planner**.
+
+### Teach a friend who reacts
+
+Explaining something to a friend works because you can see when you've lost them. Aster shows it while you're still typing, and goes back to listening the moment you change the sentence. It's a hint, never a mark.
+
+![Aster looks lost as someone types that particles move from where there are few to where there are lots. They rewrite it, he lights up, and he asks whether it happens faster if the particles move quicker.](docs/gallery/aster-reacts.webp)
 
 ### Get ready for a test
 
@@ -101,6 +107,7 @@ This starts a real Postgres with this project's own tables and security rules ([
 | `SUPABASE_SERVICE_ROLE_KEY` | Server-only service role key |
 | `SUPABASE_DB_URL` | Postgres session pooler connection string for the database setup script |
 | `GEMINI_API_KEY` | Server-side API key from [Google AI Studio](https://aistudio.google.com/) |
+| `ADAPTION_API_KEY` | Optional, server-side key from [Adaption](https://adaptionlabs.ai/app/settings?tab=api_keys). Aster reacts while you type, answers are double-checked, and the app keeps working when Gemini is busy |
 
 Apply the migrations in order to the new database, then run the row-level security checks. The checks roll back their test data.
 
@@ -120,7 +127,8 @@ Asteria uses Next.js 16 App Router, React 19, TypeScript and Tailwind CSS 4. Ver
 | [Notes](lib/pdf) and [concept graph](lib/graph) | PDF.js extracts text in the browser. Gemini proposes concepts and prerequisites. The graph code computes dependencies and layout for the Three.js map. |
 | [Diagnosis](lib/rootcause/engine.ts) | Each wrong option carries a misconception label. The engine grades against a fixed key and chooses the next question locally, so each answer needs no extra model call. |
 | [Constellation](components/map/sky) and [travel](components/travel) | One Three.js engine draws the preview, the full map and the flight between concepts. The flight follows real prerequisite links while the next page loads underneath. |
-| [AI requests](lib/ai) | Zod validates structured responses. The app caches results and limits daily requests. A model that is slow to answer keeps going while the next one is asked beside it, and the first valid answer wins. |
+| [AI requests](lib/ai) | Gemini comes first. When it is slow, busy or out of free requests, a model on [Adaption](docs/ADAPTION.md) is asked beside it, and the first valid answer wins. Zod validates structured responses. The app caches results and limits daily requests. |
+| [Double-checked answers](lib/ai/opinion.ts) | Another model works out each AI-written question without being told the marked answer. If they disagree, a third decides, and a question that loses is written again. [How we chose the models, with results](docs/ADAPTION.md). |
 | [Drawings](lib/maths.ts) | A small parser reads points and fractions out of a question or worked example. If its numbers don't agree with the marked answer, nothing is drawn. |
 | [Review schedule](lib/retention.ts) and [pilot scoring](lib/pilot.ts) | TypeScript functions schedule reviews and score matched quizzes against answer keys. |
 

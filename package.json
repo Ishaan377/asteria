@@ -9,7 +9,8 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "eval:teachback": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON experiments/teachback/run.mjs"
+    "eval:teachback": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON experiments/teachback/run.mjs",
+    "eval:double-check": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON experiments/double-check/run.mjs"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.3.2",

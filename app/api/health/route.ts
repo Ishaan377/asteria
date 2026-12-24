@@ -5,26 +5,33 @@ import { supabaseEnv } from "@/lib/supabase/env";
 const TABLES = ["profiles", "subjects", "materials", "maps", "mastery", "events"];
 const works = (check: () => Promise<boolean>) => check().catch(() => false);
 
-/** One tiny real question, so "yes" means the AI answers from this server. Asked at most once an hour, however often this page is opened. */
-async function aiAnswers(): Promise<{ ai: boolean; aiStatus?: number }> {
-  const { store, models, generate } = liveDeps(), key = "health:ai";
-  const known = (await store.cacheGet(key).catch(() => undefined)) as { ai: boolean; aiStatus?: number } | undefined;
+type Answers = { ai: boolean; google: boolean; adaption?: boolean; googleStatus?: number; adaptionStatus?: number };
+
+/** One tiny real question to each company, so "yes" means it answers from this server. Asked at most once an hour, however often this page is opened. */
+async function aiAnswers(): Promise<Answers> {
+  const { store, models, standIn, generate } = liveDeps(), key = "health:ai:v2";
+  const known = (await store.cacheGet(key).catch(() => undefined)) as Answers | undefined;
   if (known) return known;
-  let found: { ai: boolean; aiStatus?: number } = { ai: false };
-  for (const model of models.slice(0, 2)) {
-    try {
-      const { text } = await generate({
-        model, system: "Reply in JSON.", parts: [{ text: "Is 2 + 2 equal to 4?" }], timeoutMs: 12_000, signal: AbortSignal.timeout(12_000),
-        jsonSchema: { type: "object", properties: { yes: { type: "boolean" } }, required: ["yes"] },
-      });
-      found = { ai: Boolean(text) };
-    } catch (e) {
-      // The number says why: 503 busy, 429 out of today's allowance, 400 or 403 refused.
-      found = { ai: false, aiStatus: (e as { status?: number } | null)?.status };
+  // The number says why not: 503 busy, 429 out of today's allowance, 400 to 403 refused.
+  const asks = async (list: string[]) => {
+    let status: number | undefined;
+    for (const model of list) {
+      try {
+        const { text } = await generate({
+          model, system: "Reply in JSON.", parts: [{ text: "Is 2 + 2 equal to 4?" }], timeoutMs: 12_000, signal: AbortSignal.timeout(12_000),
+          jsonSchema: { type: "object", properties: { yes: { type: "boolean" } }, required: ["yes"] },
+        });
+        if (text) return { ok: true };
+      } catch (e) {
+        status = (e as { status?: number } | null)?.status;
+      }
     }
-    if (found.ai) break;
-  }
-  await store.cacheSet(key, found, found.ai ? 1 : 1 / 12).catch(() => {});
+    return { ok: false, status };
+  };
+  const [google, adaption] = await Promise.all([asks(models.slice(0, 2)), standIn ? asks([standIn]) : undefined]);
+  // One of them is enough for a student to carry on.
+  const found: Answers = { ai: google.ok || Boolean(adaption?.ok), google: google.ok, googleStatus: google.status, ...(adaption && { adaption: adaption.ok, adaptionStatus: adaption.status }) };
+  await store.cacheSet(key, found, google.ok && adaption?.ok !== false ? 1 : 1 / 12).catch(() => {});
   return found;
 }
 

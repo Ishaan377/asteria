@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import { setMaths } from "@/lib/maths";
 import { DiagnosticSchema, FlawSchema } from "./schemas";
-import { mixUp, workedSteps } from "./wording";
+import { mixUp, tidyTag, workedSteps } from "./wording";
 
 // The left-hand sides are what the live model really wrote on 22 December 2026.
 describe("mix-ups are written to the student, not about them", () => {
@@ -46,5 +46,15 @@ describe("workedSteps", () => {
   it("reads one step a line, numbered or not, without eating a number that belongs to the step", () => {
     expect(workedSteps("Step 1: Side A is dilute.\nStep 2: Water moves to B.")).toEqual({ problem: null, steps: ["Side A is dilute.", "Water moves to B."] });
     expect(workedSteps("1. Rise = 6\n2) Run = 8\n12.5 / 2 = 6.25")).toEqual({ problem: null, steps: ["Rise = 6", "Run = 8", "12.5 / 2 = 6.25"] });
+  });
+});
+
+describe("tidyTag", () => {
+  // Breaks if the same mix-up gets a new name each time, and Memory stops noticing that it keeps coming back.
+  it("gives every tag one shape, ending on a whole word", () => {
+    expect(tidyTag("run-over-rise")).toBe("run-over-rise");
+    expect(tidyTag(" Adds the denominators, too ")).toBe("adds-the-denominators-too");
+    expect(tidyTag("Thinks travelling west sets the clock aq")).toBe("thinks-travelling-west-sets-the-clock");
+    expect(tidyTag("")).toBe("");
   });
 });

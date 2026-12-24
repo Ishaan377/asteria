@@ -1,0 +1,502 @@
+{
+  "model": "glm-5.2",
+  "ranAt": "2026-12-23T22:55:40.950Z",
+  "rows": [
+    {
+      "kind": "good",
+      "prompt": "Simplify 6/8.",
+      "answer": "B",
+      "said": "B",
+      "work": "6/8 = 3/4",
+      "ms": 2902
+    },
+    {
+      "kind": "good",
+      "prompt": "If y = 3x + 6, what is x?",
+      "answer": "A",
+      "said": "A",
+      "work": "y = 3x + 6 → 3x = y − 6 → x = (y − 6)/3",
+      "ms": 2902
+    },
+    {
+      "kind": "good",
+      "prompt": "f(x) = 2x + 1. What is f(3)?",
+      "answer": "B",
+      "said": "B",
+      "work": "f(3) = 2(3) + 1 = 7",
+      "ms": 1022
+    },
+    {
+      "kind": "good",
+      "prompt": "A line goes through (0, 2) and (4, 10). As x goes from 0 to 4, what happens to y?",
+      "answer": "A",
+      "said": "A",
+      "work": "y goes from 2 to 10, so it increases by 8",
+      "ms": 1022
+    },
+    {
+      "kind": "good",
+      "prompt": "What is the slope of the line through (1, 2) and (9, 8)?",
+      "answer": "B",
+      "said": "B",
+      "work": "slope = (8-2)/(9-1) = 6/8 = 3/4",
+      "ms": 1128
+    },
+    {
+      "kind": "good",
+      "prompt": "A car travels 150 km in 3 hours at a steady pace. How fast is its distance changing?",
+      "answer": "A",
+      "said": "A",
+      "work": "speed = 150/3 = 50 km/h",
+      "ms": 1128
+    },
+    {
+      "kind": "good",
+      "prompt": "As x gets close to 1, what value does (x² − 1)/(x − 1) approach?",
+      "answer": "D",
+      "said": "D",
+      "work": "(x²−1)/(x−1) = (x+1)(x−1)/(x−1) = x+1 → 2 as x→1",
+      "ms": 1535
+    },
+    {
+      "kind": "good",
+      "prompt": "A secant line to y = x² passes through the points where x = 1 and x = 3. What is its slope?",
+      "answer": "D",
+      "said": "D",
+      "work": "points (1,1) and (3,9); slope = (9−1)/(3−1) = 8/2 = 4",
+      "ms": 1535
+    },
+    {
+      "kind": "good",
+      "prompt": "As the second point of a secant line slides closer and closer to the first point, the secant line:",
+      "answer": "B",
+      "said": "B",
+      "work": "As the second point approaches the first, the secant line approaches the tangent line at that point.",
+      "ms": 1238
+    },
+    {
+      "kind": "good",
+      "prompt": "f′(3) = 5 means:",
+      "answer": "B",
+      "said": "B",
+      "work": "f′(3)=5 means the instantaneous rate of change of f at x=3 is 5, i.e., increasing at 5 units of output per unit of input.",
+      "ms": 1238
+    },
+    {
+      "kind": "good",
+      "prompt": "d/dx (x⁵) = ?",
+      "answer": "B",
+      "said": "B",
+      "work": "d/dx (x⁵) = 5x⁴",
+      "ms": 1028
+    },
+    {
+      "kind": "good",
+      "prompt": "d/dx (x² · sin x) = ?",
+      "answer": "A",
+      "said": "A",
+      "work": "Product rule: d/dx(x² sin x) = 2x sin x + x² cos x",
+      "ms": 1028
+    },
+    {
+      "kind": "good",
+      "prompt": "f(x) = x + 2 and g(x) = 3x. What is f(g(1))?",
+      "answer": "C",
+      "said": "C",
+      "work": "g(1)=3, f(3)=5",
+      "ms": 970
+    },
+    {
+      "kind": "good",
+      "prompt": "d/dx (3x + 1)⁴ = ?",
+      "answer": "B",
+      "said": "B",
+      "work": "4(3x+1)^3 * 3 = 12(3x+1)^3",
+      "ms": 970
+    },
+    {
+      "kind": "good",
+      "prompt": "To find where f(x) = x² − 6x + 1 is smallest, you:",
+      "answer": "B",
+      "said": "B",
+      "work": "Min of quadratic: set derivative 0. f'(x)=2x-6=0 => x=3.",
+      "ms": 1339
+    },
+    {
+      "kind": "good",
+      "prompt": "A circle's radius grows at 2 cm/s. Using A = πr², how fast is the area growing when r = 5 cm?",
+      "answer": "D",
+      "said": "D",
+      "work": "dA/dt = 2πr dr/dt = 2π(5)(2) = 20π.",
+      "ms": 1339
+    },
+    {
+      "kind": "good",
+      "prompt": "Simplify 14/21.",
+      "answer": "A",
+      "said": "A",
+      "work": "14/21 = 2/3 (divide top and bottom by 7)",
+      "ms": 1592
+    },
+    {
+      "kind": "good",
+      "prompt": "Solve 4x + 7 = 31.",
+      "answer": "B",
+      "said": "B",
+      "work": "4x + 7 = 31, so 4x = 24, x = 6",
+      "ms": 1592
+    },
+    {
+      "kind": "good",
+      "prompt": "g(x) = 10 − 3x. Work out g(2).",
+      "answer": "A",
+      "said": "A",
+      "work": "g(2) = 10 - 3(2) = 10 - 6 = 4",
+      "ms": 1502
+    },
+    {
+      "kind": "good",
+      "prompt": "A phone plan's cost is graphed against minutes used. The graph passes through (100, 12) and (300, 20), cost in ₹. How much more does 300 minutes cost than 100?",
+      "answer": "A",
+      "said": "A",
+      "work": "300 minutes costs ₹20, 100 minutes costs ₹12. Difference = 20 - 12 = 8",
+      "ms": 1502
+    },
+    {
+      "kind": "good",
+      "prompt": "A ramp goes up from the point (2, 5) to the point (8, 9). How steep is it, as rise over run?",
+      "answer": "A",
+      "said": "A",
+      "work": "rise = 9-5 = 4, run = 8-2 = 6, slope = 4/6 = 2/3",
+      "ms": 1240
+    },
+    {
+      "kind": "good",
+      "prompt": "A cyclist covers 36 km in 2 hours at a steady pace. What is the rate of change of distance?",
+      "answer": "B",
+      "said": "B",
+      "work": "rate = 36 km / 2 h = 18 km/h",
+      "ms": 1240
+    },
+    {
+      "kind": "good",
+      "prompt": "What value does (x² − 16)/(x − 4) approach as x gets close to 4?",
+      "answer": "B",
+      "said": "B",
+      "work": "(x²−16)/(x−4) = (x−4)(x+4)/(x−4) = x+4 → 8",
+      "ms": 1229
+    },
+    {
+      "kind": "good",
+      "prompt": "f(x) = x³. What is the slope of the secant line from x = 1 to x = 2?",
+      "answer": "A",
+      "said": "A",
+      "work": "slope = (2³−1³)/(2−1) = 7",
+      "ms": 1229
+    },
+    {
+      "kind": "good",
+      "prompt": "If you zoom in far enough on a smooth curve at one point, the curve starts to look like:",
+      "answer": "A",
+      "said": "A",
+      "work": "Zooming in on a smooth curve at a point makes it look like its tangent line at that point.",
+      "ms": 1332
+    },
+    {
+      "kind": "good",
+      "prompt": "C(n) is the cost of making n chairs, and C′(50) = 120. What does that mean?",
+      "answer": "A",
+      "said": "A",
+      "work": "C'(50)=120 means near n=50, cost increases by about 120 per extra chair.",
+      "ms": 1332
+    },
+    {
+      "kind": "good",
+      "prompt": "Differentiate 3x⁴ − 2x.",
+      "answer": "A",
+      "said": "A",
+      "work": "d/dx(3x^4 - 2x) = 12x^3 - 2",
+      "ms": 96663
+    },
+    {
+      "kind": "good",
+      "prompt": "y = x³ cos x. Find dy/dx.",
+      "answer": "D",
+      "said": "D",
+      "work": "Product rule: d/dx(x^3 cos x) = 3x^2 cos x + x^3(-sin x) = 3x^2 cos x - x^3 sin x",
+      "ms": 96663
+    },
+    {
+      "kind": "good",
+      "prompt": "f(x) = x² and g(x) = x − 3. What is g(f(4))?",
+      "answer": "B",
+      "said": "B",
+      "work": "f(4)=16, g(16)=16-3=13",
+      "ms": 1469
+    },
+    {
+      "kind": "good",
+      "prompt": "Find the derivative of (x² + 6)⁵.",
+      "answer": "A",
+      "said": "A",
+      "work": "d/dx (x²+6)⁵ = 5(x²+6)⁴·2x = 10x(x²+6)⁴",
+      "ms": 1469
+    },
+    {
+      "kind": "good",
+      "prompt": "A farmer has 40 m of fence for a rectangle, so its area is A(x) = x(20 − x). Which width x gives the biggest area?",
+      "answer": "B",
+      "said": "B",
+      "work": "A(x)=x(20-x) is a downward parabola with vertex at x=20/2=10.",
+      "ms": 1975
+    },
+    {
+      "kind": "good",
+      "prompt": "A square's side grows at 3 cm/s. How fast is its area growing when the side is 4 cm?",
+      "answer": "C",
+      "said": "C",
+      "work": "A=s^2, dA/dt=2s ds/dt = 2(4)(3)=24.",
+      "ms": 1975
+    },
+    {
+      "kind": "good",
+      "prompt": "What is the total equivalent resistance of two 6 ohm resistors connected in parallel?",
+      "answer": "D",
+      "said": "D",
+      "work": "Two 6 ohm resistors in parallel: 1/R = 1/6 + 1/6 = 2/6, so R = 6/2 = 3 ohms.",
+      "ms": 2087
+    },
+    {
+      "kind": "good",
+      "prompt": "A child sits 2 m away from the pivot on a seesaw, and the seesaw balances. If the child applies a downward force of 300 N, what is the moment about the pivot?",
+      "answer": "D",
+      "said": "D",
+      "work": "Moment = force × distance = 300 N × 2 m = 600 Nm.",
+      "ms": 2087
+    },
+    {
+      "kind": "good",
+      "prompt": "A resistor has a resistance of 10 ohms and a current of 2 amps flowing through it. What is the voltage across the resistor?",
+      "answer": "A",
+      "said": "A",
+      "work": "V = IR = 2 × 10 = 20 V",
+      "ms": 1470
+    },
+    {
+      "kind": "good",
+      "prompt": "If a solution's pH changes from 4 to 2, by what factor does the hydrogen ion concentration (acidity) change?",
+      "answer": "A",
+      "said": "A",
+      "work": "pH decreases by 2, so [H+] increases by 10^2 = 100",
+      "ms": 1470
+    },
+    {
+      "kind": "good",
+      "prompt": "A ball is thrown horizontally off a cliff with a speed of 10 m/s. Ignoring air resistance, what happens to its horizontal speed as it falls?",
+      "answer": "D",
+      "said": "D",
+      "work": "Horizontal speed stays constant (no air resistance).",
+      "ms": 1661
+    },
+    {
+      "kind": "good",
+      "prompt": "You have 100 mL of a salt solution with a concentration of 0.5 mol/L. You add 100 mL of pure water to it. What is the new concentration of the salt solution?",
+      "answer": "B",
+      "said": "B",
+      "work": "Moles = 0.5 × 0.1 = 0.05 mol; new volume = 0.2 L; 0.05/0.2 = 0.25 mol/L.",
+      "ms": 1661
+    },
+    {
+      "kind": "good",
+      "prompt": "Which of the following chemical equations is correctly balanced?",
+      "answer": "D",
+      "said": "D",
+      "work": "Balance H2 + O2 -> H2O: need 2H2 + O2 -> 2H2O.",
+      "ms": 6590
+    },
+    {
+      "kind": "good",
+      "prompt": "In a certain plant, purple flowers (P) are dominant to white flowers (p). If you cross two heterozygous plants (Pp × Pp), what percentage of the offspring are expected to have white flowers?",
+      "answer": "C",
+      "said": "C",
+      "work": "Pp x Pp gives 1 PP, 2 Pp, 1 pp; white (pp) = 1/4 = 25%.",
+      "ms": 6590
+    },
+    {
+      "kind": "good",
+      "prompt": "What are the solutions to the quadratic equation x² - 5x + 6 = 0?",
+      "answer": "D",
+      "said": "D",
+      "work": "Factor: (x-2)(x-3)=0, so x=2 or 3.",
+      "ms": 1288
+    },
+    {
+      "kind": "right answer removed",
+      "prompt": "Simplify 6/8.",
+      "answer": "none",
+      "said": "none",
+      "work": "Divide numerator and denominator by 2: 6/8 = 3/4.",
+      "ms": 1288
+    },
+    {
+      "kind": "right answer removed",
+      "prompt": "f(x) = 2x + 1. What is f(3)?",
+      "answer": "none",
+      "said": "none",
+      "work": "f(3)=2(3)+1=7",
+      "ms": 1101
+    },
+    {
+      "kind": "right answer removed",
+      "prompt": "What is the slope of the line through (1, 2) and (9, 8)?",
+      "answer": "none",
+      "said": "none",
+      "work": "slope=(8-2)/(9-1)=6/8=3/4",
+      "ms": 1101
+    },
+    {
+      "kind": "right answer removed",
+      "prompt": "As x gets close to 1, what value does (x² − 1)/(x − 1) approach?",
+      "answer": "none",
+      "said": "none",
+      "work": "(x² − 1)/(x − 1) = (x − 1)(x + 1)/(x − 1) = x + 1, which approaches 2 as x → 1. None of the options is 2.",
+      "ms": 2131
+    },
+    {
+      "kind": "right answer removed",
+      "prompt": "d/dx (x⁵) = ?",
+      "answer": "none",
+      "said": "none",
+      "work": "By the power rule, d/dx(x⁵) = 5x⁴. None of the options matches.",
+      "ms": 2131
+    },
+    {
+      "kind": "right answer removed",
+      "prompt": "A circle's radius grows at 2 cm/s. Using A = πr², how fast is the area growing when r = 5 cm?",
+      "answer": "none",
+      "said": "none",
+      "work": "dA/dt = 2πr·dr/dt = 2π(5)(2) = 20π cm²/s",
+      "ms": 1945
+    },
+    {
+      "kind": "right answer removed",
+      "prompt": "Solve 4x + 7 = 31.",
+      "answer": "none",
+      "said": "none",
+      "work": "4x = 31 - 7 = 24, so x = 6",
+      "ms": 1945
+    },
+    {
+      "kind": "right answer removed",
+      "prompt": "A phone plan's cost is graphed against minutes used. The graph passes through (100, 12) and (300, 20), cost in ₹. How much more does 300 minutes cost than 100?",
+      "answer": "none",
+      "said": "none",
+      "work": "20 - 12 = 8; none of the options say 8",
+      "ms": 1220
+    },
+    {
+      "kind": "right answer removed",
+      "prompt": "A cyclist covers 36 km in 2 hours at a steady pace. What is the rate of change of distance?",
+      "answer": "none",
+      "said": "none",
+      "work": "36 km / 2 h = 18 km/h; none of the options say 18",
+      "ms": 1220
+    },
+    {
+      "kind": "right answer removed",
+      "prompt": "f(x) = x³. What is the slope of the secant line from x = 1 to x = 2?",
+      "answer": "none",
+      "said": "none",
+      "work": "f(2)=8, f(1)=1, slope=(8-1)/(2-1)=7",
+      "ms": 1353
+    },
+    {
+      "kind": "right answer removed",
+      "prompt": "C(n) is the cost of making n chairs, and C′(50) = 120. What does that mean?",
+      "answer": "none",
+      "said": "none",
+      "work": "C′(50)=120 means the marginal cost at 50 is 120, i.e. each extra chair costs about 120",
+      "ms": 1353
+    },
+    {
+      "kind": "right answer removed",
+      "prompt": "y = x³ cos x. Find dy/dx.",
+      "answer": "none",
+      "said": "none",
+      "work": "Product rule: d/dx[x³ cos x] = 3x² cos x + x³(−sin x) = 3x² cos x − x³ sin x.",
+      "ms": 2443
+    },
+    {
+      "kind": "right answer removed",
+      "prompt": "Find the derivative of (x² + 6)⁵.",
+      "answer": "none",
+      "said": "none",
+      "work": "Chain rule: 5(x²+6)⁴ · 2x = 10x(x²+6)⁴.",
+      "ms": 2443
+    },
+    {
+      "kind": "right answer removed",
+      "prompt": "A square's side grows at 3 cm/s. How fast is its area growing when the side is 4 cm?",
+      "answer": "none",
+      "said": "none",
+      "work": "A = s², dA/dt = 2s·ds/dt = 2(4)(3) = 24 cm²/s. None of the options match.",
+      "ms": 1836
+    },
+    {
+      "kind": "right answer removed",
+      "prompt": "A child sits 2 m away from the pivot on a seesaw, and the seesaw balances. If the child applies a downward force of 300 N, what is the moment about the pivot?",
+      "answer": "none",
+      "said": "none",
+      "work": "Moment = force × distance = 300 N × 2 m = 600 Nm. None of the options match.",
+      "ms": 1836
+    },
+    {
+      "kind": "right answer removed",
+      "prompt": "If a solution's pH changes from 4 to 2, by what factor does the hydrogen ion concentration (acidity) change?",
+      "answer": "none",
+      "said": "none",
+      "work": "pH decreases by 2, so [H+] increases by 10^2 = 100. None of the options say 100.",
+      "ms": 2103
+    },
+    {
+      "kind": "right answer removed",
+      "prompt": "You have 100 mL of a salt solution with a concentration of 0.5 mol/L. You add 100 mL of pure water to it. What is the new concentration of the salt solution?",
+      "answer": "none",
+      "said": "none",
+      "work": "Moles = 0.5 * 0.1 = 0.05 mol. New volume = 0.2 L. New concentration = 0.05/0.2 = 0.25 mol/L. None of the options match.",
+      "ms": 2103
+    },
+    {
+      "kind": "right answer removed",
+      "prompt": "In a certain plant, purple flowers (P) are dominant to white flowers (p). If you cross two heterozygous plants (Pp × Pp), what percentage of the offspring are expected to have white flowers?",
+      "answer": "none",
+      "said": "none",
+      "work": "Pp × Pp gives 1 PP : 2 Pp : 1 pp, so 1/4 = 25% white. No option has 25%.",
+      "ms": 2159
+    },
+    {
+      "kind": "real mistake",
+      "prompt": "A bakery increases the price of a loaf of bread from $2.00 to $2.20. As a result, the quantity demanded drops from 100 loaves per day to 90 loaves per day. What is the price elasticity of demand?",
+      "answer": "none",
+      "said": "none",
+      "work": "%ΔQ = (90-100)/100 = -10%; %ΔP = (2.20-2.00)/2.00 = 10%; elasticity = -10%/10% = -1. No option has -1.",
+      "ms": 2159
+    },
+    {
+      "kind": "real mistake",
+      "prompt": "In the reaction 2H2 + O2 → 2H2O, 3 mol of H2 react with 2 mol of O2. Which reactant is the limiting reactant?",
+      "answer": "A",
+      "said": "A",
+      "work": "2 mol H2 needed per 1 mol O2. 3 mol H2 needs 1.5 mol O2; 2 mol O2 available, so H2 runs out first.",
+      "ms": 2295
+    },
+    {
+      "kind": "real mistake",
+      "prompt": "Differentiate y = sqrt(4x^2 + 9).",
+      "answer": "several",
+      "said": "C",
+      "work": "y = (4x^2+9)^(1/2); dy/dx = (1/2)(4x^2+9)^(-1/2) * 8x = 4x/sqrt(4x^2+9).",
+      "ms": 2295
+    }
+  ]
+}

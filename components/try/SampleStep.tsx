@@ -1,7 +1,7 @@
 "use client";
 
 import { demoGraph } from "@/lib/demo/calculus";
-import { classmateReport, classmateTurn } from "@/lib/demo/classmate";
+import { classmateGlance, classmateReport, classmateTurn } from "@/lib/demo/classmate";
 import { gradeSample, sampleRound } from "@/lib/demo/flaws";
 import { proven, type SampleSession } from "@/lib/demo/session";
 import { retestDiagnostic, sampleDiagnostic, sampleLesson } from "@/lib/demo/try";
@@ -80,6 +80,7 @@ function Screen({ feature, node, target, session, send }: { feature: SampleFeatu
       <TeachBack
         mapId={SAMPLE} nodeId={node} nodeName={name(node)} target={target} concepts={concepts} persist={false}
         disclosure="In this sample Aster follows a script and listens for the key ideas. Your words stay in this tab."
+        look={async (soFar, turns) => classmateGlance(node, turns, soFar)}
         call={async ({ turns, finish }) => {
           await think();
           return finish ? { report: classmateReport(node, turns) } : classmateTurn(node, turns);

@@ -1,8 +1,8 @@
-# Teach Back questions: can a customized model ask better ones?
+# Teach Back questions: how well does a model play the classmate?
 
-In Teach Back, a student explains a concept to a classmate who missed the lesson. The classmate's reply should be one short question that makes the student notice what is wrong or missing, without giving the answer. This folder measures how often a model does that, before and after customization.
+In Teach Back, a student explains a concept to a classmate who missed the lesson. The classmate's reply should be one short question that makes the student notice what is wrong or missing, without giving the answer. This folder measures how often a model does that. The second test, `faces`, measures how well it reads an explanation that isn't finished.
 
-**Status: no AI model has been trained or scored yet.** Only the offline baselines below have been run.
+**Status:** scored with live models on 23 and 24 December 2026. The app uses `gemma-4-31b-it` on Adaption. No model has been trained. [How it fits into the app](../../docs/ADAPTION.md).
 
 ## Run it
 
@@ -18,6 +18,7 @@ Live runs send 24 requests, one per held-out case. They need the key in the envi
 npm run eval:teachback -- adaption --model <model id> --live
 npm run eval:teachback -- gemini --model <model id> --live
 npm run eval:teachback -- compare results/<before>.json results/<after>.json
+npm run eval:teachback -- faces --model <model id> --live      # 72 requests to Adaption
 ```
 
 ## Data
@@ -40,6 +41,10 @@ Each reply gets five yes or no marks by rule: valid JSON, one short question, on
 | template: "Why does … work like that?" | 24/24 | 24/24 | 12/24 | 5/24 | 24/24 | 5/24 |
 | tutor: states the answer | 24/24 | 24/24 | 24/24 | 2/24 | 14/24 | 0/24 |
 | person: written by hand | 24/24 | 24/24 | 24/24 | 24/24 | 24/24 | 24/24 |
+| `gemma-4-31b-it`, first instructions | 24/24 | 8/24 | 20/24 | 10/24 | 23/24 | 5/24 |
+| **`gemma-4-31b-it`, the instructions in the app** | 24/24 | 22/24 | 22/24 | 15/24 | 24/24 | 13/24 |
+
+With the first instructions, four other models passed all five rules 1 to 4 times (`deepseek-v4.1-flash-1017` 1, `glm-5.2` 3, `glm-5.3-flash` 3, `qwen4-35b-a3b` 4). They rambled, asked several questions at once, and hinted at the answer. The new instructions name those habits and give four examples of his voice from the training concepts. The held-out replies had been read by then, so the second score is not from a first look at these cases, but none of them was used as an example.
 
 What to keep in mind when reading results:
 
@@ -47,11 +52,10 @@ What to keep in mind when reading results:
 - The hand-written row is 24/24 by design. The rules were widened until they accepted all of those questions, before any model was scored. Changing them after seeing a model's replies would make the comparison unfair.
 - 24 cases is a small set. A difference of one or two cases is noise.
 
-## When credits are confirmed
+## If we ever train one
 
-1. Score the uncustomized model on the held-out cases and keep the file.
-2. Upload `data/train.jsonl`, mapping `prompt` and `completion`, and run one small job.
-3. Confirm how the result is served. The public docs describe downloading a trained adapter and don't mention calling it through the chat API, so this needs an answer before the app can use it.
-4. Score the customized model on the same cases and run `compare`.
+The training file is ready, with the mood and the question for each example. We haven't used it, because Adaption's training returns a file to download and their API runs only their hosted models. Using a trained one in the app would need a server with a GPU.
 
-The app keeps working either way: Teach Back falls back to Gemini, and the screen names whichever model wrote the question.
+1. Upload `data/train.jsonl`, mapping `prompt` and `completion`. Ask for the estimate first.
+2. Decide where the result would run.
+3. Score it on the same cases and run `compare`.

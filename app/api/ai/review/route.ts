@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getSessionUser } from "@/lib/auth";
 import { aiBudget, aiErrorResponse, AIError, callJSON } from "@/lib/ai/client";
+import { checkQuestions } from "@/lib/ai/opinion";
 import { loadNodeContext } from "@/lib/ai/context";
 import { DiagnosticSchema } from "@/lib/ai/schemas";
 import { DIAGNOSTIC_SYSTEM, diagnosticUserText } from "@/lib/ai/prompts/diagnostic";
@@ -22,6 +23,7 @@ export async function POST(req: Request) {
   const ctx = await loadNodeContext(mapId, nodeId);
   if (!ctx) return NextResponse.json({ error: "Concept not found." }, { status: 404 });
   return aiResponse(req, user.id, parsed.data, async (report) => {
+    let checked = false;
     try {
       const out = await callJSON({
         budget,
@@ -32,11 +34,13 @@ export async function POST(req: Request) {
         parts: [{ text: `${diagnosticUserText(ctx)}\n\nThis is a spaced-repetition check days after the student learned it: test recall and understanding, not a trick.` }],
         cacheKey: `review:v1:${user.id}:${mapId}:${nodeId}:${step}`,
         cacheTtlH: 24,
+        verify: (d, writer, signal) => checkQuestions([d.main, d.followUp], writer, signal),
+        served: (_, agreed) => { checked = agreed; },
       });
       // Alternate which generated question is used so consecutive steps differ even if the cache is cold.
       const q = tidyMCQ(step % 2 ? out.followUp : out.main, `${user.id}:${nodeId}:r${step}`);
       if (!q) throw new AIError("invalid");
-      return NextResponse.json({ question: q });
+      return NextResponse.json({ question: { ...q, checked } });
     } catch (e) {
       const { body, status } = aiErrorResponse(e);
       return NextResponse.json(body, { status });

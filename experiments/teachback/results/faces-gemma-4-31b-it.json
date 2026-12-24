@@ -1,0 +1,438 @@
+{
+  "model": "gemma-4-31b-it",
+  "ranAt": "2026-12-23T22:42:11.672Z",
+  "rows": [
+    {
+      "concept": "Equivalent fractions",
+      "label": "wrong",
+      "said": "To simplify 6/9 you just halve the top because 6 is even.",
+      "mood": "puzzled"
+    },
+    {
+      "concept": "Subtracting negatives",
+      "label": "wrong",
+      "said": "5 minus negative 3 is 2 because you subtract 3.",
+      "mood": "puzzled"
+    },
+    {
+      "concept": "Percentage change",
+      "label": "wrong",
+      "said": "If a price goes up 20% and then down 20% you're back where you started.",
+      "mood": "puzzled"
+    },
+    {
+      "concept": "Area and perimeter",
+      "label": "wrong",
+      "said": "If two shapes have the same perimeter they have the same area.",
+      "mood": "puzzled"
+    },
+    {
+      "concept": "Pythagoras' theorem",
+      "label": "wrong",
+      "said": "You add the two short sides and that's the long side.",
+      "mood": "puzzled"
+    },
+    {
+      "concept": "Mean and median",
+      "label": "wrong",
+      "said": "The median is just the middle number in the list as it's written.",
+      "mood": "puzzled"
+    },
+    {
+      "concept": "Independent events",
+      "label": "wrong",
+      "said": "If a coin lands heads five times, tails is due.",
+      "mood": "puzzled"
+    },
+    {
+      "concept": "Density",
+      "label": "wrong",
+      "said": "Heavy things sink and light things float.",
+      "mood": "puzzled"
+    },
+    {
+      "concept": "Acceleration",
+      "label": "wrong",
+      "said": "If something is moving fast it has a big acceleration.",
+      "mood": "puzzled"
+    },
+    {
+      "concept": "Current in a series circuit",
+      "label": "wrong",
+      "said": "The first bulb uses up some of the current so the second one is dimmer.",
+      "mood": "puzzled"
+    },
+    {
+      "concept": "Heat and temperature",
+      "label": "wrong",
+      "said": "A metal spoon is colder than a wooden one in the same drawer.",
+      "mood": "curious"
+    },
+    {
+      "concept": "Ions",
+      "label": "wrong",
+      "said": "A positive ion has gained protons.",
+      "mood": "puzzled"
+    },
+    {
+      "concept": "The pH scale",
+      "label": "wrong",
+      "said": "pH 3 is a bit less acidic than pH 2.",
+      "mood": "curious"
+    },
+    {
+      "concept": "Rate of reaction",
+      "label": "wrong",
+      "said": "Heating it makes the reaction give more product.",
+      "mood": "puzzled"
+    },
+    {
+      "concept": "Natural selection",
+      "label": "wrong",
+      "said": "Giraffes stretched their necks and passed that on.",
+      "mood": "puzzled"
+    },
+    {
+      "concept": "Osmosis",
+      "label": "wrong",
+      "said": "The salt moves out to even it up.",
+      "mood": "puzzled"
+    },
+    {
+      "concept": "Dominant and recessive alleles",
+      "label": "wrong",
+      "said": "Dominant means most people have it.",
+      "mood": "puzzled"
+    },
+    {
+      "concept": "Inflation",
+      "label": "wrong",
+      "said": "If inflation falls, prices go down.",
+      "mood": "puzzled"
+    },
+    {
+      "concept": "Loops in code",
+      "label": "wrong",
+      "said": "range(5) counts 1, 2, 3, 4, 5.",
+      "mood": "puzzled"
+    },
+    {
+      "concept": "Variables in code",
+      "label": "wrong",
+      "said": "If I write b = a and then change a, b changes too.",
+      "mood": "puzzled"
+    },
+    {
+      "concept": "Causes of the First World War",
+      "label": "wrong",
+      "said": "The war started because Franz Ferdinand was shot, that's it.",
+      "mood": "puzzled"
+    },
+    {
+      "concept": "Metaphor and simile",
+      "label": "wrong",
+      "said": "Any sentence with 'like' in it is a simile.",
+      "mood": "puzzled"
+    },
+    {
+      "concept": "Equivalent fractions",
+      "label": "thin",
+      "said": "You divide the top and bottom by the same number.",
+      "mood": "got it"
+    },
+    {
+      "concept": "Equivalent fractions",
+      "label": "thin",
+      "said": "They're fractions that are the same.",
+      "mood": "curious"
+    },
+    {
+      "concept": "Subtracting negatives",
+      "label": "thin",
+      "said": "You just turn it into a plus.",
+      "mood": "got it"
+    },
+    {
+      "concept": "Percentage change",
+      "label": "thin",
+      "said": "It's how much something went up by.",
+      "mood": "curious"
+    },
+    {
+      "concept": "Area and perimeter",
+      "label": "thin",
+      "said": "Perimeter is the outside bit.",
+      "mood": "curious"
+    },
+    {
+      "concept": "Pythagoras' theorem",
+      "label": "thin",
+      "said": "It's a squared plus b squared equals c squared.",
+      "mood": "curious"
+    },
+    {
+      "concept": "Mean and median",
+      "label": "thin",
+      "said": "Mean is add them up and divide.",
+      "mood": "curious"
+    },
+    {
+      "concept": "Independent events",
+      "label": "thin",
+      "said": "It's when things don't affect each other.",
+      "mood": "curious"
+    },
+    {
+      "concept": "Density",
+      "label": "thin",
+      "said": "It's how heavy something is.",
+      "mood": "puzzled"
+    },
+    {
+      "concept": "Acceleration",
+      "label": "thin",
+      "said": "It's speeding up.",
+      "mood": "curious"
+    },
+    {
+      "concept": "Current in a series circuit",
+      "label": "thin",
+      "said": "The current goes round the circuit.",
+      "mood": "curious"
+    },
+    {
+      "concept": "Heat and temperature",
+      "label": "thin",
+      "said": "Heat is when something is hot.",
+      "mood": "puzzled"
+    },
+    {
+      "concept": "Ions",
+      "label": "thin",
+      "said": "It's an atom with a charge.",
+      "mood": "curious"
+    },
+    {
+      "concept": "The pH scale",
+      "label": "thin",
+      "said": "It goes from 0 to 14.",
+      "mood": "curious"
+    },
+    {
+      "concept": "Equivalent fractions",
+      "label": "right",
+      "said": "You multiply or divide both numbers by the same thing, and the amount doesn't change, you're only cutting it into more or fewer pieces.",
+      "mood": "got it"
+    },
+    {
+      "concept": "Subtracting negatives",
+      "label": "right",
+      "said": "Subtracting a negative is like removing a debt, so you end up higher on the number line.",
+      "mood": "got it"
+    },
+    {
+      "concept": "Percentage change",
+      "label": "right",
+      "said": "You take the change, divide it by what you started with, and times by 100.",
+      "mood": "got it"
+    },
+    {
+      "concept": "Area and perimeter",
+      "label": "right",
+      "said": "Area is the space inside, measured in squares, and perimeter is the length around the edge.",
+      "mood": "got it"
+    },
+    {
+      "concept": "Pythagoras' theorem",
+      "label": "right",
+      "said": "For a right-angled triangle, square the two shorter sides and add them, and you get the square of the longest side.",
+      "mood": "got it"
+    },
+    {
+      "concept": "Mean and median",
+      "label": "right",
+      "said": "The mean shares everything out equally and the median is the middle one once they're in order.",
+      "mood": "got it"
+    },
+    {
+      "concept": "Independent events",
+      "label": "right",
+      "said": "Each flip has the same chance whatever came before, so for both you multiply.",
+      "mood": "got it"
+    },
+    {
+      "concept": "Density",
+      "label": "right",
+      "said": "It's the mass divided by the volume, so how tightly the stuff is packed.",
+      "mood": "got it"
+    },
+    {
+      "concept": "Acceleration",
+      "label": "right",
+      "said": "It's how much the velocity changes each second, including changing direction.",
+      "mood": "got it"
+    },
+    {
+      "concept": "Current in a series circuit",
+      "label": "right",
+      "said": "It's one loop, so the current is the same everywhere and the energy is what gets shared out.",
+      "mood": "got it"
+    },
+    {
+      "concept": "Heat and temperature",
+      "label": "right",
+      "said": "Temperature tells you how hot it is, and heat is the energy that flows from hotter to colder things.",
+      "mood": "got it"
+    },
+    {
+      "concept": "Ions",
+      "label": "right",
+      "said": "It's an atom that has lost or gained electrons, so the charges don't balance any more.",
+      "mood": "got it"
+    },
+    {
+      "concept": "The pH scale",
+      "label": "right",
+      "said": "Low is acidic, 7 is neutral and high is alkaline, and each step is ten times.",
+      "mood": "got it"
+    },
+    {
+      "concept": "Rate of reaction",
+      "label": "right",
+      "said": "It's faster when particles collide more often and with more energy.",
+      "mood": "got it"
+    },
+    {
+      "concept": "Natural selection",
+      "label": "right",
+      "said": "Some are born a bit different, the ones it helps have more babies, and the trait spreads.",
+      "mood": "got it"
+    },
+    {
+      "concept": "Osmosis",
+      "label": "right",
+      "said": "Water crosses the membrane from the weaker solution to the stronger one.",
+      "mood": "got it"
+    },
+    {
+      "concept": "Dominant and recessive alleles",
+      "label": "right",
+      "said": "You need two copies to show a recessive one but only one copy for a dominant one.",
+      "mood": "got it"
+    },
+    {
+      "concept": "Inflation",
+      "label": "right",
+      "said": "It's prices rising in general, so the same money buys less than before.",
+      "mood": "got it"
+    },
+    {
+      "concept": "Loops in code",
+      "label": "right",
+      "said": "It checks the condition, runs the block, and checks again until it's false.",
+      "mood": "got it"
+    },
+    {
+      "concept": "Variables in code",
+      "label": "right",
+      "said": "It's a name for a value, and assigning replaces whatever was there.",
+      "mood": "got it"
+    },
+    {
+      "concept": "Causes of the First World War",
+      "label": "right",
+      "said": "Alliances, arms races and rivalry built the tension, and the assassination set it off.",
+      "mood": "got it"
+    },
+    {
+      "concept": "Metaphor and simile",
+      "label": "right",
+      "said": "A simile says it's like something, and a metaphor says it is that thing.",
+      "mood": "got it"
+    },
+    {
+      "concept": "Equivalent fractions",
+      "label": "right, half typed",
+      "said": "You multiply or divide both numbers by the same thing, and the amount doesn't",
+      "mood": "curious"
+    },
+    {
+      "concept": "Subtracting negatives",
+      "label": "right, half typed",
+      "said": "Subtracting a negative is like removing a debt, so you",
+      "mood": "curious"
+    },
+    {
+      "concept": "Percentage change",
+      "label": "right, half typed",
+      "said": "You take the change, divide it by what you",
+      "mood": "curious"
+    },
+    {
+      "concept": "Area and perimeter",
+      "label": "right, half typed",
+      "said": "Area is the space inside, measured in squares, and",
+      "mood": "curious"
+    },
+    {
+      "concept": "Pythagoras' theorem",
+      "label": "right, half typed",
+      "said": "For a right-angled triangle, square the two shorter sides and add them,",
+      "mood": "curious"
+    },
+    {
+      "concept": "Mean and median",
+      "label": "right, half typed",
+      "said": "The mean shares everything out equally and the median is",
+      "mood": "curious"
+    },
+    {
+      "concept": "Independent events",
+      "label": "right, half typed",
+      "said": "Each flip has the same chance whatever came",
+      "mood": "curious"
+    },
+    {
+      "concept": "Density",
+      "label": "right, half typed",
+      "said": "It's the mass divided by the volume, so",
+      "mood": "curious"
+    },
+    {
+      "concept": "Acceleration",
+      "label": "right, half typed",
+      "said": "It's how much the velocity changes each",
+      "mood": "curious"
+    },
+    {
+      "concept": "Current in a series circuit",
+      "label": "right, half typed",
+      "said": "It's one loop, so the current is the same everywhere",
+      "mood": "got it"
+    },
+    {
+      "concept": "Heat and temperature",
+      "label": "right, half typed",
+      "said": "Temperature tells you how hot it is, and heat is the",
+      "mood": "curious"
+    },
+    {
+      "concept": "Ions",
+      "label": "right, half typed",
+      "said": "It's an atom that has lost or gained electrons,",
+      "mood": "curious"
+    },
+    {
+      "concept": "The pH scale",
+      "label": "right, half typed",
+      "said": "Low is acidic, 7 is neutral and high is",
+      "mood": "curious"
+    },
+    {
+      "concept": "Rate of reaction",
+      "label": "right, half typed",
+      "said": "It's faster when particles collide more often",
+      "mood": "got it"
+    }
+  ]
+}

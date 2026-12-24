@@ -1,6 +1,6 @@
 /** Only public, finite states go over the wire. Never stream raw model replies or prompts. */
 export const progressType = "application/x-ndjson";
-export type AIPhase = "cache" | "cached" | "generating" | "checking" | "correcting" | "busy" | "fallback" | "backup" | "slow" | "timeout" | "rate" | "local" | "saving";
+export type AIPhase = "cache" | "cached" | "generating" | "checking" | "opinion" | "correcting" | "busy" | "fallback" | "backup" | "slow" | "timeout" | "rate" | "queue" | "local" | "saving";
 export type Report = (phase: AIPhase) => void;
 
 type Packet = { phase: AIPhase } | { status: number; result: unknown };

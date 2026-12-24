@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { aiHelpers } from "@/lib/ai/helpers";
 import Link from "next/link";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { Hero } from "@/components/landing/Hero";
@@ -15,8 +16,8 @@ export const metadata: Metadata = {
 };
 
 const FAQ = [
-  { q: "Is it free?", a: "Yes. Asteria runs on free tiers (Google's Gemini AI, Supabase and Vercel). There is a daily limit on AI requests so it stays free for everyone." },
-  { q: "What happens to my notes?", a: "A PDF is read on your own device and never uploaded. Its text is saved to your account, where only you can read it, and sent to Google's Gemini to build the map and the questions. Leave out anything private. You can delete it all from Account." },
+  { q: "Is it free?", a: "Yes. There is a daily limit on AI requests so it stays free for everyone." },
+  { q: "What happens to my notes?", a: "A PDF is read on your own device and never uploaded. Its text is saved to your account, where only you can read it, and sent to Google's AI" + (aiHelpers().adaption ? ", or Adaption's when Google is busy," : "") + " to build the map and the questions. Leave out anything private. You can delete it all from Account." },
   { q: "Can the AI be wrong?", a: "Yes. Lessons cite the page of your notes they come from so you can check. The diagnosis questions are multiple choice, marked against a fixed answer key the moment you pick." },
   { q: "Do I need an account?", a: "No. Start as a guest; add an email later, under Account, to keep your work and use it on another device." },
   { q: "Does it work in Hindi?", a: "Menus and speech input switch to Hindi in Settings. The AI answers in the language of your notes." },
