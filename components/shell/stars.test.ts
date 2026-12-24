@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { crossing, DRIFT, ease, GAP, outside, ringGlow, RINGS, shift, SLANT } from "./stars";
+import { crossing, DRIFT, ease, FINE, GAP, outside, ringGlow, RINGS, shift, SLANT } from "./stars";
 
 describe("the sidebar's stars", () => {
   it("drift along 45 degrees, each row against its neighbours", () => {
@@ -32,4 +32,11 @@ describe("the sidebar's stars", () => {
     expect(ease(0, 1, 0.05, 0.3)).toBeGreaterThan(0.7);
     expect(ease(1, 0, 0.05, 0.3)).toBeGreaterThan(0.8);
   });
+});
+
+it("are a third smaller on a phone, with the same gaps between them", () => {
+  const width = 9.4, gap = GAP - width, small = width * FINE.grain * FINE.star;
+  expect(small / width).toBeCloseTo(0.66, 2);
+  expect(GAP * FINE.grain - small).toBeGreaterThan(gap * 0.9);
+  expect(GAP * FINE.grain - small).toBeLessThan(gap * 1.6);
 });

@@ -173,6 +173,7 @@ dialog.sheet {
   width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 24px);
   box-shadow: 0 30px 80px #0d113066;
 }
+dialog.sheet.side { background: #090c24; color: #fff; }
 dialog.sheet::backdrop { background: #0d1130a6; backdrop-filter: blur(3px); }
 /* On a phone the menu rises from the edge the thumb is already on. */
 @media (max-width: 1023px) { dialog.sheet-foot { margin-bottom: max(12px, env(safe-area-inset-bottom)); } }
@@ -199,12 +200,19 @@ dialog.sheet::backdrop { background: #0d1130a6; backdrop-filter: blur(3px); }
 .switch:checked { background: var(--indigo); }
 .switch:checked::before { transform: translateX(20px); }
 .switch:focus-visible { outline: 3px solid var(--indigo); outline-offset: 2px; }
+.switch:disabled { opacity: .45; cursor: default; }
 
 .seg { position: relative; isolation: isolate; }
 .seg-ind { position: absolute; top: 4px; bottom: 4px; left: 0; right: 100%; z-index: -1; border-radius: 8px; opacity: 0; pointer-events: none; }
 .seg[data-ready] .seg-ind { opacity: 1; }
 .seg[data-ready] .seg-item[data-active] { background: transparent !important; box-shadow: none !important; }
 .seg-item { transition: color .15s ease; }
+
+/* The same thing in Settings, for a choice of two or three. */
+.pick { gap: 4px; padding: 4px; border-radius: 14px; background: var(--paper-2); }
+.pick-item { min-width: 54px; min-height: 44px; padding: 0 12px; border-radius: 10px; color: var(--ink-2); font-size: .92rem; font-weight: 700; white-space: nowrap; }
+.pick-on { background: var(--indigo); color: #fff; }
+.pick-ind { border-radius: 10px; background: var(--indigo); }
 
 .pop-icon { transition: opacity .2s var(--swift), transform .2s var(--swift), filter .2s var(--swift); }
 [aria-pressed="false"] > .pop-icon, .pop-icon[data-off] { opacity: 0; transform: scale(.25); filter: blur(4px); }
@@ -336,11 +344,22 @@ html[data-motion="reduce"] .hold-btn[data-holding] .hold-fill { transition-durat
 /* The sidebar: rows of stars drift behind it (StarRows), and the open tab is the stars under it, lit. This box only marks the
    place, so it has no colour of its own. It slides between links, and the light follows it. */
 .side { background: #090c24; scrollbar-width: none; }
-.glide::before { content: ""; position: absolute; z-index: 0; inset: 0 0 auto; height: 44px; opacity: 0; transform: translateY(var(--y, 0)); }
+.glide::before { content: ""; position: absolute; z-index: 0; inset: 0 auto auto 0; width: var(--w, 100%); height: var(--h, 44px); opacity: 0; transform: translate(var(--x, 0), var(--y, 0)); }
 .glide[data-on]::before { opacity: 1; }
-.glide[data-ready]::before { transition: transform .46s var(--swift), opacity .2s ease; }
-.glide > a { position: relative; }
-.side a:not(.btn) { text-shadow: 0 0 5px #090c24, 0 0 2px #090c24; }
+.glide[data-ready]::before { transition: transform .46s var(--swift), width .46s var(--swift), opacity .2s ease; }
+.glide > * { position: relative; }
+.side a:not(.btn), .dock button { text-shadow: 0 0 5px #090c24, 0 0 2px #090c24; }
+/* Behind every page of the frame, on the paper itself. Its dots are drawn small and scaled up square. */
+.meteors { position: fixed; z-index: -1; inset: 0 0 auto auto; width: 100%; height: 100%; overflow: hidden; contain: strict; pointer-events: none; transition: opacity .2s var(--swift); }
+html[data-meteors="off"] .meteors { opacity: 0; }
+.meteors canvas { position: absolute; max-width: none; image-rendering: pixelated; }
+@media (min-width: 1024px) { .meteors { width: calc(100% - var(--side)); } }
+.meteors.mini { position: absolute; z-index: 0; inset: 0; width: 100%; }
+@media print { .meteors { display: none; } }
+/* On the page's own paper this ring can't be seen. Over a dark card it keeps the dock's edge clear. */
+.dock { box-shadow: 0 0 0 3px var(--paper), 0 14px 32px -6px #0d113073; }
+.side .tool-icon { color: #b9c0ee; }
+@media (hover: hover) { .side .tool-icon:hover:not(:disabled) { background: #ffffff1a; color: #fff; } }
 .side [aria-hidden] { text-shadow: none; }
 /* Glass: the stars go on drifting behind it, out of focus. */
 .side .btn-ghost, .side .chip { background: #2a328a2e; border: 1px solid #aab0ff40; -webkit-backdrop-filter: blur(1.7px) brightness(1.35); backdrop-filter: blur(1.7px) brightness(1.35); }
@@ -578,7 +597,9 @@ html[data-motion="reduce"] .stack-words li { grid-area: auto; max-width: 28em; o
 .track-mark .medal-disc { width: 24px; height: 24px; }
 
 /* The cabinet: lit from above, medals standing on a shelf. */
-.cabinet { background: radial-gradient(46% 90% at 17% 0%, #5157e65c, #5157e62e 34%, #5157e60f 62%, transparent 82%), var(--night); }
+.cabinet { position: relative; isolation: isolate; background: var(--night); }
+/* Its light hangs over the top edge, 17% along, and is 92% of the case wide. `Lamp` moves it after the mouse. */
+.lamp { position: absolute; z-index: -1; pointer-events: none; left: -29%; top: -90%; width: 92%; height: 180%; background: radial-gradient(closest-side, #5157e65c, #5157e62e 34%, #5157e60f 62%, transparent 82%); }
 .stand { width: 190px; height: 22px; margin-top: -14px; border-radius: 50%; background: radial-gradient(#070918 10%, #07091899 40%, transparent 70%); }
 .shelf > li { position: relative; padding-bottom: 18px; }
 .shelf > li::after { content: ""; position: absolute; inset: auto -12px 0; height: 1px; background: #aab0ff40; }
@@ -588,6 +609,8 @@ html[data-motion="reduce"] .stack-words li { grid-area: auto; max-width: 28em; o
 .says { animation: says .32s var(--swift) both; }
 .says { transform-origin: 46px 100%; }
 .says::after { content: ""; position: absolute; left: 34px; bottom: -13px; width: 20px; height: 20px; background: inherit; clip-path: polygon(0 0, 100% 0, 14% 100%); }
+.says-any { transform-origin: 0 90%; }
+.says-any::after { left: -12px; bottom: 14px; clip-path: polygon(0 100%, 100% 0, 100% 100%); }
 @media (min-width: 640px) { .says-sm { transform-origin: 0 90%; } .says-sm::after { left: -12px; bottom: 14px; clip-path: polygon(0 100%, 100% 0, 100% 100%); } }
 @media (min-width: 1024px) { .says-lg { transform-origin: 0 90%; } .says-lg::after { left: -12px; bottom: 14px; clip-path: polygon(0 100%, 100% 0, 100% 100%); } }
 .says p { text-wrap: pretty; }
@@ -595,8 +618,29 @@ html[data-motion="reduce"] .stack-words li { grid-area: auto; max-width: 28em; o
 @keyframes says { from { opacity: 0; transform: scale(.86); } }
 @keyframes word-in { from { opacity: 0; transform: translateY(5px); } }
 /* Aster looking over the top of a text box on a phone: only his head shows, and only while someone is typing. */
+/* Aster's two versions, one over the other. */
+.him { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .2s; }
+.him-off { opacity: 0; }
+
+/* The pictures in Settings: Aster, and a small Asteria with the meteors behind its page. */
+.look { position: relative; isolation: isolate; container-type: inline-size; height: 184px; overflow: hidden; border-radius: 16px; background: #dde1ff; }
+/* Changed by hand, the old one slips out of focus while the new one comes into it. */
+.look .him { transition: opacity .24s ease, filter .24s var(--swift), transform .24s var(--swift); }
+.look .him-off { filter: blur(5px); transform: scale(.96); }
+/* On the smallest phones there is no room for his remark beside him. */
+@container (max-width: 279px) { .look .says { display: none; } }
+.tiny { position: absolute; inset: 26px 0 0 30px; display: grid; grid-template-columns: 58px 1fr; overflow: hidden; border-radius: 14px 0 0; background: var(--paper); box-shadow: 0 10px 28px -10px #2a328a66; }
+.tiny-side { display: grid; align-content: start; gap: 10px; padding: 16px 11px; background: var(--night); }
+.tiny-side b { width: 13px; height: 13px; margin-bottom: 4px; border-radius: 50%; background: var(--indigo-soft); }
+.tiny-side i { height: 5px; border-radius: 3px; background: #ffffff2e; }
+.tiny-side i[data-on] { background: #ffffffc7; }
+.tiny-page { position: relative; z-index: 1; display: grid; gap: 9px; padding: 20px 18px 0; }
+.tiny-page b { width: 40%; height: 11px; border-radius: 4px; background: var(--ink); }
+.tiny-page i { width: 58%; height: 6px; border-radius: 3px; background: #c3c9ec; }
+.tiny-page span { width: 62%; height: 120px; margin-top: 8px; border-radius: 10px; background: var(--card); box-shadow: 0 0 0 1px var(--line); }
+
 .peek { width: 100px; height: 82px; flex: none; overflow: hidden; }
-.peek > * { translate: 0 86px; transition: translate .38s var(--ease-out); }
+.peek > * { translate: 0 86px; transition: translate .38s var(--swift); }
 form:focus-within .peek > * { translate: 0 0; }
 .dots { display: inline-flex; gap: 6px; padding: 7px 2px; }
 .dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--indigo-soft); animation: dot 1.1s ease-in-out infinite; }

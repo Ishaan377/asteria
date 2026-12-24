@@ -15,6 +15,9 @@ export const RINGS = [
   { reach: ROW * 3.4, glow: 0.13 },
 ];
 
+/** The finer stars of the phone's menu. The whole pattern is drawn at `grain`, and each star a touch smaller again: a third smaller in all, with the gaps between them as wide as on a laptop. */
+export const FINE = { grain: 0.69, star: 0.96 };
+
 export type Box = { x: number; y: number; w: number; h: number };
 
 /** How far a point is outside a rounded box; negative inside. */

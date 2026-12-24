@@ -8,6 +8,7 @@ import { changePassword, deleteAccount, saveName, signOut, upgradeGuest, type Au
 import { loadDemoReviews } from "@/app/app/review/actions";
 import { useLang } from "@/components/providers/LangProvider";
 import { HoldButton } from "@/components/ui/HoldButton";
+import { Segmented } from "@/components/ui/Segmented";
 
 function Submit({ children, quiet = false }: { children: React.ReactNode; quiet?: boolean }) {
   const { pending } = useFormStatus();
@@ -90,14 +91,12 @@ export function AccountPanel({ isGuest, name }: { isGuest: boolean; name: string
 export function LanguagePanel() {
   const { lang, setLang } = useLang();
   return (
-    <section className="card p-6 grid gap-3" aria-labelledby="lang-h">
-      <h2 id="lang-h" className="text-xl font-bold">Language</h2>
-      <div className="flex gap-2" role="radiogroup" aria-labelledby="lang-h">
-        {(["en", "hi"] as const).map((l) => (
-          <button key={l} role="radio" aria-checked={lang === l} className={`btn btn-sm ${lang === l ? "btn-primary" : "btn-soft"}`} onClick={() => setLang(l)}>{l === "en" ? "English" : "हिन्दी"}</button>
-        ))}
+    <section className="card flex flex-wrap items-center justify-between gap-x-5 gap-y-4 p-6" aria-labelledby="lang-h">
+      <div className="min-w-0 flex-[1_1_260px]">
+        <h2 id="lang-h" className="text-xl font-bold">Language</h2>
+        <p className="mt-1 text-sm text-muted">Changes menus and speech input. AI answers follow the language of your notes.</p>
       </div>
-      <p className="text-sm text-muted">Changes menus and speech input. AI answers follow the language of your notes.</p>
+      <Segmented label="Language" options={[{ value: "en", label: "English" }, { value: "hi", label: "हिन्दी" }]} value={lang} onChange={setLang} className="pick" itemClass="pick-item" activeClass="pick-on" indicatorClass="pick-ind" />
     </section>
   );
 }

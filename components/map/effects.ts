@@ -1,4 +1,5 @@
 import { useCallback, useState } from "react";
+import { watchMarks } from "@/lib/prefs";
 
 /** Whether to keep things still: the device setting, or the app's own "Reduce motion" switch. */
 export function reducedMotion() {
@@ -6,13 +7,11 @@ export function reducedMotion() {
 }
 
 export function watchMotion(change: () => void) {
-  const query = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const observer = new MutationObserver(change);
-  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-motion"] });
+  const query = window.matchMedia("(prefers-reduced-motion: reduce)"), unwatch = watchMarks(change, "motion");
   query.addEventListener("change", change);
   return () => {
     query.removeEventListener("change", change);
-    observer.disconnect();
+    unwatch();
   };
 }
 

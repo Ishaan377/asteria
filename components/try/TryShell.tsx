@@ -22,7 +22,7 @@ export function TryShell({ children }: { children: React.ReactNode }) {
       action={{ href: "/login", label: "Use my own notes", icon: FilePlus2 }}
       more={[{ href: "/try/settings", label: "Settings", icon: Settings }]}
       account={{ href: "/try/account", name: "Guest", line: proven ? `${proven} proven` : "Sample" }}
-      extra={<SoundToggle className="tool-icon shrink-0 !text-inherit hover:!bg-white/10 max-lg:hover:!bg-paper-2" />}
+      extra={<SoundToggle className="tool-icon shrink-0 !text-inherit hover:!bg-white/10" />}
     >
       <div className="flex min-h-[calc(100svh-56px)] flex-col lg:min-h-svh">
         <div className="flex-1">{children}</div>

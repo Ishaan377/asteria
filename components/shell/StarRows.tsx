@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { reducedMotion, watchMotion } from "@/components/map/effects";
-import { crossing, ease, GAP, outside, ringGlow, RINGS, ROW, shift, SLANT, type Box } from "./stars";
+import { crossing, ease, FINE, GAP, outside, ringGlow, RINGS, ROW, shift, SLANT, type Box } from "./stars";
 
 /** Both are lighter shades of the sidebar itself, never white. */
 const REST = "rgba(96,106,205,.14)", LIT = "rgb(104,115,214)";
@@ -10,8 +10,8 @@ const REST = "rgba(96,106,205,.14)", LIT = "rgb(104,115,214)";
 const SMALL = 5.1, BIG = 5.6;
 /** Stars behind words keep this much of their light. */
 const HUSH = 0.16;
-/** Seconds between frames: plenty for a slow drift, and quicker while something is happening. */
-const CALM = 1 / 30, LIVELY = 1 / 60;
+/** Seconds between frames. The drift is so slow that fifteen a second move each star less than half a pixel; a slide or a cursor gets every frame. With motion turned down there is hardly anything to redraw. */
+const CALM = 1 / 15, LIVELY = 1 / 60, STILL = 1 / 4;
 
 /** The logo's star, tiny: four points, the lower one a little longer. */
 function star(c: CanvasRenderingContext2D, r: number) {
@@ -30,19 +30,23 @@ const sheet = (w: number, h: number) => {
 };
 
 /**
- * Rows of tiny stars drifting past each other behind the sidebar. The open tab is not a box: it is the stars under it,
- * lit up. They light in rings around the cursor too. The links stay ordinary links on top of all this.
+ * Rows of tiny stars drifting past each other behind a menu: the sidebar on a laptop, the dock and its sheet on a phone.
+ * The open tab is not a box: it is the stars under it, lit up. They light in rings around the cursor, or for a moment
+ * where a finger lands. The links stay ordinary links on top of all this.
  *
  * Resting stars are one repeating pattern for each direction, so only the few lit ones are ever drawn one by one.
- * `lit` finds the element whose place is lit (the sidebar's gliding highlight), `quiet` the words to keep clear of.
+ * `lit` finds the element whose place is lit (the menu's gliding highlight), `quiet` the words to keep clear of, and
+ * `fine` draws the smaller, denser stars of a phone. All the sums below are in the pattern's own units: a place on the
+ * screen divided by its grain.
  */
-export function StarRows({ lit = ".glide", quiet = "a, button" }: { lit?: string; quiet?: string }) {
+export function StarRows({ lit = ".glide", quiet = "a, button", fine = false }: { lit?: string; quiet?: string; fine?: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const canvas = ref.current!, side = canvas.parentElement!, c = canvas.getContext("2d")!, cos = Math.cos(SLANT), sin = Math.sin(SLANT);
-    let w = 0, h = 0, dpr = 1, rows = 0, count = 1, still = reducedMotion(), raf = 0, last = 0, clock = 0, seen = true, wordsAt = 0, livelyTill = 0, slidTill = 0, tabY = NaN;
+    const grain = fine ? FINE.grain : 1, trim = fine ? FINE.star : 1;
+    let w = 0, h = 0, dpr = 1, rows = 0, count = 1, still = reducedMotion(), raf = 0, last = 0, clock = 0, seen = true, wordsAt = 0, livelyTill = 0, slidTill = 0, tabX = NaN, tabY = NaN, lift = 0, nap = 0;
     let resting: CanvasPattern[] = [], scale = 1, bright: HTMLCanvasElement | null = null, dim: HTMLCanvasElement | null = null, words: Box[] = [];
-    const cursor = { x: -999, y: -999, on: false }, glow = new Map<number, number>();
+    const cursor = { x: -999, y: -999, on: false, reach: 1 }, glow = new Map<number, number>();
 
     /** The pictures a frame is made of: a repeating strip for each set of rows, and one lit star. */
     const paint = () => {
@@ -54,20 +58,21 @@ export function StarRows({ lit = ".glide", quiet = "a, button" }: { lit?: string
         tile.c.translate(GAP / 2, ROW * (0.5 + odd));
         tile.c.rotate(-SLANT); // The strip is laid at a slant, so its stars lean the other way to stand upright.
         tile.c.fillStyle = REST;
-        star(tile.c, SMALL);
+        star(tile.c, SMALL * trim);
         return c.createPattern(tile.canvas, "repeat")!;
       });
       const one = sheet(Math.ceil(17 * dpr), Math.ceil(17 * dpr));
       one.c.translate(one.canvas.width / 2, one.canvas.height / 2);
       one.c.scale(dpr, dpr);
       one.c.fillStyle = LIT;
-      star(one.c, BIG);
+      star(one.c, BIG * trim);
       bright = one.canvas;
     };
     const size = () => {
-      const r = side.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1);
-      if (r.width === w && r.height === h && d === dpr && bright) return;
-      [w, h, dpr] = [r.width, r.height, d];
+      // Small stars need every dot a phone's screen has, and a phone's menu is small enough to afford them.
+      const r = side.getBoundingClientRect(), d = Math.min(fine ? 3 : 2, window.devicePixelRatio || 1) * grain, [across, down] = [r.width / grain, r.height / grain];
+      if (across === w && down === h && d === dpr && bright) return;
+      [w, h, dpr] = [across, down, d];
       if (w < 2) return;
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
@@ -81,18 +86,16 @@ export function StarRows({ lit = ".glide", quiet = "a, button" }: { lit?: string
     /** Where the icons and labels are. Measured now and then, since text sizes and languages change. */
     const listen = (o: DOMRect) => {
       words = [];
+      const keep = (b: DOMRect, x: number, y: number) => words.push({ x: (b.x - o.x - x) / grain, y: (b.y - o.y - y) / grain, w: (b.width + 2 * x) / grain, h: (b.height + 2 * y) / grain });
       const range = document.createRange();
       for (const el of side.querySelectorAll(quiet)) {
         const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
         for (let n = walk.nextNode(); n; n = walk.nextNode()) {
           range.selectNodeContents(n);
           const b = range.getBoundingClientRect();
-          if (b.width > 2 && b.height > 2) words.push({ x: b.x - o.x - 3, y: b.y - o.y + 1, w: b.width + 6, h: b.height - 2 });
+          if (b.width > 2 && b.height > 2) keep(b, 3, -1);
         }
-        for (const g of el.querySelectorAll("svg")) {
-          const b = g.getBoundingClientRect();
-          words.push({ x: b.x - o.x - 1, y: b.y - o.y - 1, w: b.width + 2, h: b.height + 2 });
-        }
+        for (const g of el.querySelectorAll("svg")) keep(g.getBoundingClientRect(), 1, 1);
       }
       const cover = sheet(canvas.width, canvas.height);
       cover.c.scale(dpr, dpr);
@@ -107,24 +110,41 @@ export function StarRows({ lit = ".glide", quiet = "a, button" }: { lit?: string
     const tabs = (o: DOMRect): Box[] => {
       const nav = side.querySelector<HTMLElement>(lit), out: Box[] = [];
       if (nav?.hasAttribute("data-on")) {
-        const n = nav.getBoundingClientRect(), y = n.y - o.y + new DOMMatrixReadOnly(getComputedStyle(nav, "::before").transform).m42;
-        if (y !== tabY) [tabY, livelyTill, slidTill] = [y, last + 500, last + 160];
-        out.push({ x: n.x - o.x, y, w: n.width, h: 44 });
+        const n = nav.getBoundingClientRect(), s = getComputedStyle(nav, "::before"), m = new DOMMatrixReadOnly(s.transform), x = n.x - o.x + m.m41, y = n.y - o.y + m.m42;
+        if (x !== tabX || y !== tabY) [tabX, tabY, livelyTill, slidTill] = [x, y, last + 500, last + 160];
+        out.push({ x, y, w: parseFloat(s.width), h: parseFloat(s.height) });
       }
       for (const a of side.querySelectorAll<HTMLElement>("a[aria-current=page]")) {
         if (a.closest(lit)) continue;
         const b = a.getBoundingClientRect();
         out.push({ x: b.x - o.x, y: b.y - o.y, w: b.width, h: b.height });
       }
-      return out;
+      return out.map((b) => ({ x: b.x / grain, y: b.y / grain, w: b.w / grain, h: b.h / grain }));
     };
     const hush = (x: number, y: number) => words.reduce((m, b) => Math.min(m, HUSH + (1 - HUSH) * Math.min(1, Math.max(0, outside(x, y, b, 4) / 5))), 1);
 
+    /** Every frame while something is happening. Otherwise the browser is left to sleep until the next one is due. */
+    const next = (now: number) => {
+      if (!seen) return;
+      if (now < livelyTill) raf = requestAnimationFrame(frame);
+      else nap = window.setTimeout(() => { raf = requestAnimationFrame(frame); }, (still ? STILL : CALM) * 1000 - 8);
+    };
+    const halt = () => {
+      cancelAnimationFrame(raf);
+      window.clearTimeout(nap);
+      raf = nap = 0;
+    };
+    const stir = (ms: number) => {
+      livelyTill = performance.now() + ms;
+      if (!seen || raf) return;
+      halt();
+      raf = requestAnimationFrame(frame);
+    };
     const frame = (now: number) => {
-      raf = seen ? requestAnimationFrame(frame) : 0;
+      raf = 0;
       const gone = last ? (now - last) / 1000 : 1;
-      if (gone < (now < livelyTill ? LIVELY : CALM) - 0.004) return;
-      const dt = Math.min(0.05, gone), o = side.getBoundingClientRect();
+      if (gone < LIVELY - 0.004) return next(now);
+      const dt = Math.min(0.08, gone), o = side.getBoundingClientRect();
       last = now;
       if (!still) clock += dt;
       const open = tabs(o);
@@ -161,8 +181,8 @@ export function StarRows({ lit = ".glide", quiet = "a, button" }: { lit?: string
         }
       };
       for (const b of open) light(b, (x, y) => Math.min(1, Math.max(0, 0.5 - outside(x, y, b) / 5)));
-      const far = RINGS[RINGS.length - 1].reach;
-      if (cursor.on) light({ x: cursor.x - far, y: cursor.y - far, w: far * 2, h: far * 2 }, (x, y) => ringGlow(Math.hypot(x - cursor.x, y - cursor.y)));
+      const near = cursor.reach / grain, far = RINGS[RINGS.length - 1].reach * near;
+      if (cursor.on) light({ x: cursor.x - far, y: cursor.y - far, w: far * 2, h: far * 2 }, (x, y) => ringGlow(Math.hypot(x - cursor.x, y - cursor.y) / near));
 
       // While the open tab is sliding, the stars behind it go out at once, so the eye sees one band move and not two fade.
       const trail = now < slidTill ? 0.055 : 0.3, half = bright!.width / 2;
@@ -183,19 +203,30 @@ export function StarRows({ lit = ".glide", quiet = "a, button" }: { lit?: string
         c.drawImage(bright!, x * dpr - half, y * dpr - half);
       }
       c.globalAlpha = 1;
+      next(now);
     };
     const wake = () => {
-      seen = !document.hidden && w > 1; // On a phone there is no sidebar, and no work.
+      seen = !document.hidden && w > 1; // A menu that isn't on this size of screen, or is closed, is no work.
       last = 0;
-      if (seen && !raf) raf = requestAnimationFrame(frame);
+      halt();
+      if (seen) raf = requestAnimationFrame(frame);
     };
     const move = (e: PointerEvent) => {
       if (e.pointerType === "touch") return;
       const o = side.getBoundingClientRect();
-      Object.assign(cursor, { x: e.clientX - o.x, y: e.clientY - o.y, on: true });
-      livelyTill = performance.now() + 700;
+      Object.assign(cursor, { x: (e.clientX - o.x) / grain, y: (e.clientY - o.y) / grain, on: true, reach: 1 });
+      stir(700);
     };
     const leave = () => { cursor.on = false; };
+    /** A finger has nowhere to hover, so the stars answer where it lands and then let go. It covers the middle, so they answer a little wider. */
+    const touch = (e: PointerEvent) => {
+      if (e.pointerType !== "touch") return;
+      const o = side.getBoundingClientRect();
+      Object.assign(cursor, { x: (e.clientX - o.x) / grain, y: (e.clientY - o.y) / grain, on: true, reach: 1.4 });
+      stir(900);
+      window.clearTimeout(lift);
+      lift = window.setTimeout(leave, 220);
+    };
 
     size();
     const watch = new ResizeObserver(() => { size(); wake(); });
@@ -203,16 +234,19 @@ export function StarRows({ lit = ".glide", quiet = "a, button" }: { lit?: string
     const unwatch = watchMotion(() => { still = reducedMotion(); });
     side.addEventListener("pointermove", move);
     side.addEventListener("pointerleave", leave);
+    side.addEventListener("pointerdown", touch);
     document.addEventListener("visibilitychange", wake);
     wake();
     return () => {
-      cancelAnimationFrame(raf);
+      halt();
       watch.disconnect();
       unwatch();
       side.removeEventListener("pointermove", move);
       side.removeEventListener("pointerleave", leave);
+      side.removeEventListener("pointerdown", touch);
+      window.clearTimeout(lift);
       document.removeEventListener("visibilitychange", wake);
     };
-  }, [lit, quiet]);
+  }, [lit, quiet, fine]);
   return <canvas ref={ref} className="pointer-events-none absolute inset-0 -z-10 size-full" aria-hidden />;
 }

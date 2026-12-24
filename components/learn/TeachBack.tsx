@@ -230,7 +230,7 @@ export function TeachBack({ mapId, nodeId, nodeName, target, concepts = [], call
             </p>
           </div>
           {/* A phone's keyboard hides him, so while someone types he looks over the top of the box. */}
-          <div className="peek -mb-2 lg:hidden" aria-hidden><Classmate version="flat" pose={pose} className="h-[156px] w-[100px]" /></div>
+          <div className="peek -mb-2 lg:hidden" aria-hidden><Classmate version="small" pose={pose} className="h-[156px] w-[100px]" /></div>
         </div>
         <textarea id="tb-input" className="field min-h-40" value={value} onChange={(e) => setDraft(e.target.value)} placeholder="Explain it in your own words…" readOnly={speech.listening} maxLength={2000} />
         <p role="status" className="min-h-6 text-sm font-medium text-ink-2">{glance && FACE[glance]}</p>

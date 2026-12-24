@@ -54,18 +54,25 @@ In the sky, state is never shown by colour alone: understood is a bright star wi
 
 - One frame for the app and the public sample (`components/shell/Frame.tsx`): a sidebar on a laptop, a dock of four plus **More** on a phone. Account sits at the foot of it, Settings just above.
 - Tabs are views of one page, so Back never steps through them (`TabLink`, `lib/tabs.ts`). From the sample, one Back leaves for the page before it. Signed in, Home is a dashboard, so one Back returns there. A lesson, a question or a subject is a real page and keeps its step.
-- Behind the sidebar, rows of tiny logo stars drift past each other at 45 degrees (`StarRows`, tuned in `components/shell/stars.ts`). The open tab has no box: it is the stars under it, lit, and the light slides with the highlight. Around the cursor they light in three rings, always dimmer than the tab. Resting stars are only just lighter than the sidebar, they go almost dark behind words, and they stand still when motion is turned down. Every colour is a lighter shade of the sidebar, never white.
+- Behind the sidebar, rows of tiny logo stars drift past each other at 45 degrees (`StarRows`, tuned in `components/shell/stars.ts`). A phone gets the same night in its dock and in the **More** sheet, with stars a third smaller and the same gaps between them (`FINE`), and they glow for a moment where a finger lands. The open tab has no box: it is the stars under it, lit, and the light slides with the highlight, down the sidebar or along the dock. The slide starts with the tap, before the new page is drawn, so a slow phone doesn't lose it. Around the cursor they light in three rings, always dimmer than the tab. Resting stars are only just lighter than the sidebar, they go almost dark behind words, and they stand still when motion is turned down. Every colour is a lighter shade of the sidebar, never white.
 - The logo goes to the dashboard once signed in, and to the front page from the sample.
 - On the learning screens the sidebar shrinks to icons and the dock steps aside, so the work has the room.
 - The map's own tools sit on the map. A concept's panel lies over its right side, or rises from the bottom on a phone, so opening one never resizes the sky.
 - One recommended step per concept. The rest wait under "Other ways to study it".
+
+## Settings
+
+- A choice shows what it does. Aster's picture is the real Aster, who changes over in the middle of what he is doing and wonders what happened. The meteors fly behind a small Asteria, and switching them on sends one across the page itself.
+- It takes effect at once and is kept on the device. There is no Save button.
+- Words on the left, the control on the right, on every row.
+- If something can't be chosen here, the line under it says why: no 3D in this browser, or motion is turned down.
 
 ## Aster
 
 The classmate who missed the lesson: curious, shy, and never quite aware of what is going on around him. The student teaches him in Teach-Back, and he waves from the front page. He is a close friend, so he is never sarcastic and never disappointed.
 
 - **Drawn like a sign, not a painting.** Flat colour, one darker tone where something needs an edge, no outlines, no gradients, no gloss. He is made of balls and tubes. If a detail doesn't tell a joke or carry a feeling, it goes. The jokes: the pencil he can't find is in his hair, his glasses are taped, his socks don't match and one lace is undone.
-- **Two versions, one actor.** `components/classmate/actor.ts` works out every movement; the drawing (`Flat`) and the 3D model (`solid.ts`) only follow it, from the same measurements (`build.ts`). Change a pose once and both change. `Classmate` picks 3D for a device that can run it well and goes back to the drawing if it drops frames.
+- **Two versions, one actor.** `components/classmate/actor.ts` works out every movement; the drawing (`Flat`) and the 3D model (`solid.ts`) only follow it, from the same measurements (`build.ts`). Change a pose once and both change. `Classmate` picks 3D for a device that can run it well and goes back to the drawing if it drops frames. A student who chose 2D or 3D in Settings gets that instead, wherever he appears.
 - **Feelings come from the answer.** The AI (or the sample's script) says how he took the last explanation: curious, puzzled, surprised or got it. He thinks while he waits, and beams only when it was right.
 - **He reacts while they are still typing**, after a full stop or a pause: lost at something wrong, delighted when it makes sense, otherwise just listening. A line under the box says the same in words. Change the sentence and he goes back to listening. If he isn't sure, he shows nothing: looking confused at someone who is right would be worse than no reaction. It is a hint, never a mark, and can be switched off beside the box.
 - On a phone the keyboard covers him, so his head looks over the top of the text box while someone types (`.peek`). The box never moves for it.
@@ -102,8 +109,9 @@ Under them, the four tiles are working pieces of the product, not pictures of it
 | Need | Use |
 |---|---|
 | Primary / secondary / quiet button | `.btn-primary`, `.btn-ghost`, `.btn-soft` |
-| Two to four options | `components/ui/Segmented.tsx` (sliding highlight; the leading edge moves first) |
-| On/off setting | `<input type="checkbox" role="switch" class="switch">` |
+| Two to four options | `components/ui/Segmented.tsx` (sliding highlight; the leading edge moves first). In Settings with the `.pick` classes |
+| On/off setting | `Switch` and `SwitchRow` in `components/settings/SwitchRow.tsx` (the knob squashes on its way over) |
+| Something a student can choose on this device | `choose()` and `readPrefs()` in `lib/prefs.ts`. Listed in `MARKS`, it is back before the first paint |
 | A delete that can't be undone | `components/ui/HoldButton.tsx` (1.5 s hold, drains back if released) |
 | Icon that changes state | `.icon-swap` + `.pop-icon` (crossfade with scale and blur) |
 | Success on a check or to-do | `pulse()` from `components/ui/motion-client.ts` |
@@ -128,6 +136,9 @@ Under them, the four tiles are working pieces of the product, not pictures of it
 - A star opens where it stands: the view closes in on the point that was clicked, its prerequisites fly in from their own places, and closing it retraces the same path (`move` in `components/map/sky/view.ts`). Nothing is rearranged while one is open.
 - Dragging past the edge of the map gives a little and springs back.
 - On the landing page only, one star at a time strains towards the mouse and its own links act as springy reins: tight when stretched, slack when not, swinging when let go (`components/map/sky/reins.ts`, tuned in `FEEL`). The stars it is tied to give a few pixels at the very end of a hard pull, and nothing past them moves, so the map always keeps its shape. A mouse rushing past catches nothing. Maps people work on stay still under the pointer.
+- The light in the medal case follows the mouse and drifts back to its place when the mouse leaves (`Lamp`). It is the only light that does.
+- Now and then a small pixel meteor shoots across the plain paper behind a page, from the right down to the left at about 34 degrees (`Meteors`, tuned in `components/shell/meteor-rules.ts`): a head of two square pixels on a long line one pixel thin, a third to three fifths of the page long. Each has its own speed, all of them quick and speeding up, and it is gone in about a second. Always a shade of indigo, never the same one twice running. One comes every 45 to 60 seconds, wherever the student has been in between, and about every half hour it is a storm. On a phone the pixels are finer and the tail shorter. They stay behind everything, and away from lessons, questions and quick checks, where nothing should move behind someone who is thinking. Settings can switch them off. Never make them thicker, brighter or more frequent.
+- Things that only slide or fade are handed to the graphics chip (`element.animate`, or a CSS transition of `transform` and `opacity`), all at once if there are many. A storm of forty then costs the page about as much as one meteor. Redrawing a canvas every frame is for what has to react, like the stars under the pointer.
 - The flight between two concepts is the one long movement in the app: 0.9 to 1.5 seconds along the real prerequisite links, never past 3.2 seconds, with Skip and Escape. It never delays a page; the page loads underneath. A new activity on the same concept, or a move with no route, gets only a small named note.
 - Sound is off until the student turns it on. Four quiet cues, none of them needed to understand anything.
 - Every movement respects reduced motion (the device setting and the in-app switch). Only progress that carries meaning, such as the hold-to-confirm fill, keeps its timing.

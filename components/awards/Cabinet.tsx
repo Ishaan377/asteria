@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CalendarClock, ClipboardCheck, Hammer, Megaphone, Search, type LucideIcon } from "lucide-react";
 import type { HomeSubject } from "@/components/dashboard/HomeView";
+import { Lamp } from "@/components/ui/Lamp";
 import { medalFor, nextMedal, TIER_NAME, trophyFor } from "@/lib/medals";
 import { MILESTONES, type MilestoneId } from "@/lib/milestones";
 import { Medal } from "./Medal";
@@ -21,6 +22,7 @@ export function Cabinet({ subjects, won, base }: { subjects: HomeSubject[]; won:
   return (
     <div className="mx-auto max-w-[1360px] px-4 pb-12 pt-4 sm:px-6 lg:px-8 lg:pt-6">
       <section aria-labelledby="medals-h" className="on-night cabinet overflow-hidden rounded-[26px]">
+        <Lamp />
         <div className="grid lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)]">
           <div className="grid content-center justify-items-center px-6 pb-9 pt-10 text-center max-lg:order-2 max-lg:border-t max-lg:border-white/10 sm:px-8">
             <Trophy level={trophy.level} size={196} night />

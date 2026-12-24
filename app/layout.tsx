@@ -10,6 +10,7 @@ import "./globals.css";
 import { LangProvider } from "@/components/providers/LangProvider";
 import { LoadingScreen } from "@/components/shell/LoadingScreen";
 import { TravelProvider } from "@/components/travel/TravelProvider";
+import { PUT_BACK } from "@/lib/prefs";
 
 const TITLE = "Asteria: find the gap behind the gap";
 const DESCRIPTION = "Drop in your notes. Asteria maps what depends on what, then finds the one idea underneath the topic you're stuck on.";
@@ -27,8 +28,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#0d1130" };
 
-// Runs before paint: skip the intro if already seen this tab session, and apply saved reading prefs.
-const prePaint = `try{var d=document.documentElement;if(sessionStorage.getItem('asteria.seenIntro'))d.dataset.intro='seen';var p=JSON.parse(localStorage.getItem('asteria.prefs')||'{}');if(p.font)d.dataset.font=p.font;if(p.motion)d.dataset.motion=p.motion;if(p.scale)d.style.setProperty('--text-scale',p.scale);}catch(e){}`;
+// Runs before paint: skip the intro if already seen this tab session, and put back what was chosen in Settings.
+const prePaint = `try{var d=document.documentElement;if(sessionStorage.getItem('asteria.seenIntro'))d.dataset.intro='seen';${PUT_BACK}}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

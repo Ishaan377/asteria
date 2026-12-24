@@ -32,7 +32,8 @@ Asteria was called Backtrack until 22 December 2026, and it existed before the h
 | AI text tidied before anyone sees it: x^2 set as x², mix-ups written to the student, worked examples split into steps, one planted mistake per round | `lib/ai/wording.ts`, `lib/maths.ts`, `lib/ai/prompts` |
 | A local mode that switches off every hosted service, and one that runs the whole app with a real Postgres and accounts on one computer | `scripts/dev-sandbox.mjs`, `scripts/dev-local.mjs`, `scripts/local` |
 | Aster, the classmate you teach: a character in 3D and 2D, modelled and animated in code, who reacts to each explanation. Both versions follow one movement engine, and each device gets the one it can run | `components/classmate`, `lib/mood.ts` |
-| A sidebar of drifting stars, where the open tab is the stars under it, lit | `components/shell/StarRows.tsx`, `components/shell/stars.ts` |
+| A sidebar of drifting stars, where the open tab is the stars under it, lit, and the same in finer stars along the bottom of a phone. Now and then a pixel meteor crosses the plain paper behind a page | `components/shell/StarRows.tsx`, `components/shell/Meteors.tsx` |
+| Settings that show what they do: Aster in 2D or 3D, meteors on or off, with a live picture of each | `components/settings/LookPanel.tsx`, `lib/prefs.ts` |
 | Table permissions as a migration, so a new Supabase project works, and a health page | `supabase/migrations/0003_grants.sql`, `app/api/health` |
 
 ## What has and hasn't been shown

@@ -6,6 +6,7 @@ import { useLayoutEffect, useRef } from "react";
 import { Ellipsis, X, type LucideIcon } from "lucide-react";
 import { LogoMark, Wordmark } from "@/components/brand/Logo";
 import { useLang } from "@/components/providers/LangProvider";
+import { Meteors } from "./Meteors";
 import { StarRows } from "./StarRows";
 import { TabLink, TabsProvider } from "./tabs";
 
@@ -15,6 +16,8 @@ export type Account = { href: string; name: string; line: string };
 const here = (path: string, i: NavItem) => (i.exact ? path === i.href : path === i.href || path.startsWith(`${i.href}/`));
 /** In the middle of a lesson or a question, the menu steps back to icons. */
 const FOCUS = /\/(rootcause|lesson|teachback|flaw)$/;
+/** Nothing moves behind someone who is reading a lesson or answering. */
+const THINKING = /\/(rootcause|lesson|teachback|flaw|review)$/;
 
 /**
  * The one frame around every working screen, signed in or trying the sample: a sidebar on a laptop, a dock and a
@@ -34,6 +37,9 @@ export function Frame({ home, main, more, action, account, extra, children }: {
   // Signed in, Home is a dashboard: a page of its own under the others. In the sample it is one more view of the same course.
   const tabs = { hrefs: [...main, ...more, account, ...(action && inside ? [action] : [])].map((i) => i.href), dashboard: home === start ? start : null };
   const Logo = home === start ? TabLink : Link, Action = inside ? TabLink : Link;
+  // The phone keeps four within reach of a thumb and the rest in a sheet. "More" is lit when the open page is one of those.
+  const dock = main.slice(0, 4), tucked = [...main.slice(4), ...(action ? [action] : []), ...more], inSheet = path === account.href || tucked.some((i) => here(path, i));
+  const thumb = "flex min-h-13 flex-auto flex-col items-center justify-center gap-0.5 rounded-xl px-0.5 text-xs font-semibold text-[#b9c0ee] [&[aria-current]]:text-white";
   const homeName = home === start ? "Asteria home" : t("Asteria, back to the front page", "Asteria, पहले पेज पर वापस");
 
   return (
@@ -42,7 +48,7 @@ export function Frame({ home, main, more, action, account, extra, children }: {
       <aside className="on-night side sticky top-0 isolate hidden h-svh flex-col gap-6 overflow-y-auto px-4 py-5 lg:flex [--logo-root:#63e6be]" aria-label={t("Sidebar", "साइडबार")}>
         <StarRows />
         <Logo href={home} className={`inline-flex min-h-11 items-center ${slim ? "justify-center" : "px-2"}`} aria-label={homeName}>{slim ? <LogoMark size={32} /> : <Wordmark />}</Logo>
-        <Glide path={path}>
+        <Glide path={path} className="grid gap-1">
           {main.map((i) => (
             <TabLink key={i.href} href={i.href} aria-current={here(path, i) ? "page" : undefined} title={slim ? i.label : undefined} className={`${row} ${slim ? "justify-center px-0" : ""} text-[#b9c0ee] hover:text-white aria-[current=page]:text-white`}>
               <i.icon size={20} strokeWidth={1.9} className="shrink-0" aria-hidden /> <span className={word}>{i.label}</span>
@@ -81,31 +87,37 @@ export function Frame({ home, main, more, action, account, extra, children }: {
         </div>
       </header>
 
+      {!THINKING.test(path) && <Meteors />}
       <main id="main" className="min-w-0 pb-28 lg:pb-10">{children}</main>
 
-      <nav aria-label={t("Main", "मुख्य")} className={`fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom))] z-30 flex justify-around rounded-2xl bg-card p-1.5 shadow-[0_12px_30px_-8px_#0d113059] ring-1 ring-line lg:hidden ${slim ? "hidden" : ""}`}>
-        {main.slice(0, 4).map((i) => (
-          <TabLink key={i.href} href={i.href} aria-current={here(path, i) ? "page" : undefined} className="flex min-h-13 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl text-xs font-semibold text-ink-2 aria-[current=page]:bg-indigo/10 aria-[current=page]:text-indigo">
-            <i.icon size={20} strokeWidth={1.9} aria-hidden /> {i.label.split(" ")[0]}
-          </TabLink>
-        ))}
-        <button onClick={() => sheet.current?.showModal()} className="flex min-h-13 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl text-xs font-semibold text-ink-2"><Ellipsis size={20} aria-hidden /> {t("More", "और")}</button>
-      </nav>
+      {/* The phone's sidebar: the same night, the same stars, lying down. */}
+      <div className={`dock on-night side fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom))] z-30 isolate overflow-hidden rounded-2xl lg:hidden ${slim ? "hidden" : ""}`}>
+        <StarRows fine />
+        <Glide path={path} className="flex p-1.5">
+          {dock.map((i) => (
+            <TabLink key={i.href} href={i.href} aria-current={here(path, i) ? "page" : undefined} className={thumb}>
+              <i.icon size={20} strokeWidth={1.9} aria-hidden /> <span>{i.label.split(" ")[0]}</span>
+            </TabLink>
+          ))}
+          <button onClick={() => sheet.current?.showModal()} aria-current={inSheet ? "true" : undefined} aria-haspopup="dialog" className={thumb}><Ellipsis size={20} aria-hidden /> <span>{t("More", "और")}</span></button>
+        </Glide>
+      </div>
 
-      <dialog ref={sheet} className="sheet sheet-foot" aria-label={t("More", "और")} onClick={(e) => (e.target === e.currentTarget || (e.target as HTMLElement).closest("a")) && sheet.current?.close()}>
-        <div className="p-4">
+      <dialog ref={sheet} className="sheet sheet-foot on-night side text-white" aria-label={t("More", "और")} onClick={(e) => (e.target === e.currentTarget || (e.target as HTMLElement).closest("a")) && sheet.current?.close()}>
+        <div className="relative isolate overflow-hidden p-4">
+          <StarRows fine />
           <div className="mb-2 flex items-center justify-between gap-3">
-            <TabLink href={account.href} className="flex min-h-13 min-w-0 items-center gap-3 rounded-xl px-2">
-              <span className="grid size-10 shrink-0 place-items-center rounded-full bg-dusk font-display font-bold text-white" aria-hidden>{initial}</span>
-              <span className="min-w-0"><span className="block truncate font-semibold">{account.name}</span><span className="block truncate text-sm text-muted">{account.line}</span></span>
+            <TabLink href={account.href} aria-current={path === account.href ? "page" : undefined} className="flex min-h-13 min-w-0 flex-1 items-center gap-3 rounded-xl px-2">
+              <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#c3c8ff] font-display font-bold text-night" aria-hidden>{initial}</span>
+              <span className="min-w-0"><span className="block truncate font-semibold">{account.name}</span><span className="block truncate text-sm text-[#b9c0ee]">{account.line}</span></span>
             </TabLink>
             <button className="tool-icon shrink-0" onClick={() => sheet.current?.close()} aria-label={t("Close", "बंद करें")}><X size={20} aria-hidden /></button>
           </div>
-          <div className="grid gap-0.5 border-t border-line pt-2">
-            {[...main.slice(4), ...(action ? [action] : []), ...more].map((i) => (
-              <SheetLink key={i.href} item={i} inside={i.href.startsWith(start)} />
+          <div className="grid gap-0.5 border-t border-white/12 pt-2">
+            {tucked.map((i) => (
+              <SheetLink key={i.href} item={i} inside={i.href.startsWith(start)} open={here(path, i)} />
             ))}
-            {extra && <div className="mt-2 px-3 [&_button]:bg-paper-2 [&_button]:text-ink">{extra}</div>}
+            {extra && <div className="mt-2 px-3">{extra}</div>}
           </div>
         </div>
       </dialog>
@@ -114,23 +126,43 @@ export function Frame({ home, main, more, action, account, extra, children }: {
   );
 }
 
-function SheetLink({ item: i, inside }: { item: NavItem; inside: boolean }) {
+function SheetLink({ item: i, inside, open }: { item: NavItem; inside: boolean; open: boolean }) {
   const To = inside ? TabLink : Link;
-  return <To href={i.href} className="flex min-h-12 items-center gap-3 rounded-xl px-3 font-semibold hover:bg-paper-2"><i.icon size={20} strokeWidth={1.9} aria-hidden /> {i.label}</To>;
+  return <To href={i.href} aria-current={open ? "page" : undefined} className="flex min-h-12 items-center gap-3 rounded-xl px-3 font-semibold text-[#b9c0ee] aria-[current=page]:text-white"><i.icon size={20} strokeWidth={1.9} aria-hidden /> {i.label}</To>;
 }
 
-/** The main links, with one highlight that slides to wherever the student goes. It is only a place: StarRows lights the stars there. */
-function Glide({ path, children }: { path: string; children: React.ReactNode }) {
-  const nav = useRef<HTMLElement>(null);
+/** The main links, with one highlight that slides to wherever the student goes, down the sidebar or along the dock. It is only a place: StarRows lights the stars there. */
+function Glide({ path, className, children }: { path: string; className: string; children: React.ReactNode }) {
+  const nav = useRef<HTMLElement>(null), back = useRef(0);
   const { t } = useLang();
-  useLayoutEffect(() => {
-    const n = nav.current, on = n?.querySelector<HTMLElement>("[aria-current=page]");
+  const slideTo = (on: HTMLElement | null) => {
+    const n = nav.current;
     if (!n) return;
     n.toggleAttribute("data-on", Boolean(on));
-    if (on) n.style.setProperty("--y", `${on.offsetTop}px`);
+    if (on) for (const [k, v] of [["--x", on.offsetLeft], ["--y", on.offsetTop], ["--w", on.offsetWidth], ["--h", on.offsetHeight]] as const) n.style.setProperty(k, `${v}px`);
+  };
+  useLayoutEffect(() => {
+    const n = nav.current!, place = () => slideTo(n.querySelector<HTMLElement>("[aria-current]"));
+    window.clearTimeout(back.current);
+    place();
     // Placed first, then allowed to move: it never slides in from nowhere on load.
     const id = requestAnimationFrame(() => n.setAttribute("data-ready", ""));
-    return () => cancelAnimationFrame(id);
+    // A turned phone or a larger text size moves the links under it.
+    const watch = new ResizeObserver(place);
+    watch.observe(n);
+    return () => {
+      cancelAnimationFrame(id);
+      watch.disconnect();
+    };
   }, [path]);
-  return <nav ref={nav} aria-label={t("Main", "मुख्य")} className="glide relative grid gap-1">{children}</nav>;
+  /** The slide starts with the tap, not when the page is ready: drawing a new page is what would make it stutter. */
+  const tapped = (e: React.MouseEvent) => {
+    const a = (e.target as HTMLElement).closest<HTMLElement>("a");
+    if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    slideTo(a);
+    window.clearTimeout(back.current);
+    // If the page never came, it goes back to where they still are.
+    back.current = window.setTimeout(() => slideTo(nav.current?.querySelector<HTMLElement>("[aria-current]") ?? null), 4000);
+  };
+  return <nav ref={nav} aria-label={t("Main", "मुख्य")} onClick={tapped} className={`glide relative ${className}`}>{children}</nav>;
 }

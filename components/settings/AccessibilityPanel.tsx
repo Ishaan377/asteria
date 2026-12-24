@@ -1,82 +1,45 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useSyncExternalStore } from "react";
 import { Accessibility } from "lucide-react";
+import { Segmented } from "@/components/ui/Segmented";
+import { choose } from "@/lib/prefs";
 import { setSound, soundOn, watchSound } from "@/lib/sound";
+import { SwitchRow } from "./SwitchRow";
+import { usePrefs } from "./usePrefs";
 
-type Prefs = { font?: "dyslexia"; motion?: "reduce"; scale?: string };
-const KEY = "asteria.prefs";
-const SIZES = [
-  { v: "1", label: "Standard" },
-  { v: "1.12", label: "Large" },
-  { v: "1.25", label: "Larger" },
-];
-
-/** Applies a preference immediately and remembers it (the root layout re-applies it before first paint). */
-function apply(p: Prefs) {
-  const d = document.documentElement;
-  if (p.font) d.dataset.font = p.font;
-  else delete d.dataset.font;
-  if (p.motion) d.dataset.motion = p.motion;
-  else delete d.dataset.motion;
-  if (p.scale && p.scale !== "1") d.style.setProperty("--text-scale", p.scale);
-  else d.style.removeProperty("--text-scale");
-  localStorage.setItem(KEY, JSON.stringify(p));
-}
-
-const noop = () => () => {};
-const stored = () => localStorage.getItem(KEY) ?? "{}";
+/** The letters look further apart than the sizes are, so the three are easy to tell from each other. */
+const SIZES = [{ v: "1", name: "Standard", em: 1 }, { v: "1.12", name: "Large", em: 1.25 }, { v: "1.25", name: "Larger", em: 1.55 }];
 
 export function AccessibilityPanel() {
-  const initial = useSyncExternalStore(noop, stored, () => "{}");
-  const [prefs, setPrefs] = useState<Prefs | null>(null);
-  const p: Prefs = prefs ?? JSON.parse(initial);
-  const sound = useSyncExternalStore(watchSound, soundOn, () => false);
-  const set = (next: Prefs) => {
-    setPrefs(next);
-    apply(next);
-  };
-
+  const p = usePrefs(), sound = useSyncExternalStore(watchSound, soundOn, () => false);
   return (
-    <section className="card p-6 grid gap-5" aria-labelledby="a11y-h">
-      <h2 id="a11y-h" className="text-xl font-bold flex items-center gap-2"><Accessibility size={20} aria-hidden /> Reading and motion</h2>
-
-      <fieldset className="grid gap-2">
-        <legend className="font-semibold mb-1">Text size</legend>
-        <div className="flex flex-wrap gap-2">
-          {SIZES.map((s) => (
-            <label key={s.v} className={`btn btn-sm ${(p.scale ?? "1") === s.v ? "btn-primary" : "btn-soft"}`}>
-              <input type="radio" name="scale" className="sr-only" checked={(p.scale ?? "1") === s.v} onChange={() => set({ ...p, scale: s.v })} />
-              <span style={{ fontSize: `${Number(s.v)}em` }}>{s.label}</span>
-            </label>
-          ))}
+    <section className="card px-6 pb-2 pt-6" aria-labelledby="a11y-h">
+      <h2 id="a11y-h" className="flex items-center gap-2 text-xl font-bold"><Accessibility size={20} className="shrink-0" aria-hidden /> Reading and motion</h2>
+      <div className="mt-2 divide-y divide-line">
+        <div className="flex items-center justify-between gap-4 py-4">
+          <p className="font-semibold">Text size</p>
+          <Segmented
+            label="Text size"
+            options={SIZES.map(({ v, name, em }) => ({ value: v, label: <><span aria-hidden style={{ fontSize: `${em}em` }}>Aa</span><span className="sr-only">{name}</span></> }))}
+            value={p.scale ?? "1"}
+            onChange={(scale) => choose({ scale })}
+            className="pick"
+            itemClass="pick-item"
+            activeClass="pick-on"
+            indicatorClass="pick-ind"
+          />
         </div>
-      </fieldset>
-
-      <label className="flex items-start gap-3 cursor-pointer">
-        <input type="checkbox" role="switch" className="switch mt-0.5" checked={p.font === "dyslexia"} onChange={(e) => { e.currentTarget.dataset.touched = ""; set({ ...p, font: e.target.checked ? "dyslexia" : undefined }); }} />
-        <span>
-          <span className="font-semibold block">Easier-to-read font</span>
-          <span className="text-sm text-muted">Atkinson Hyperlegible, with wider letter and word spacing. Helps many readers with dyslexia.</span>
-        </span>
-      </label>
-
-      <label className="flex items-start gap-3 cursor-pointer">
-        <input type="checkbox" role="switch" className="switch mt-0.5" checked={p.motion === "reduce"} onChange={(e) => { e.currentTarget.dataset.touched = ""; set({ ...p, motion: e.target.checked ? "reduce" : undefined }); }} />
-        <span>
-          <span className="font-semibold block">Reduce motion</span>
-          <span className="text-sm text-muted">Stops animations, opens the full map as a list, and goes straight to the next screen instead of flying there. Your device setting is respected automatically too.</span>
-        </span>
-      </label>
-
-      <label className="flex items-start gap-3 cursor-pointer">
-        <input type="checkbox" role="switch" className="switch mt-0.5" checked={sound} onChange={(e) => { e.currentTarget.dataset.touched = ""; setSound(e.target.checked); }} />
-        <span>
-          <span className="font-semibold block">Map sounds</span>
-          <span className="text-sm text-muted">Quiet cues when you open a star and travel between concepts. Off unless you turn it on.</span>
-        </span>
-      </label>
-      <p className="text-sm text-muted">Saved on this device.</p>
+        <SwitchRow name="Easier-to-read font" on={p.font === "dyslexia"} set={(on) => choose({ font: on ? "dyslexia" : undefined })}>
+          Atkinson Hyperlegible, with wider letter and word spacing. Helps many readers with dyslexia.
+        </SwitchRow>
+        <SwitchRow name="Reduce motion" on={p.motion === "reduce"} set={(on) => choose({ motion: on ? "reduce" : undefined })}>
+          Stops animations, opens the full map as a list, and goes straight to the next screen instead of flying there. Your device setting is respected automatically too.
+        </SwitchRow>
+        <SwitchRow name="Map sounds" on={sound} set={setSound}>
+          Quiet cues when you open a star and travel between concepts. Off unless you turn it on.
+        </SwitchRow>
+      </div>
     </section>
   );
 }

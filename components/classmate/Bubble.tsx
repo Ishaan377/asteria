@@ -25,9 +25,9 @@ function pieces(text: string, maths: boolean, topic?: string): { say: React.Reac
 
 /**
  * What the classmate is saying. Pops from its tail, then the words arrive one by one. Three dots while he works something
- * out. The tail points down at him where the bubble sits over his head, and left at him from the width named by `beside`.
+ * out. The tail points down at him where the bubble sits over his head, and left at him from the width named by `beside`, or at any width.
  */
-export function Bubble({ text, thinking = false, beside = "sm", maths = looksMath(text), topic, className = "" }: { text: string; thinking?: boolean; beside?: "sm" | "lg"; maths?: boolean; topic?: string; className?: string }) {
+export function Bubble({ text, thinking = false, beside = "sm", maths = looksMath(text), topic, className = "" }: { text: string; thinking?: boolean; beside?: "any" | "sm" | "lg"; maths?: boolean; topic?: string; className?: string }) {
   return (
     <div key={thinking ? "…" : text} className={`says says-${beside} relative w-fit rounded-[22px] bg-card px-5 py-3.5 text-ink ${className}`}>
       {thinking ? (
