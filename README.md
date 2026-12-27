@@ -79,7 +79,7 @@ When a question is about a line or a fraction, Asteria draws it from the questio
 
 ### The AI gets marked too
 
-AI sometimes writes a wrong answer key, and a study app that marks a right answer wrong is worse than none. So a second AI solves every question before a student sees it, without being told the answer. If the two disagree, a third decides, and a question that loses is written again.
+AI sometimes writes a wrong answer key, and a study app that marks a right answer wrong is worse than none. So a second AI solves the questions first, without being told the answer. If the two disagree, a third decides, and a question that loses is written again. A question that passed says “Answer double-checked”. In a crowded minute one can go out unchecked, and then it doesn't carry that mark.
 
 [![295 AI-written questions, 27 bad answer keys, 24 thrown out, 3 missed, 0 good ones lost.](docs/gallery/the-ai-gets-marked-too.jpg)](docs/gallery/the-ai-gets-marked-too.jpg)
 
@@ -144,7 +144,7 @@ Restart `npm run dev`, open [localhost:3000/login](http://localhost:3000/login),
 
 ## How it works
 
-[![In the browser: the PDF reader, the diagnosis engine and the map. On the server: checks on every AI reply, a memory of what was asked, and Supabase. The AIs: Google Gemini and four models on Adaption. Below, how every AI-written question is solved by another AI before it is shown.](docs/gallery/how-it-works.jpg)](docs/gallery/how-it-works.jpg)
+[![In the browser: the PDF reader, the diagnosis engine and the map. On the server: checks on every AI reply, a memory of what was asked, and Supabase. The AIs: Google Gemini and four models on Adaption. Below, how a question is solved by another AI and earns its “Answer double-checked” mark.](docs/gallery/how-it-works.jpg)](docs/gallery/how-it-works.jpg)
 
 Asteria uses Next.js 16 App Router, React 19, TypeScript and Tailwind CSS 4. Vercel hosts the app. Supabase provides authentication and Postgres.
 
