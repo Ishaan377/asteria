@@ -32,6 +32,7 @@ There's also Mistake X-ray (a photo of wrong working, traced to the first step t
 
 - **[Take the guided tour](https://asteria-study.vercel.app/try?guide=on).** Three minutes, no account. Aster tells you what to press and why, and "Do it for me" presses it for you. The tour uses questions we wrote ourselves, with no AI, so it always works.
 - [With your own notes and the real AI](https://asteria-study.vercel.app/login): start as a guest. No email needed.
+- [Notes for the judges](https://github.com/Ishaan377/asteria/blob/main/docs/Asteria.pdf), a 12-page PDF: how it's built, the interface and its animations, the medals, and the small details.
 
 ## How it's built, and what the AI does
 

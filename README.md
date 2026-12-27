@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  Made for <strong>ForgeHacks December 2026</strong>, AI + Education. <a href="docs/DECEMBER-2026.md">What was built during the event</a>.
+  Made for <strong>ForgeHacks December 2026</strong>, AI + Education. <a href="docs/DECEMBER-2026.md">What was built during the event</a>. <a href="docs/Asteria.pdf">Notes for the judges (PDF)</a>.
 </p>
 
 ## Two students, one slope problem
