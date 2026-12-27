@@ -20,8 +20,8 @@ export function NextStepBar({ mapId, step, nodeName, target, note }: { mapId: st
         {note && <p className="text-sm text-muted mt-0.5">{note}</p>}
       </div>
       {step.feature === "review-scheduled"
-        ? <Link href={href} className="btn btn-primary">{go}</Link>
-        : <TravelLink href={href} to={step.nodeId} why={STEP_LABEL[step.feature]} className="btn btn-primary">{go}</TravelLink>}
+        ? <Link href={href} data-guide="go" className="btn btn-primary">{go}</Link>
+        : <TravelLink href={href} to={step.nodeId} why={STEP_LABEL[step.feature]} data-guide="go" className="btn btn-primary">{go}</TravelLink>}
     </div>
   );
 }

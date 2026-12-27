@@ -107,7 +107,7 @@ export function LessonView({ mapId, nodeId, nodeName, target, load = fetchLesson
       </section>
       </div>
 
-      {phase === "read" && <button className="btn btn-primary justify-self-start" onClick={() => setPhase("check")}>I&apos;m ready: check me</button>}
+      {phase === "read" && <button data-guide="ready" className="btn btn-primary justify-self-start" onClick={() => setPhase("check")}>I&apos;m ready: check me</button>}
       {phase === "check" && lesson.check[results.length] && (
         <div className="w-full max-w-3xl justify-self-center"><QuestionCard key={results.length} label={`Quick check ${results.length + 1} of ${lesson.check.length}`} question={lesson.check[results.length]} onDone={onCheck} /></div>
       )}

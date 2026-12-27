@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://asteria-study.vercel.app">Open Asteria</a></strong> or go straight to <strong><a href="https://asteria-study.vercel.app/try">the five-minute sample</a></strong>. The sample needs no account and uses no AI.
+  <strong><a href="https://asteria-study.vercel.app">Open Asteria</a></strong> or take <strong><a href="https://asteria-study.vercel.app/try?guide=on">the 3-minute guided tour</a></strong>. It needs no account, and Aster tells you what to press.
 </p>
 
 <p align="center">
@@ -15,6 +15,8 @@
 </p>
 
 ## Two students, one slope problem
+
+When a topic won't go in, we think we didn't study it enough. Usually, that's not it. Something underneath it is weak, and nobody noticed. Asteria starts with the topic you're stuck on, asks one question, and goes one step down each time you get it wrong, until it finds where the trouble starts.
 
 What's the slope of the line through `(1, 2)` and `(9, 8)`? The line rises 6 units over a run of 8, so the answer is `6/8 = 3/4`.
 
@@ -164,16 +166,16 @@ A PDF is read in the browser: only its text is saved, and the file is never uplo
 
 | Command | Purpose |
 | --- | --- |
-| `npm test` | Run the Vitest suite (659 tests) |
+| `npm test` | Run the Vitest suite (662 tests) |
 | `npm run lint` | Run ESLint |
 | `npm run build` | Create a production build |
 | `npm start` | Serve the production build locally |
 | `npm run dev:local` | Run the app with accounts and a database, all on this computer |
 | `npm run eval:teachback` | Score Teach-Back questions on held-out cases ([details](experiments/teachback/README.md)) |
 
-## What we don't know yet
+## Who has used it, and what we don't know yet
 
-No student has been measured, so nothing here claims that Asteria helps people learn. That's what the classroom pilot is for: a quiz before, a quiz after, and results that show everyone, including the students it didn't help. We've tested phone-sized screens, but very few real phones.
+Three friends of ours, all third-year engineering students, spent days revising with Asteria before their semester-end exams, and told us it helped. That's what three people say, not a measurement. The classroom pilot is there to get one: a quiz before, a quiz after, and results that show everyone, including the students it didn't help. We've tested phone-sized screens, but few real phones.
 
 ## Where it came from
 

@@ -205,7 +205,7 @@ export function TeachBack({ mapId, nodeId, nodeName, target, concepts = [], call
   return (
     <div className="grid items-start gap-x-8 gap-y-4 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
       <SaveNotice retry={retry} />
-      <div className="card grid min-h-56 content-start gap-3 p-5" aria-live="polite">
+      <div data-aster className="card grid min-h-56 content-start gap-3 p-5" aria-live="polite">
         {before.map((t, i) =>
           t.role === "student" ? (
             <p key={i} className="justify-self-end max-w-[85%] rounded-2xl rounded-tr-sm bg-indigo text-white px-4 py-3 whitespace-pre-wrap">{t.text}</p>
@@ -226,7 +226,7 @@ export function TeachBack({ mapId, nodeId, nodeName, target, concepts = [], call
       <div className="grid gap-4 lg:sticky lg:top-6">
       {error && <p role="alert" className="rounded-xl bg-m-gap/10 text-bad px-4 py-3 font-semibold">{error}</p>}
       {error && persist && <StudyBackup mapId={mapId} nodeId={nodeId} mode="teachback" />}
-      <form onSubmit={send} className="grid gap-2">
+      <form onSubmit={send} data-said={turns.filter((t) => t.role === "student").length} className="grid gap-2">
         <div className="flex items-end justify-between gap-2">
           <div className="grid gap-2 max-lg:pb-1">
             <label htmlFor="tb-input" className="font-semibold">Your explanation</label>
@@ -251,8 +251,8 @@ export function TeachBack({ mapId, nodeId, nodeName, target, concepts = [], call
               {speech.listening ? "Stop" : "Speak"}
             </button>
           )}
-          <button className="btn btn-primary" disabled={!!busy || !value.trim()}><Send size={18} aria-hidden /> Send</button>
-          {canFinish(turns) && <button type="button" className="btn btn-ghost ml-auto" disabled={!!busy} onClick={() => finish(turns)}>Finish and get feedback</button>}
+          <button data-guide="send" className="btn btn-primary" disabled={!!busy || !value.trim()}><Send size={18} aria-hidden /> Send</button>
+          {canFinish(turns) && <button type="button" data-guide="finish" className="btn btn-ghost ml-auto" disabled={!!busy} onClick={() => finish(turns)}>Finish and get feedback</button>}
         </div>
       </form>
       </div>

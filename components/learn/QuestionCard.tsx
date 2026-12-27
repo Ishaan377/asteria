@@ -51,7 +51,7 @@ export function QuestionCard({
   }
 
   return (
-    <form onSubmit={submit} className="card panel-enter p-5 sm:p-7 grid gap-5">
+    <form onSubmit={submit} data-ask={question.prompt} className="card panel-enter p-5 sm:p-7 grid gap-5">
       {(label || question.checked) && (
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm font-semibold text-muted">
           {label && <p>{label}</p>}
@@ -64,7 +64,7 @@ export function QuestionCard({
           const state = submitted ? (o.correct ? "right" : i === pick ? "wrong" : "idle") : pick === i ? "picked" : "idle";
           return (
             <label
-              key={i}
+              key={i} data-guide="option" data-text={o.text}
               className={`flex items-center gap-3 min-h-13 rounded-2xl border-2 px-4 py-2.5 cursor-pointer transition-colors has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-indigo ${
                 state === "right" ? "border-m-green bg-m-green/15" : state === "wrong" ? "border-m-gap bg-m-gap/10" : state === "picked" ? "border-indigo bg-indigo/10" : "border-line bg-paper hover:border-ink/50"
               }`}
@@ -86,7 +86,7 @@ export function QuestionCard({
           <legend className="font-semibold mb-1.5">How sure are you?</legend>
           <div className="grid grid-cols-3 gap-2">
             {CONF.map((c) => (
-              <label key={c.id} className="cursor-pointer">
+              <label key={c.id} data-guide={c.id} className="cursor-pointer">
                 <input type="radio" name={`${id}-conf`} value={c.id} aria-label={`${c.label}: ${c.hint}`} className="peer sr-only" checked={conf === c.id} onChange={() => setConf(c.id)} />
                 <span className="grid min-h-13 place-items-center rounded-2xl border-2 border-line bg-paper px-2 py-1.5 text-center peer-checked:border-indigo peer-checked:bg-indigo peer-checked:text-white peer-focus-visible:outline-3 peer-focus-visible:outline-indigo">
                   <span className="font-bold">{c.label}</span>
@@ -110,11 +110,11 @@ export function QuestionCard({
       )}
 
       {submitted ? (
-        <button type="button" className="btn btn-primary" autoFocus onClick={() => chosen && conf && onDone({ correct: chosen.correct, confidence: conf, chosen })}>
+        <button type="button" data-guide="continue" className="btn btn-primary" autoFocus onClick={() => chosen && conf && onDone({ correct: chosen.correct, confidence: conf, chosen })}>
           Continue
         </button>
       ) : (
-        <button className="btn btn-primary" disabled={pick === null || !conf}>
+        <button data-guide="check" className="btn btn-primary" disabled={pick === null || !conf}>
           {pick === null ? "Pick an answer" : !conf ? "Say how sure you are" : "Check my answer"}
         </button>
       )}

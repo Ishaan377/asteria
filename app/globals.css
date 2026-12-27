@@ -793,3 +793,23 @@ form:focus-within .peek > * { translate: 0 0; }
     to { opacity: 0; transform: translate(-78%, 54%) rotate(-12deg); }
   }
 }
+
+/* The guided run: a ring round the next thing to press, and a card that says why. Neither gets in the way of a click. */
+.guide-ring { position: fixed; z-index: 70; left: 0; top: 0; border-radius: 20px; pointer-events: none; box-shadow: 0 0 0 4px var(--indigo), 0 0 0 200vmax rgb(16 21 60 / .2); transition: transform .42s var(--swift), width .42s var(--swift), height .42s var(--swift), opacity .2s; }
+.guide-ring[data-dim="false"] { box-shadow: 0 0 0 4px var(--indigo); }
+.guide-ring::after { content: ""; position: absolute; inset: -4px; border-radius: 24px; border: 4px solid var(--indigo); animation: guide-call 1.7s ease-out infinite; }
+.guide-card { position: fixed; z-index: 75; left: 0; top: 0; width: min(390px, calc(100vw - 24px)); padding: 16px 18px 18px; border-radius: 22px; background: var(--card); color: var(--ink); box-shadow: 0 0 0 1px rgb(16 21 60 / .08), 0 30px 70px -24px rgb(16 21 60 / .6); transition: transform .42s var(--swift), opacity .2s; }
+.guide-ring[data-off="true"], .guide-card[data-off="true"] { opacity: 0; pointer-events: none; }
+.guide-card::before { content: ""; position: absolute; width: 20px; height: 20px; background: var(--card); rotate: 45deg; border-radius: 4px; }
+.guide-card[data-side="none"]::before { display: none; }
+.guide-card[data-side="right"]::before { left: -8px; top: calc(var(--to) - 10px); }
+.guide-card[data-side="left"]::before { right: -8px; top: calc(var(--to) - 10px); }
+.guide-card[data-side="below"]::before { top: -8px; left: calc(var(--to) - 10px); }
+.guide-card[data-side="above"]::before { bottom: -8px; left: calc(var(--to) - 10px); }
+.guide-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--line); transition: background .3s; }
+.guide-dot[data-on="true"] { background: var(--indigo); }
+@media (max-height: 719px) { .guide-face { display: none; } }
+@keyframes guide-call { from { transform: scale(1); opacity: .9; } 70%, to { transform: scale(1.06, 1.22); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .guide-ring, .guide-card { transition: opacity .2s; } .guide-ring::after { animation: none; } }
+:root[data-motion="reduce"] :is(.guide-ring, .guide-card) { transition: opacity .2s; }
+:root[data-motion="reduce"] .guide-ring::after { animation: none; }

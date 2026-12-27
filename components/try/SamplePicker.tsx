@@ -11,6 +11,7 @@ import { nextStep, sampleStart } from "@/lib/demo/start";
 import { Legend } from "@/components/map/Legend";
 import { Map3D } from "@/components/map/Map3D";
 import { StarGlyph } from "@/components/map/StarGlyph";
+import { GuideInvite } from "./Guide";
 import { useSample } from "./SampleProvider";
 
 /** The way in: the sample map itself. Pick the star you're stuck on, or take the suggested one. */
@@ -34,6 +35,7 @@ export function SamplePicker() {
           ? <><strong className="text-ink">{counts.green} of {counts.total}</strong> concepts understood so far, from your own answers.</>
           : "This is a calculus course, drawn as what builds on what. Pick the topic that won't click, and a few questions will find what's missing under it."}
       </p>
+      {!started && <GuideInvite />}
       <section aria-label="Sample map" className="mt-5 overflow-clip rounded-[26px] bg-card ring-1 ring-line">
         <div className="bg-night">
           <Map3D
@@ -46,7 +48,7 @@ export function SamplePicker() {
             <p className="flex items-center gap-2 font-display text-xl font-bold">{(session.mastery[next.nodeId] ?? "untested") !== "untested" && <StarGlyph state={session.mastery[next.nodeId]} />}{next.title}</p>
             <p className="mt-0.5 text-sm text-muted">{next.note}</p>
           </div>
-          <Link href={next.href} className="btn btn-primary max-sm:w-full">{next.action} <ArrowRight size={18} aria-hidden /></Link>
+          <Link href={next.href} data-guide="start" className="btn btn-primary max-sm:w-full">{next.action} <ArrowRight size={18} aria-hidden /></Link>
         </div>
       </section>
       <p className="sr-only" role="status">{going ? `Opening ${demoGraph.nodes.find((n) => n.id === going)?.name}` : ""}</p>

@@ -44,7 +44,7 @@ export function Hero() {
             Asteria turns your notes into a map of what depends on what. When a topic won&apos;t click, it finds the idea you&apos;re missing underneath and walks you back up.
           </p>
           <div className="rise mt-8 flex flex-wrap gap-3" style={{ animationDelay: ".4s" }}>
-            <Magnetic href="/try">Try it on a real problem <ArrowRight size={18} aria-hidden /></Magnetic>
+            <Magnetic href="/try?guide=on">Take the 3-minute tour <ArrowRight size={18} aria-hidden /></Magnetic>
             <Link href="/login" className="btn btn-ghost">Use my own notes</Link>
           </div>
         </div>

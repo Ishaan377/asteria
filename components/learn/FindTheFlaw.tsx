@@ -111,6 +111,7 @@ export function FindTheFlaw({ mapId, nodeId, nodeName, target, targetName, opens
           return (
             <li key={s.id}>
               <button
+                data-guide="flaw-step" data-step={s.id}
                 disabled={Boolean(graded)}
                 aria-pressed={on}
                 onClick={() => setPicked((p) => (on ? p.filter((x) => x !== s.id) : [...p, s.id]))}
@@ -138,7 +139,7 @@ export function FindTheFlaw({ mapId, nodeId, nodeName, target, targetName, opens
           );
         })}
       {!graded && (
-        <li className="mt-2"><button className="btn btn-primary" disabled={busy || picked.length === 0} onClick={submit}>
+        <li className="mt-2"><button data-guide="flaw-check" className="btn btn-primary" disabled={busy || picked.length === 0} onClick={submit}>
           {busy ? "Checking…" : picked.length ? `Check my ${picked.length === 1 ? "pick" : "picks"}` : "Tap a step first"}
         </button></li>
       )}

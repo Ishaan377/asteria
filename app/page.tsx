@@ -89,7 +89,7 @@ export default function Home() {
               <p className="mt-5 text-lg text-[#c9cff5]">Drop in your own notes, for any subject. Two minutes later you know where to start.</p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Magnetic href="/login">Use my own notes <ArrowRight size={18} aria-hidden /></Magnetic>
-                <Link href="/try" className="btn btn-ghost">Try the sample first</Link>
+                <Link href="/try?guide=on" className="btn btn-ghost">Take the tour first</Link>
               </div>
             </div>
           </div>

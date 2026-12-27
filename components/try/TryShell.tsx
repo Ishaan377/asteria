@@ -3,6 +3,7 @@
 import { Award, ClipboardCheck, FilePlus2, House, Orbit, Settings } from "lucide-react";
 import { Frame } from "@/components/shell/Frame";
 import { SoundToggle } from "@/components/ui/SoundToggle";
+import { Guide } from "./Guide";
 import { useSample } from "./SampleProvider";
 import { StartOver } from "./StartOver";
 
@@ -33,6 +34,7 @@ export function TryShell({ children }: { children: React.ReactNode }) {
           <StartOver />
         </footer>
       </div>
+      <Guide />
     </Frame>
   );
 }

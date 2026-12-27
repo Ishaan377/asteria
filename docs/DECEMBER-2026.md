@@ -37,6 +37,7 @@ Asteria was called Backtrack until 22 December 2026, and it existed before the h
 | Aster's notebook: when an explanation gets through to him, he writes it down in the student's own words, on a pad whose pages flip over. It is kept with the medals | `lib/notebook.ts`, `components/awards/Notebook.tsx` |
 | Two more firsts, for coming full circle and for five taught concepts, and a new one lights up the first time it is seen | `lib/milestones.ts`, `components/awards/Firsts.tsx` |
 | A retest that asks something new. The server remembers which questions came up on a map and refuses a repeat, the same numbers in other words, or an answer the student just had. Lessons that talk about themselves instead of the concept are refused as well | `lib/rootcause/asked.ts`, `lib/ai/schemas.ts` |
+| A guided run through the sample, for anyone new. Aster rings the next thing to press, says why in a sentence, and can press it for you. It reads the page itself, so it still makes sense after a detour or a reload | `components/try/Guide.tsx`, `lib/demo/guide.ts` |
 | A test of 295 AI-written questions, with every answer and ruling recorded | `experiments/double-check/wild.mjs`, [docs/ADAPTION.md](ADAPTION.md) |
 | Settings that show what they do: Aster in 2D or 3D, meteors on or off, with a live picture of each | `components/settings/LookPanel.tsx`, `lib/prefs.ts` |
 | Table permissions as a migration, so a new Supabase project works, and a health page | `supabase/migrations/0003_grants.sql`, `app/api/health` |
@@ -48,6 +49,6 @@ Asteria was called Backtrack until 22 December 2026, and it existed before the h
 - Gemini's free tier was overloaded for part of that evening. Some answers took 10 to 20 seconds.
 - With live Adaption, on 23 and 24 December: the whole loop ran on a local copy with Google unreachable, on the same two sets of notes. Nine models were tried for three jobs, and [the results](ADAPTION.md) include what went wrong. No model has been trained.
 - On 27 December, three quick models wrote 295 questions. 27 had a wrong or ambiguous answer key; the checkers threw out 24 of them and none of the good ones.
-- No student has used it yet, so there is no evidence about learning.
+- Three friends of the team, all third-year engineering students, revised with it for days before their semester-end exams and said it helped. No scores were measured, so this is what they told us, not evidence about learning in general.
 
 AI tools used while building: Claude Code, for implementation, writing and testing. GPT-6.3 Astra, through Codex, built the landing page's checker section from a brief, worked out the answers for the 295-question test, and composed and reviewed the music of the demo video.

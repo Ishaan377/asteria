@@ -68,7 +68,7 @@ function PlayFraction({ n, d, by }: { n: number; d: number; by: number }) {
       </div>
       <div className="flex flex-wrap gap-2">
         {([["top", top, setTop], ["bottom", bottom, setBottom]] as const).map(([name, on, set]) => (
-          <button key={name} type="button" className={`btn btn-sm ${on ? "btn-on" : "btn-soft"}`} aria-pressed={on} onClick={() => set(!on)}>{on && <Check size={16} aria-hidden />} {name} ÷ {by}</button>
+          <button key={name} type="button" data-guide={name} className={`btn btn-sm ${on ? "btn-on" : "btn-soft"}`} aria-pressed={on} onClick={() => set(!on)}>{on && <Check size={16} aria-hidden />} {name} ÷ {by}</button>
         ))}
       </div>
       <p className={`min-h-12 text-sm ${!moved ? "text-ink-2" : same ? "font-semibold text-good" : "font-semibold text-bad"}`} aria-live="polite">{says}</p>
