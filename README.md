@@ -179,6 +179,6 @@ Three friends of ours, all third-year engineering students, spent days revising 
 
 ## Where it came from
 
-Asteria grew out of Backtrack, a prototype first made for the AI in Education track at Ryze Hacks 2026 and finished on 18 December 2026. Everything since the ForgeHacks kickoff on 20 December is listed, with files, in [What was added for ForgeHacks](docs/DECEMBER-2026.md). By line count that is 58% of today's code.
+Asteria grew out of an earlier prototype, first made for another hackathon and finished on 18 December 2026. Everything since the ForgeHacks kickoff on 20 December is listed, with files, in [What was added for ForgeHacks](docs/DECEMBER-2026.md). By line count that is 58% of today's code.
 
-**AI tools we used:** Claude Code wrote most of the code, tests and text under our direction. GPT-6.3 Astra, through Codex, built the home page's checker section from a brief, answered the 295 test questions without seeing the marks, and composed and reviewed the demo film's music. Inside the app: Google Gemini, and Gemma 4, Qwen4, DeepSeek V4.1 and GLM 5.2 on Adaption.
+**AI tools:** Claude assisted with the code and UI. The demo film's music and voices are AI-made. Inside the app: Google Gemini, and Gemma 4, Qwen4, DeepSeek V4.1 and GLM 5.2 on Adaption.

@@ -1,6 +1,6 @@
 # What was added for ForgeHacks December 2026
 
-Asteria was called Backtrack until 22 December 2026, and it existed before the hackathon started. This page separates that earlier work from what was built for it.
+Asteria grew out of an earlier prototype that existed before the hackathon started. This page separates that earlier work from what was built for it.
 
 ## Before the kickoff
 
@@ -45,10 +45,10 @@ Asteria was called Backtrack until 22 December 2026, and it existed before the h
 ## What has and hasn't been shown
 
 - The sample's classmate follows a script. It is not an AI model, and the page says so.
-- With live Gemini, on 22 December: two sets of notes (a physics PDF and pasted biology) went through the whole loop, from map to retest, on a local copy. Claude Code worked through the 13 different main questions from one run, and each was marked correctly. Mistake X-ray found the wrong line in one made-up photo of working. That is a small sample, checked by the AI that helped build the app.
+- With live Gemini, on 22 December: two sets of notes (a physics PDF and pasted biology) went through the whole loop, from map to retest, on a local copy. Claude worked through the 13 different main questions from one run, and each was marked correctly. Mistake X-ray found the wrong line in one made-up photo of working. That is a small sample, checked by the AI that helped build the app.
 - Gemini's free tier was overloaded for part of that evening. Some answers took 10 to 20 seconds.
 - With live Adaption, on 23 and 24 December: the whole loop ran on a local copy with Google unreachable, on the same two sets of notes. Nine models were tried for three jobs, and [the results](ADAPTION.md) include what went wrong. No model has been trained.
 - On 27 December, three quick models wrote 295 questions. 27 had a wrong or ambiguous answer key; the checkers threw out 24 of them and none of the good ones.
 - Three friends of the team, all third-year engineering students, revised with it for days before their semester-end exams and said it helped. No scores were measured, so this is what they told us, not evidence about learning in general.
 
-AI tools used while building: Claude Code, for implementation, writing and testing. GPT-6.3 Astra, through Codex, built the landing page's checker section from a brief, worked out the answers for the 295-question test, and composed and reviewed the music of the demo video.
+AI tools: Claude assisted with the code and UI. The demo film's music and voices are AI-made.

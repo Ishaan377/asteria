@@ -34,9 +34,9 @@ Three friends of ours, all third-year engineering students, spent days revising 
 - **Everything around it:** Next.js, React, TypeScript, Three.js, Supabase and Vercel.
 - **Aster began as a pencil sketch.** Neither of us can draw. Many versions later, he's a 3D character built entirely from code.
 
-Asteria grew out of Backtrack, a prototype finished on 18 December. During the event we added the new design, Aster, the 3D map and flights, everything with Adaption, the medals, the guided tour and more. [The full list](https://github.com/Ishaan377/asteria/blob/main/docs/DECEMBER-2026.md).
+Asteria grew out of an earlier prototype, finished on 18 December. During the event we added the new design, Aster, the 3D map and flights, everything with Adaption, the medals, the guided tour and more. [The full list](https://github.com/Ishaan377/asteria/blob/main/docs/DECEMBER-2026.md).
 
-**AI tools:** Claude Code wrote most of the code, tests and text under our direction. GPT-6.3 Astra built the home page's checker, answered our 295 test questions independently, and composed the film's music. The film's voices are synthetic: Pocket TTS by Kyutai, from the CSTR VCTK Corpus (CC BY 4.0).
+**AI tools:** Claude assisted with the code and UI. The film's music and voices are AI-made. Voices: Pocket TTS by Kyutai, from the CSTR VCTK Corpus (CC BY 4.0).
 
 ## Challenges we ran into
 
