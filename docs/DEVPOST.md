@@ -48,7 +48,7 @@ We tested that on 27 December with 295 questions from three quick models. 27 had
 
 No student has been measured, so we don't claim it. We built the experiment in instead: a quiz before, a quiz after, and a results page that shows everyone, including the students it didn't help.
 
-What we can show is that it works as a tool. The journey in our film is a real PDF with real AI, from the map to the retest. 659 automated tests pass, along with full journeys on laptop and phone-sized screens. Shown 72 explanations, Aster never looked confused at someone who was right.
+What we can show is that it works as a tool. The journey in our film is a real run with real AI, from the map to the retest, on a three-page PDF we wrote for it. 659 automated tests pass, along with full journeys on laptop and phone-sized screens. Shown 72 explanations, Aster never looked confused at someone who was right.
 
 ## Impact
 
