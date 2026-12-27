@@ -65,6 +65,15 @@ describe("a second opinion on questions", () => {
     await expect(checkQuestions([SUM, AREA], GOOGLE)).resolves.toEqual({ checked: true, objection: null });
   });
 
+  // Breaks if a third AI can overrule one that has found two right answers, as happened with 2/6 and 1/3.
+  it("believes a checker that found two right answers, without asking anyone else", async () => {
+    checkers(() => ["4", "several"], () => ["15"]);
+    const { checked, objection } = await checkQuestions([SUM, AREA], GOOGLE);
+    expect(checked).toBe(false);
+    expect(objection).toMatch(/more than one option was right/);
+    expect(asked).toHaveLength(1);
+  });
+
   // Breaks if a model marks its own homework.
   it("never asks the model that wrote it", async () => {
     checkers(() => ["none"]);

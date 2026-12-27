@@ -8,9 +8,16 @@ import { demoGraph, demoMastery } from "@/lib/demo/calculus";
 import { denseGraph, denseMastery } from "@/lib/dev/dense";
 import { nextMove } from "@/lib/focus";
 import type { Mastery } from "@/lib/graph/types";
+import type { NotePage } from "@/lib/notebook";
 import { orderedStates } from "@/lib/states";
 
 const fill = (total: number, green: number, amber = 0): Mastery[] => Array.from({ length: total }, (_, i) => (i < green ? "green" : i < green + amber ? "amber" : "untested"));
+
+const pages: NotePage[] = [
+  { nodeId: "fractions", name: "Fractions", words: "You divide both the top and the bottom by the same number, and it stays the same amount.", day: "2026-12-27" },
+  { nodeId: "osmosis", name: "Osmosis", words: "Water moves through the membrane to the side with more salt, because there is less water on that side. The salt can't get through, so the water does.", day: "2026-12-24" },
+  { nodeId: "slope", name: "Slope", words: "It's how much the line goes up for every one step you go across.", day: "2026-12-21" },
+];
 
 const soon = (d: number) => new Date(Date.now() + d * 864e5).toISOString();
 
@@ -28,7 +35,7 @@ export default async function DevHome({ searchParams }: { searchParams: Promise<
   ];
   return (
     <AppShell userName="Sample student">
-      {q.medals !== undefined ? <Cabinet subjects={subjects} won={{ fixed: !fresh, taught: !fresh, caught: false, ready: false, kept: false }} base="/dev/subject?id=" /> : q.account !== undefined ? <AccountView name={fresh ? "Guest" : "Sample student"} email="student@example.com" guest={fresh} subjects={subjects} /> : q.subjects !== undefined ? <><PageHeader title="Subjects" /><div className="px-4 pb-10 sm:px-6 lg:px-8"><SubjectsView subjects={subjects} /></div></> : (
+      {q.medals !== undefined ? <Cabinet subjects={subjects} won={{ fixed: !fresh, full: !fresh, taught: !fresh, pages: false, caught: false, ready: false, kept: false }} base="/dev/subject?id=" pages={fresh ? [] : pages} teach="/dev/home" /> : q.account !== undefined ? <AccountView name={fresh ? "Guest" : "Sample student"} email="student@example.com" guest={fresh} subjects={subjects} /> : q.subjects !== undefined ? <><PageHeader title="Subjects" /><div className="px-4 pb-10 sm:px-6 lg:px-8"><SubjectsView subjects={subjects} /></div></> : (
         <HomeView
           map={fresh ? null : map} move={nextMove(fresh ? null : demoGraph, demoMastery)} due={q.due !== undefined ? ["Functions", "Reading graphs"] : []} upcoming={fresh ? undefined : { name: "Functions", iso: soon(2) }} subjects={subjects}
           tests={fresh ? [] : [

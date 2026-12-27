@@ -23,6 +23,7 @@ const PARTS: { title: string; body: React.ReactNode[] }[] = [
       "Adaption also works through the questions Asteria writes, to check their answers before you see them.",
     ] : []),
     ...(backup ? ["If Gemini fails, and only if you tick the box that offers it, a free model through OpenRouter may be used."] : []),
+    "When Aster has understood you, he keeps a sentence or two of your explanation in his notebook, so that you can read it back. The rest of the conversation is not saved. You can delete a page under Memory.",
     "The sample at /try uses no AI and saves nothing outside your own tab.",
   ] },
   { title: "Deleting it", body: [

@@ -34,21 +34,24 @@ async function ask<T>(model: string, schema: z.ZodType<T>, system: string, text:
   }
 }
 
+/** What a checker makes of one item: it agrees, it doesn't, or it has seen something that settles it. */
+type Verdict = "agrees" | "doubts" | "refuses";
 /**
- * Whether an item survives: `agrees` says if a checker's result matches. One AI's word against another's settles
- * nothing, so an item in doubt goes to a third. With nobody left to ask, a stand-in's work is refused and Google's is kept.
+ * Whether an item survives. One AI's word against another's settles nothing, so an item in doubt goes to a third.
+ * With nobody left to ask, a stand-in's work is refused and Google's is kept.
  */
-async function judge<I>(items: I[], writer: string, look: (model: string, items: I[]) => Promise<boolean[] | null>, objection: string): Promise<Opinion> {
+async function judge<I>(items: I[], writer: string, look: (model: string, items: I[]) => Promise<Verdict[] | null>, objection: string): Promise<Opinion> {
   // In a crowded minute the last requests are for writing answers. These go out unchecked, and without the mark that says so.
   if (!asterModel(process.env) || !roomForExtras()) return NO_OPINION;
   const [first, third] = checkersFor(writer);
-  const agreed = await look(first, items);
-  if (!agreed) return NO_OPINION;
-  const doubted = items.filter((_, i) => !agreed[i]);
+  const seen = await look(first, items);
+  if (!seen) return NO_OPINION;
+  if (seen.includes("refuses")) return { checked: false, objection };
+  const doubted = items.filter((_, i) => seen[i] === "doubts");
   if (!doubted.length) return { checked: true, objection: null };
   const settled = await look(third, doubted);
   if (!settled) return writer.startsWith(ADAPTION) ? { checked: false, objection } : NO_OPINION;
-  return settled.every(Boolean) ? { checked: true, objection: null } : { checked: false, objection };
+  return settled.every((v) => v === "agrees") ? { checked: true, objection: null } : { checked: false, objection };
 }
 
 const Answers = (n: number) => z.object({ checks: z.array(z.object({ work: z.string().max(400), answer: z.enum(["A", "B", "C", "D", "none", "several"]) })).length(n) });
@@ -58,7 +61,9 @@ export function checkQuestions(questions: MCQ[], writer: string, signal?: AbortS
   const mixed = questions.map((q) => tidyMCQ(q, "opinion")).filter((q) => q !== null);
   return judge(mixed, writer, async (model, items) => {
     const out = await ask(model, Answers(items.length), QUESTIONS_SYSTEM, questionsText(items), signal);
-    return out && items.map((q, i) => out.checks[i].answer === "ABCD"[q.options.findIndex((o) => o.correct)]);
+    // Two right answers written differently, like 2/6 and 1/3, are what the others tend to miss. Whoever finds them is
+    // believed: in our trials that was right every time, and once a third AI had overruled it (docs/ADAPTION.md).
+    return out && items.map((q, i): Verdict => (out.checks[i].answer === "several" ? "refuses" : out.checks[i].answer === "ABCD"[q.options.findIndex((o) => o.correct)] ? "agrees" : "doubts"));
   }, "A question's marked answer was wrong, or more than one option was right. Write new questions, and work each answer out in full before you mark it.");
 }
 
@@ -68,6 +73,6 @@ export function checkFlaw(round: { problem: string; steps: { text: string; flawe
   const planted = round.steps.findIndex((s) => s.flawed) + 1;
   return judge([round], writer, async (model) => {
     const out = await ask(model, FirstWrong, FLAW_CHECK_SYSTEM, flawText(round.problem, round.steps), signal);
-    return out && [out.firstWrong === planted];
+    return out && [out.firstWrong === planted ? "agrees" : "doubts"];
   }, "The step marked as the mistake was not the first wrong one, or was not wrong at all. Write a new problem, and check every step before and at the mistake.");
 }

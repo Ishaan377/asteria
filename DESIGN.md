@@ -60,6 +60,12 @@ In the sky, state is never shown by colour alone: understood is a bright star wi
 - The map's own tools sit on the map. A concept's panel lies over its right side, or rises from the bottom on a phone, so opening one never resizes the sky.
 - One recommended step per concept. The rest wait under "Other ways to study it".
 
+## Paper on a dark desk
+
+- What a person or an AI has written appears on paper: squared sheets, Kalam for handwriting, a circle or a cross in pen. It lies on the night colour, a degree or two off straight, and is stamped, not badged (`.xray`, `.chk-sheet`, `.pad`).
+- Aster's notebook (`Notebook`) is wired along the top, so pages flip up and over. A new page writes itself word by word, once, at the moment he has understood (`WritesItDown`). The words are always the student's.
+- A first that is new since the last visit goes from its dashed outline to the real thing and throws a few square sparks (`Firsts`). It never happens twice.
+
 ## Settings
 
 - A choice shows what it does. Aster's picture is the real Aster, who changes over in the middle of what he is doing and wonders what happened. The meteors fly behind a small Asteria, and switching them on sends one across the page itself.

@@ -1,0 +1,2195 @@
+{
+ "ranAt": "2026-12-27T13:02:12.086Z",
+ "said": {
+  "0-0-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "B",
+    "work": "15/25: divide numerator and denominator by 5 gives 3/5."
+   }
+  ],
+  "0-0-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "B",
+    "work": "12/18: divide numerator and denominator by 6 gives 2/3."
+   }
+  ],
+  "0-1-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "D",
+    "work": "20% of 80 = 0.20 × 80 = 16"
+   }
+  ],
+  "0-1-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "A",
+    "work": "15% of 60 = 0.15 × 60 = 9"
+   }
+  ],
+  "0-2-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "B",
+    "work": "Blue beads = 5/(5+2) × 35 = 5/7 × 35 = 25."
+   }
+  ],
+  "0-2-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "D",
+    "work": "2 parts = 120ml, so 1 part = 60ml. Lemonade = 3 parts = 180ml."
+   }
+  ],
+  "0-3-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "D",
+    "work": "4x + 7 = 31 → 4x = 24 → x = 6"
+   }
+  ],
+  "0-3-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "D",
+    "work": "3x - 5 = 10 → 3x = 15 → x = 5"
+   }
+  ],
+  "0-4-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "B",
+    "work": "Slope = (-2 - 2)/(5 - 1) = -4/4 = -1."
+   }
+  ],
+  "0-4-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "C",
+    "work": "Slope = (11 - 5)/(4 - 2) = 6/2 = 3."
+   }
+  ],
+  "0-5-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "B",
+    "work": "Factor: (x-6)(x+1)=0, so x=6 or x=-1."
+   }
+  ],
+  "0-5-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "C",
+    "work": "Factor: (x+3)(x-2)=0, so x=-3 or x=2."
+   }
+  ],
+  "0-6-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "B",
+    "work": "Subtract the second equation from the first: (2x+y)-(x+y)=7-4, so x=3."
+   }
+  ],
+  "0-6-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "C",
+    "work": "Add the two equations: (x+y)+(x-y)=10+2, so 2x=12, x=6."
+   }
+  ],
+  "0-7-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "C",
+    "work": "2^5 = 2×2×2×2×2 = 32"
+   }
+  ],
+  "0-7-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "C",
+    "work": "3^4 = 3×3×3×3 = 81"
+   }
+  ],
+  "0-8-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "D",
+    "work": "5^3 = 125, so log_5(125) = 3."
+   }
+  ],
+  "0-8-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "C",
+    "work": "2^4 = 16, so log_2(16) = 4."
+   }
+  ],
+  "0-9-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "A",
+    "work": "Using Pythagoras: remaining side = √(13² − 5²) = √(169 − 25) = √144 = 12 cm."
+   }
+  ],
+  "0-9-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "B",
+    "work": "Hypotenuse = √(3² + 4²) = √(9 + 16) = √25 = 5 cm."
+   }
+  ],
+  "0-10-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "C",
+    "work": "Opposite = 4, hypotenuse = 5, so adjacent = √(25−16) = 3. cos(A) = adjacent/hypotenuse = 3/5 = 0.6."
+   },
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "C",
+    "work": "Adjacent = sqrt(5^2 - 4^2) = 3, so cos A = 3/5 = 0.6."
+   }
+  ],
+  "0-10-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "A",
+    "work": "cos(A) = adjacent/hypotenuse = 3/5 = 0.6."
+   }
+  ],
+  "0-11-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "B",
+    "work": "Diameter 8 m → radius 4 m. Area = πr² = π(4²) = 16π m²."
+   }
+  ],
+  "0-11-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "B",
+    "work": "Radius 5 cm. Area = πr² = π(5²) = 25π cm²."
+   }
+  ],
+  "0-12-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "A",
+    "work": "a₅ = 7 + (5-1)×2 = 7 + 8 = 15"
+   }
+  ],
+  "0-12-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "A",
+    "work": "a₄ = 4 + (4-1)×2 = 4 + 6 = 10"
+   }
+  ],
+  "0-13-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "A",
+    "work": "Mean = sum / count = 24 / 4 = 6."
+   }
+  ],
+  "0-13-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "A",
+    "work": "Mean = (3+5+5+6+11) / 5 = 30 / 5 = 6."
+   }
+  ],
+  "0-14-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "D",
+    "work": "Not red means blue. 7 blue out of 10 total = 7/10."
+   }
+  ],
+  "0-14-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "several",
+    "work": "P(2 or 5) = 1/6 + 1/6 = 2/6 = 1/3. Both B (2/6) and D (1/3) are correct."
+   },
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "D",
+    "work": "P(2 or 5) = 1/6 + 1/6 = 2/6 = 1/3."
+   }
+  ],
+  "0-15-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "B",
+    "work": "Factor numerator: (x²-9)/(x-3) = (x-3)(x+3)/(x-3) = x+3. As x→3, limit = 6."
+   }
+  ],
+  "0-15-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "A",
+    "work": "Factor numerator: (x²-4)/(x-2) = (x-2)(x+2)/(x-2) = x+2. As x→2, limit = 4."
+   }
+  ],
+  "0-16-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "A",
+    "work": "The derivative of position with respect to time is velocity (instantaneous)."
+   }
+  ],
+  "0-16-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "C",
+    "work": "The derivative at a point gives the slope of the tangent line to the curve at that point."
+   }
+  ],
+  "0-17-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "none",
+    "work": "Using the chain rule: d/dx[sin(4x)] = cos(4x) · 4 = 4cos(4x). Checking options: A is 4x·cos(4x) (wrong), B is cos(4x) (missing factor of 4), C is 4sin(4x) (wrong function), D is 2cos(4x) (wrong coefficient). None match 4cos(4x)."
+   },
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "none",
+    "work": "Chain rule: d/dx sin(4x) = cos(4x) * 4 = 4cos(4x)."
+   }
+  ],
+  "0-17-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "none",
+    "work": "Using the chain rule: d/dx[(x²+1)²] = 2(x²+1)·2x = 4x(x²+1). Checking options: A is 2x, B is 2x(x²+1) = 2x³+2x, C is (x²+1)², D is (x²+1). None match 4x(x²+1)."
+   },
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "none",
+    "work": "Chain rule: d/dx (x^2+1)^2 = 2(x^2+1) * 2x = 4x(x^2+1)."
+   }
+  ],
+  "0-18-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "C",
+    "work": "∫₀² 3x² dx = [x³]₀² = 8 - 0 = 8"
+   }
+  ],
+  "0-18-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "C",
+    "work": "∫₁³ 2x dx = [x²]₁³ = 9 - 1 = 8"
+   }
+  ],
+  "0-19-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "C",
+    "work": "Forces at right angles: net force = √(8² + 6²) = √(64 + 36) = √100 = 10 N."
+   }
+  ],
+  "0-19-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "D",
+    "work": "Displacement components are perpendicular: √(40² + 30²) = √(1600 + 900) = √2500 = 50 km."
+   }
+  ],
+  "0-20-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "D",
+    "work": "Speed = distance / time = 45 km / 3 h = 15 km/h."
+   }
+  ],
+  "0-20-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "C",
+    "work": "Distance = speed × time = 60 km/h × 2.5 h = 150 km."
+   }
+  ],
+  "0-21-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "B",
+    "work": "F = ma, so m = F/a = 12/2 = 6 kg."
+   }
+  ],
+  "0-21-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "A",
+    "work": "F = ma, so a = F/m = 20/5 = 4 m/s²."
+   }
+  ],
+  "0-22-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "B",
+    "work": "p = mv, so v = p/m = 20/4 = 5 m/s."
+   }
+  ],
+  "0-22-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "D",
+    "work": "p = mv = 2 × 3 = 6 kg m/s."
+   }
+  ],
+  "0-24-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "none",
+    "work": "V = IR = 3 × 12 = 36 V"
+   },
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "none",
+    "work": "V = IR = 3 × 12 = 36 V."
+   }
+  ],
+  "0-24-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "A",
+    "work": "I = V/R = 24/2 = 12 A"
+   }
+  ],
+  "0-25-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "C",
+    "work": "Parallel: 1/R = 1/10 + 1/10 = 2/10, so R = 5Ω."
+   }
+  ],
+  "0-25-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "none",
+    "work": "Parallel: 1/R = 1/2 + 1/4 + 1/6 = 6/12 + 3/12 + 2/12 = 11/12, so R = 12/11 ≈ 1.09Ω."
+   },
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "none",
+    "work": "1/R = 1/2 + 1/4 + 1/6 = 11/12, so R = 12/11 ≈ 1.09 Ω."
+   }
+  ],
+  "0-26-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "A",
+    "work": "Moment = 50 × 0.2 = 10 Nm. For 100 N to give same moment: d = 10/100 = 0.1 m."
+   }
+  ],
+  "0-26-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "A",
+    "work": "Moment = 20 × 0.4 = 8 Nm. For 10 N: d = 8/10 = 0.8 m."
+   }
+  ],
+  "0-27-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "B",
+    "work": "mass = density × volume = 5 g/cm³ × 10 cm³ = 50 g"
+   }
+  ],
+  "0-27-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "D",
+    "work": "density = mass / volume = 54 g / 20 cm³ = 2.7 g/cm³"
+   }
+  ],
+  "0-28-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "A",
+    "work": "λ = v/f = 340/170 = 2 m"
+   }
+  ],
+  "0-28-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "A",
+    "work": "v = f × λ = 5 × 2 = 10 m/s"
+   }
+  ],
+  "0-29-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "C",
+    "work": "20 years = 2 half-lives. 50g → 25g → 12.5g. After 20 years, 12.5g remains."
+   }
+  ],
+  "0-29-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "A",
+    "work": "10 years = 1 half-life. 100g / 2 = 50g remains."
+   }
+  ],
+  "0-30-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "D",
+    "work": "Mg + HCl -> MgCl2 + H2. Mg: 1 on each side. Cl: need 2 on left, so 2HCl. H: 2 on left (from 2HCl), 2 on right (H2). Balanced: 1, 2, 1, 1."
+   }
+  ],
+  "0-30-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "C",
+    "work": "H2 + O2 -> H2O. Need 2H2 + O2 -> 2H2O. Coefficients in order: 2, 1, 2."
+   }
+  ],
+  "0-31-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "C",
+    "work": "Mass = moles × molar mass = 3.0 mol × 18.0 g/mol = 54.0 g."
+   }
+  ],
+  "0-31-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "B",
+    "work": "Moles = mass ÷ molar mass = 44.0 g ÷ 44.0 g/mol = 1.0 mol."
+   }
+  ],
+  "0-33-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "A",
+    "work": "Concentration = mass / volume = 4.0 g / 20 mL = 0.20 g/mL"
+   }
+  ],
+  "0-33-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "D",
+    "work": "Concentration = mass / volume = 5.0 g / 25 mL = 0.20 g/mL"
+   }
+  ],
+  "0-34-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "B",
+    "work": "Lower pH means more acidic. pH 2 is the lowest value given."
+   }
+  ],
+  "0-34-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "A",
+    "work": "pH increases from 3 to 4, meaning H+ concentration drops by a factor of 10, so acidity decreases."
+   }
+  ],
+  "0-35-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "B",
+    "work": "Reduction is the gain of electrons, which decreases the oxidation state. Option B describes exactly this: an ion gains an electron, decreasing its oxidation state."
+   }
+  ],
+  "0-35-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "D",
+    "work": "Oxidation is the loss of electrons. Zn goes from 0 to +2, losing 2 electrons, so Zn is oxidized."
+   }
+  ],
+  "0-36-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "A",
+    "work": "Rate = Δconcentration / Δtime = (1.2 - 0.4) / 20 = 0.8 / 20 = 0.04 mol/dm³/s."
+   }
+  ],
+  "0-36-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "A",
+    "work": "Rate = moles produced / time = 0.6 / 30 = 0.02 mol/s."
+   }
+  ],
+  "0-37-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "C",
+    "work": "Pure distilled water is hypotonic relative to the cell's cytoplasm. Water moves into the cell by osmosis, causing it to swell (the cell wall prevents bursting)."
+   }
+  ],
+  "0-37-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "A",
+    "work": "Water moves from a region of higher water concentration (lower solute) to lower water concentration (higher solute). Side B (2%) has more water, so net movement is from B to A."
+   }
+  ],
+  "0-38-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "C",
+    "work": "Photosynthesis uses carbon dioxide (CO₂) from the air as a raw material, combined with water to produce glucose and oxygen."
+   }
+  ],
+  "0-38-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "C",
+    "work": "The three primary requirements for photosynthesis are carbon dioxide, water, and light energy."
+   }
+  ],
+  "0-39-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "A",
+    "work": "AA × aa → all offspring are Aa (heterozygous). Since A is dominant, all show the dominant phenotype. Recessive phenotype = 0%."
+   }
+  ],
+  "0-39-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "A",
+    "work": "Pp × Pp → offspring genotypes: 1 PP : 2 Pp : 1 pp. White flowers require pp (recessive), which is 1/4 = 25%."
+   }
+  ],
+  "0-40-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "D",
+    "work": "Meiosis produces four daughter cells that are haploid (half the chromosome number) and genetically unique due to crossing over and independent assortment."
+   }
+  ],
+  "0-40-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "A",
+    "work": "Mitosis produces daughter cells identical to the parent cell, so 10 chromosomes in, 10 chromosomes out."
+   }
+  ],
+  "0-41-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "A",
+    "work": "Energy transfer between trophic levels is ~10%. Wildflowers (50,000 kJ) → butterflies (10% = 5,000 kJ) → spiders (10% of 5,000 = 500 kJ)."
+   }
+  ],
+  "0-41-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "B",
+    "work": "Grass → Grasshopper (10%) → Frog (10% of 10% = 1%). So about 1% of the grass's energy reaches the frog."
+   },
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "B",
+    "work": "Grass to grasshopper: 10%; grasshopper to frog: 10% of that = 1%."
+   }
+  ],
+  "0-42-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "C",
+    "work": "Midpoint method: %ΔQ = (700-1000)/850 = -35.3%, %ΔP = (12-10)/11 = 18.2%. PED = 35.3/18.2 ≈ 1.94. Since |PED| > 1, demand is elastic."
+   }
+  ],
+  "0-42-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "none",
+    "work": "Midpoint method: %ΔQ = (80-100)/90 = -22.2%, %ΔP = (3.60-3.00)/3.30 = 18.2%. PED = 22.2/18.2 ≈ 1.22. None of the options match this value."
+   },
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "none",
+    "work": "Midpoint: %ΔQ = (80-100)/90 = -22.2%; %ΔP = (3.60-3.00)/3.30 = 18.2%; |PED| = 22.2/18.2 ≈ 1.22. No option matches."
+   }
+  ],
+  "0-43-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "A",
+    "work": "Opportunity cost is the value of the next best alternative forgone. The next best alternative is the parking garage generating $5,000/month."
+   }
+  ],
+  "0-43-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "B",
+    "work": "Opportunity cost is the value of the next best alternative forgone. She chose the movie ticket, so the opportunity cost is the book she gave up."
+   }
+  ],
+  "0-44-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "C",
+    "work": "2000 × 1.10² = 2000 × 1.21 = 2420"
+   }
+  ],
+  "0-44-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "A",
+    "work": "1000 × 1.05² = 1000 × 1.1025 = 1102.50"
+   }
+  ],
+  "0-45-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "B",
+    "work": "Cheaper production and larger quantities means supply increases (supply curve shifts right). With demand unchanged, a rightward supply shift lowers equilibrium price and increases equilibrium quantity."
+   }
+  ],
+  "0-45-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "A",
+    "work": "A trend makes sneakers more popular, so demand increases (demand curve shifts right). Supply stays the same. Higher demand with unchanged supply raises the equilibrium price."
+   }
+  ],
+  "0-46-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "B",
+    "work": "110 in binary = 1×4 + 1×2 + 0×1 = 6"
+   }
+  ],
+  "0-46-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "D",
+    "work": "101 in binary = 1×4 + 0×2 + 1×1 = 5"
+   }
+  ],
+  "0-47-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "D",
+    "work": "Big O takes the highest-order term and drops constants. The highest-order term in 3n^2 + 5n + 10 is n^2, so T(n) = O(n^2)."
+   }
+  ],
+  "0-47-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "C",
+    "work": "Two nested loops each running 1 to n give n*n = n^2 iterations, so the tightest upper bound is O(n^2)."
+   }
+  ],
+  "0-48-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "several",
+    "work": "A=1, B=0. XOR(1,0)=1, NOR(1,0)=0, AND(1,0)=0, OR(1,0)=1. Both NOR and AND produce 0."
+   },
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "several",
+    "work": "A=1, B=0. XOR=1, NOR=0, AND=0, OR=1."
+   }
+  ],
+  "0-48-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "D",
+    "work": "The gate that outputs 1 only when both inputs are 1 is the AND gate."
+   }
+  ],
+  "0-49-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "A",
+    "work": "Both points are at 10°S (same latitude). Longitude increases from 20°E to 50°E, which is eastward. So the plane moved East along a line of constant latitude."
+   }
+  ],
+  "0-49-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "C",
+    "work": "Increasing latitude at 30°N means moving toward the North Pole, i.e., traveling North along the same longitude."
+   }
+  ],
+  "1-0-followUp": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "A",
+    "work": "20/36 divide by 4 = 5/9"
+   }
+  ],
+  "1-0-main": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "C",
+    "work": "18/24 divide by 6 = 3/4"
+   }
+  ],
+  "1-1-followUp": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "A",
+    "work": "40% of 30 = 12 girls, so boys = 30 - 12 = 18."
+   }
+  ],
+  "1-1-main": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "A",
+    "work": "25% of 80 = 20, so sale price = 80 - 20 = 60."
+   }
+  ],
+  "1-2-followUp": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "C",
+    "work": "Scale: 2 cm = 5 km, so 1 cm = 2.5 km. 14 cm × 2.5 = 35 km."
+   }
+  ],
+  "1-2-main": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "D",
+    "work": "Flour:sugar = 3:2. Flour 9 means ×3, so sugar = 2×3 = 6 cups."
+   }
+  ],
+  "1-3-followUp": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "A",
+    "work": "7 - 2x = 13 → -2x = 6 → x = -3"
+   }
+  ],
+  "1-3-main": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "B",
+    "work": "3x + 5 = 20 → 3x = 15 → x = 5"
+   }
+  ],
+  "1-4-followUp": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "A",
+    "work": "Slope -3 means rise/run = -3/1: falls 3 for each 1 right."
+   }
+  ],
+  "1-4-main": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "A",
+    "work": "Slope = (11-3)/(6-2) = 8/4 = 2."
+   }
+  ],
+  "1-5-followUp": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "C",
+    "work": "x+3=0 gives x=-3; x-5=0 gives x=5."
+   }
+  ],
+  "1-5-main": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "B",
+    "work": "Need two numbers multiplying to 8 and adding to -6: -2 and -4, so (x-2)(x-4)."
+   }
+  ],
+  "1-6-followUp": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "D",
+    "work": "Add equations: 4a = 12, so a = 3. Then 3 - 2b = 0 gives b = 1.5."
+   }
+  ],
+  "1-6-main": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "A",
+    "work": "Add equations: 3x = 9, so x = 3. Then 3 - y = 2 gives y = 1."
+   }
+  ],
+  "1-7-followUp": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "B",
+    "work": "(y^2)^5 = y^(2*5) = y^10"
+   }
+  ],
+  "1-7-main": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "A",
+    "work": "x^3 × x^4 = x^(3+4) = x^7"
+   }
+  ],
+  "1-8-followUp": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "B",
+    "work": "3^4 = 81, so x = 4."
+   }
+  ],
+  "1-8-main": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "C",
+    "work": "2^5 = 32, so log₂ 32 = 5."
+   }
+  ],
+  "1-10-followUp": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "A",
+    "work": "cos A = 3/5, so adjacent=3, hypotenuse=5, opposite=4. tan A = opposite/adjacent = 4/3."
+   },
+   {
+    "model": "glm-5.2",
+    "answer": "A",
+    "work": "cos A = 3/5, so adjacent=3, hypotenuse=5, opposite=4. tan A = 4/3."
+   }
+  ],
+  "1-10-main": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "B",
+    "work": "sin θ = opposite/hypotenuse = 5/13."
+   }
+  ],
+  "1-9-followUp": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "A",
+    "work": "Ladder length = sqrt(6^2 + 8^2) = sqrt(36+64) = sqrt(100) = 10 m."
+   }
+  ],
+  "1-9-main": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "A",
+    "work": "Hypotenuse = sqrt(3^2 + 4^2) = sqrt(9+16) = sqrt(25) = 5 cm."
+   }
+  ],
+  "1-11-followUp": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "C",
+    "work": "Circumference = 2πr = 2 × 3.14 × 6 cm."
+   }
+  ],
+  "1-11-main": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "A",
+    "work": "Radius = 5 m, area = πr² = 3.14 × 25 = 78.5 m²."
+   }
+  ],
+  "1-12-followUp": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "D",
+    "work": "a7 - a3 = 4d, so 23 - 11 = 12 = 4d, d = 3."
+   }
+  ],
+  "1-12-main": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "B",
+    "work": "a10 = 7 + 9*3 = 7 + 27 = 34."
+   }
+  ],
+  "1-13-followUp": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "D",
+    "work": "Sorted: 20,30,30,30,50,60,200. Mode=30. Median=30. Mean=420/7=60. Mean > median."
+   },
+   {
+    "model": "glm-5.2",
+    "answer": "D",
+    "work": "Mode=30. Median=30. Mean=(20+30+30+30+50+60+200)/7=420/7=60. Mean(60) > median(30)."
+   }
+  ],
+  "1-13-main": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "A",
+    "work": "Sorted: 4,5,5,6,10. Median is middle value = 5."
+   }
+  ],
+  "1-14-followUp": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "D",
+    "work": "P(>3) = 2/5 per spin, independent, so (2/5)^2 = 4/25."
+   }
+  ],
+  "1-14-main": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "B",
+    "work": "P(both red) = (3/7)*(2/6) = 6/42 = 1/7. Options: 6/42 is correct; 3/28 is not."
+   },
+   {
+    "model": "glm-5.2",
+    "answer": "B",
+    "work": "(3/7)(2/6) = 6/42 = 1/7"
+   }
+  ],
+  "1-15-followUp": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "D",
+    "work": "At x=3, denominator x^2-9=0 and numerator=6, so the function blows up; two-sided limit does not exist (infinite)."
+   },
+   {
+    "model": "glm-5.2",
+    "answer": "D",
+    "work": "(x+3)/((x-3)(x+3)) = 1/(x-3) -> 1/0+ -> +inf, so DNE"
+   }
+  ],
+  "1-15-main": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "C",
+    "work": "Factor: (x^2-4)/(x-2)=x+2 for x≠2, so limit as x→2 is 4."
+   }
+  ],
+  "1-16-followUp": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "C",
+    "work": "h'(t)=20-10t; h'(2)=20-20=0."
+   }
+  ],
+  "1-16-main": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "D",
+    "work": "d/dx(3x^2)=6x."
+   }
+  ],
+  "1-17-followUp": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "C",
+    "work": "dy/dx = (1/2)(4x-3)^(-1/2) * 4 = 2(4x-3)^(-1/2)."
+   }
+  ],
+  "1-17-main": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "D",
+    "work": "dy/dx = 5(3x+1)^4 * 3 = 15(3x+1)^4."
+   }
+  ],
+  "1-18-followUp": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "B",
+    "work": "Displacement = ∫0^3 (4t+1) dt = [2t^2+t]0^3 = 18+3 = 21."
+   }
+  ],
+  "1-18-main": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "none",
+    "work": "∫1^2 (3x^2-2x) dx = [x^3-x^2]1^2 = (8-4)-(1-1) = 4."
+   },
+   {
+    "model": "glm-5.2",
+    "answer": "none",
+    "work": "∫(3x²-2x)dx = x³-x²; at 2: 8-4=4; at 1: 1-1=0; 4-0=4. No option matches 4."
+   }
+  ],
+  "1-19-followUp": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "C",
+    "work": "Displacement = sqrt(6^2 + 8^2) = sqrt(36+64) = sqrt(100) = 10 km."
+   }
+  ],
+  "1-19-main": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "C",
+    "work": "Resultant speed = sqrt(3^2 + 4^2) = sqrt(9+16) = sqrt(25) = 5 m/s."
+   }
+  ],
+  "1-20-followUp": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "A",
+    "work": "Time = distance / speed = 24 / 12 = 2 hours."
+   }
+  ],
+  "1-20-main": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "A",
+    "work": "Average speed = distance / time = 150 / 3 = 50 km/h."
+   }
+  ],
+  "1-21-followUp": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "A",
+    "work": "m = F/a = 20/5 = 4 kg"
+   }
+  ],
+  "1-21-main": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "A",
+    "work": "a = F/m = 12/4 = 3 m/s^2"
+   }
+  ],
+  "1-22-followUp": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "D",
+    "work": "v = p/m = 24/6000 = 0.004 m/s, direction north."
+   },
+   {
+    "model": "glm-5.2",
+    "answer": "D",
+    "work": "v = p/m = 24/6000 = 0.004 m/s north"
+   }
+  ],
+  "1-22-main": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "D",
+    "work": "p = mv = 2 × 3 = 6 kg·m/s east."
+   }
+  ],
+  "1-23-followUp": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "D",
+    "work": "KE ∝ v², so (3v)² = 9v² → 9E."
+   }
+  ],
+  "1-23-main": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "C",
+    "work": "KE ∝ v², speed doubles → KE ×4: 40 000 × 4 = 160 000 J."
+   }
+  ],
+  "1-24-followUp": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "D",
+    "work": "V = IR = 0.5 × 12 = 6 V"
+   }
+  ],
+  "1-24-main": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "C",
+    "work": "R = V/I = 6 / 0.3 = 20 Ω"
+   },
+   {
+    "model": "glm-5.2",
+    "answer": "C",
+    "work": "R = V/I = 6/0.3 = 20 Ω"
+   }
+  ],
+  "1-25-followUp": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "D",
+    "work": "1/R = 1/4 + 1/4 + 1/4 = 3/4, so R = 4/3 Ω."
+   }
+  ],
+  "1-25-main": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "B",
+    "work": "1/R = 1/6 + 1/3 = 1/2, so R = 2 Ω."
+   }
+  ],
+  "1-26-followUp": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "D",
+    "work": "40 × 0.5 = 25 × d, so d = 20/25 = 0.8 m."
+   }
+  ],
+  "1-26-main": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "D",
+    "work": "Moment = F × d = 20 × 0.30 = 6 N·m."
+   }
+  ],
+  "1-27-followUp": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "A",
+    "work": "mass = density × volume = 1.5 × 20 = 30 g"
+   }
+  ],
+  "1-27-main": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "C",
+    "work": "density = mass / volume = 60 / 30 = 2 g/cm^3"
+   }
+  ],
+  "1-28-followUp": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "C",
+    "work": "f = 1/T = 1/0.25 = 4 Hz"
+   }
+  ],
+  "1-28-main": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "B",
+    "work": "T = 1/f = 1/50 = 0.02 s"
+   }
+  ],
+  "1-29-followUp": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "B",
+    "work": "3 half-lives: 80 -> 40 -> 20 -> 10 g. Start of first half-life is 80 g."
+   }
+  ],
+  "1-29-main": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "D",
+    "work": "18 h / 6 h = 3 half-lives, so fraction remaining = (1/2)^3 = 1/8."
+   }
+  ],
+  "1-30-followUp": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "D",
+    "work": "CH4 + 2O2 -> CO2 + 2H2O; coefficients 1,2,1,2."
+   }
+  ],
+  "1-30-main": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "C",
+    "work": "2H2 + O2 -> 2H2O; coefficients 2,1,2."
+   }
+  ],
+  "1-31-followUp": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "B",
+    "work": "M(H2O)=18 g/mol; n=36/18=2 mol."
+   }
+  ],
+  "1-31-main": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "C",
+    "work": "M(CO2)=44 g/mol; m=0.25×44=11 g."
+   }
+  ],
+  "1-32-followUp": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "D",
+    "work": "H2:O2 ratio needed is 2:1. 5.0 mol H2 needs 2.5 mol O2, available 4.0, so H2 limiting. Water = 5.0 mol H2 × (2/2) = 5.0 mol."
+   }
+  ],
+  "1-32-main": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "B",
+    "work": "N2 needs 3 mol H2 per mol. 2.0 mol N2 needs 6.0 mol H2, only 3.0 available, so H2 limiting."
+   },
+   {
+    "model": "glm-5.2",
+    "answer": "B",
+    "work": "Stoichiometric ratio N2:H2 = 1:3. Given 2.0 mol N2 needs 6.0 mol H2, but only 3.0 mol H2 present, so H2 is limiting."
+   }
+  ],
+  "1-33-followUp": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "C",
+    "work": "mass = concentration × volume = 0.25 × 200 = 50 g"
+   }
+  ],
+  "1-33-main": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "D",
+    "work": "concentration = mass / volume = 10 / 500 = 0.02 g/cm³"
+   }
+  ],
+  "1-34-followUp": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "none",
+    "work": "pH 2 vs pH 7: difference of 5 pH units means 10^5 = 100,000 times more H+ in lemon juice."
+   },
+   {
+    "model": "glm-5.2",
+    "answer": "none",
+    "work": "pH difference = 7 - 2 = 5. Each pH unit = factor of 10 in [H+]. 10^5 = 100000. Lemon juice has 100000 times more H+ than water."
+   }
+  ],
+  "1-34-main": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "A",
+    "work": "pH 3 means [H+] = 10^-3 mol/dm3 and is acidic."
+   }
+  ],
+  "1-35-followUp": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "A",
+    "work": "Mg goes from 0 to +2, so it loses electrons and is oxidised."
+   }
+  ],
+  "1-35-main": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "C",
+    "work": "Zn goes from 0 to +2, so Zn is oxidised."
+   }
+  ],
+  "1-36-followUp": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "A",
+    "work": "Rate ∝ [B]². Doubling [B] multiplies rate by 2² = 4."
+   }
+  ],
+  "1-36-main": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "D",
+    "work": "rate = 2.0e-3 × 0.10 × (0.20)² = 2.0e-3 × 0.10 × 0.04 = 8.0e-6."
+   },
+   {
+    "model": "glm-5.2",
+    "answer": "D",
+    "work": "rate = 2.0e-3 × 0.10 × (0.20)^2 = 2.0e-3 × 0.10 × 0.04 = 2.0e-3 × 0.004 = 8.0e-6"
+   }
+  ],
+  "1-37-followUp": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "D",
+    "work": "Distilled water has 0% solute, so higher water concentration than cytoplasm (0.9%). Water enters by osmosis, cell swells."
+   }
+  ],
+  "1-37-main": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "B",
+    "work": "Internal solute 10% > external 5%, so external water concentration is higher. Water moves into the cell."
+   }
+  ],
+  "1-38-followUp": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "D",
+    "work": "Only green patches have chlorophyll, so only they photosynthesise and make starch; iodine turns starch blue-black."
+   }
+  ],
+  "1-38-main": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "C",
+    "work": "Water vapour from leaves (transpiration) condenses on the cool glass."
+   }
+  ],
+  "1-39-followUp": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "B",
+    "work": "Tt × Tt gives 1 TT : 2 Tt : 1 tt, so short tt = 1/4."
+   }
+  ],
+  "1-39-main": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "A",
+    "work": "Tt × tt gives 1/2 Tt and 1/2 tt, so Tt = 1/2."
+   }
+  ],
+  "1-40-followUp": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "B",
+    "work": "Homologous chromosomes separate during anaphase I of meiosis."
+   }
+  ],
+  "1-40-main": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "D",
+    "work": "Meiosis halves the chromosome number: 8 → 4 per daughter cell."
+   }
+  ],
+  "1-41-followUp": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "A",
+    "work": "Energy is lost at each trophic level mainly through respiration (heat), movement, and parts not eaten/digested."
+   }
+  ],
+  "1-41-main": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "D",
+    "work": "Energy decreases up the food chain; the producer at the base has the most energy."
+   }
+  ],
+  "1-42-followUp": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "D",
+    "work": "Price falls 20%, revenue rises. Revenue = P×Q; if |PED|>1, a price fall raises revenue. So demand is elastic."
+   }
+  ],
+  "1-42-main": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "D",
+    "work": "PED = %ΔQ / %ΔP = (-5%)/(10%) = -0.5 (using the usual sign convention)."
+   },
+   {
+    "model": "glm-5.2",
+    "answer": "D",
+    "work": "PED = % change in quantity demanded / % change in price = -5% / 10% = -0.5"
+   }
+  ],
+  "1-43-followUp": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "C",
+    "work": "Opportunity cost is the value of the next best alternative forgone. He gives up the textbook, which he values at $30."
+   }
+  ],
+  "1-43-main": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "B",
+    "work": "She gives up the market stall, which would have earned $45. The $60 is what she gains, not what she gives up."
+   }
+  ],
+  "1-44-followUp": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "A",
+    "work": "Doubles every hour: after 3 hours multiply by 2 three times, so 200 × 2^3."
+   }
+  ],
+  "1-45-followUp": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "D",
+    "work": "A price rise moves along the curves: quantity supplied rises, quantity demanded falls, pushing price up to a new equilibrium."
+   }
+  ],
+  "1-45-main": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "C",
+    "work": "Price ceiling below equilibrium → quantity demanded rises, quantity supplied falls → shortage."
+   }
+  ],
+  "1-46-followUp": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "A",
+    "work": "25 = 16 + 8 + 1 = 11001₂."
+   }
+  ],
+  "1-46-main": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "B",
+    "work": "1011₂ = 1×8 + 0×4 + 1×2 + 1×1 = 8 + 2 + 1 = 11."
+   }
+  ],
+  "1-47-followUp": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "A",
+    "work": "For large n, 100n grows linearly while n² grows quadratically, so T1 grows slower than T2."
+   }
+  ],
+  "1-47-main": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "D",
+    "work": "Dominant term is 3n^2, so T(n) = O(n^2)."
+   }
+  ],
+  "1-48-followUp": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "C",
+    "work": "A AND B = FALSE; NOT(FALSE) = TRUE; TRUE OR FALSE = TRUE."
+   }
+  ],
+  "1-48-main": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "D",
+    "work": "Exactly one input TRUE is the exclusive OR function."
+   }
+  ],
+  "1-49-followUp": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "A",
+    "work": "20°S is Southern; 60°W is Western."
+   }
+  ],
+  "1-49-main": [
+   {
+    "model": "deepseek-v4.1-flash-1017",
+    "answer": "B",
+    "work": "30°N means north of the equator; 45°E means east of the Prime Meridian."
+   }
+  ],
+  "2-0-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "C",
+    "work": "15/25: divide numerator and denominator by 5 → 3/5."
+   }
+  ],
+  "2-0-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "C",
+    "work": "12/18: divide numerator and denominator by 6 → 2/3."
+   }
+  ],
+  "2-1-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "C",
+    "work": "40% of original = £48, so original = 48/0.4 = £120."
+   }
+  ],
+  "2-1-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "B",
+    "work": "25% of £80 = £20, so sale price = £80 - £20 = £60."
+   }
+  ],
+  "2-2-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "A",
+    "work": "5:4 = 20:g → g = 20×4/5 = 16"
+   }
+  ],
+  "2-2-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "A",
+    "work": "3:2 = 12:s → s = 12×2/3 = 8"
+   }
+  ],
+  "2-3-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "B",
+    "work": "5(x-2)=30 → x-2=6 → x=8"
+   }
+  ],
+  "2-3-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "C",
+    "work": "3x+7=22 → 3x=15 → x=5"
+   }
+  ],
+  "2-4-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "C",
+    "work": "Slope = (3-7)/(5-1) = -4/4 = -1"
+   }
+  ],
+  "2-4-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "D",
+    "work": "Slope = (13-5)/(6-2) = 8/4 = 2"
+   }
+  ],
+  "2-5-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "B",
+    "work": "Width = w, length = w+2, area = w(w+2) = 24."
+   }
+  ],
+  "2-5-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "C",
+    "work": "Factor: (x-2)(x-3)=0, so x=2 or x=3."
+   }
+  ],
+  "2-6-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "D",
+    "work": "Subtracting the second equation from the first: (3p+2n)-(p+2n)=8-4 → 2p=4 → p=2."
+   }
+  ],
+  "2-6-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "C",
+    "work": "Adding the two equations: (2x+y)+(x-y)=11+1 → 3x=12 → x=4."
+   }
+  ],
+  "2-7-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "C",
+    "work": "(5^2)^4 = 5^(2×4) = 5^8"
+   }
+  ],
+  "2-7-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "B",
+    "work": "(2^3)^2 = 2^(3×2) = 2^6"
+   }
+  ],
+  "2-8-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "C",
+    "work": "Starting with 5, after h hours: 5·2^h = 80 → 2^h = 16 → h = log₂(80/5)."
+   }
+  ],
+  "2-8-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "C",
+    "work": "2³ = 8, so log₂(8) = 3."
+   }
+  ],
+  "2-9-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "D",
+    "work": "Using Pythagorean theorem: other leg = sqrt(13² - 5²) = sqrt(169 - 25) = sqrt(144) = 12 cm."
+   }
+  ],
+  "2-9-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "B",
+    "work": "Hypotenuse = sqrt(6² + 8²) = sqrt(36 + 64) = sqrt(100) = 10 cm."
+   }
+  ],
+  "2-10-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "B",
+    "work": "Height = hypotenuse × sin(angle with ground) = 8 × sin 60°."
+   }
+  ],
+  "2-10-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "D",
+    "work": "sin A = opposite/hypotenuse = BC/AB = 5/13."
+   }
+  ],
+  "2-11-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "D",
+    "work": "Circumference = π × d = 3.14 × 10 = 31.4 m. Cost = 31.4 × £3 = £94.20."
+   }
+  ],
+  "2-11-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "B",
+    "work": "Area = π × r² = 3.14 × 25 = 78.5 cm²."
+   }
+  ],
+  "2-12-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "A",
+    "work": "a7 - a3 = 4d, so 27 - 11 = 16 = 4d, d = 4."
+   }
+  ],
+  "2-12-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "C",
+    "work": "a10 = 7 + 9(4) = 7 + 36 = 43."
+   }
+  ],
+  "2-13-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "D",
+    "work": "Median of 12,15,15,18,40 is the 3rd value = 15. Mean = (12+15+15+18+40)/5 = 100/5 = 20."
+   }
+  ],
+  "2-13-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "A",
+    "work": "Mode is 58 (appears 3 times). Median of 9 values is the 5th = 58."
+   }
+  ],
+  "2-14-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "C",
+    "work": "P(6 on first) = 1/6. P(odd on second) = 3/6 = 1/2. Independent events: 1/6 × 3/6 = 3/36 = 1/12."
+   }
+  ],
+  "2-14-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "B",
+    "work": "P(first red) = 3/8. Without replacement, P(second red) = 2/7. Multiply: 3/8 × 2/7 = 6/56 = 3/28."
+   }
+  ],
+  "2-15-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "D",
+    "work": "The limit depends on values near x=2, not at x=2. The line y=x+1 gives 2+1=3. The hole doesn't affect the limit."
+   }
+  ],
+  "2-15-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "B",
+    "work": "Factor: (x²-9)/(x-3) = (x-3)(x+3)/(x-3) = x+3 for x≠3. As x→3, this gives 3+3=6."
+   }
+  ],
+  "2-16-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "B",
+    "work": "Slope of line through (0,2) and (3,8) = (8-2)/(3-0) = 6/3 = 2. Since it's a straight line, f'(x) = 2 everywhere, including x=1."
+   }
+  ],
+  "2-16-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "A",
+    "work": "Average rate of change = (15-3)/(4-1) = 12/3 = 4. This is the best estimate given for the gradient of the tangent at x=1."
+   }
+  ],
+  "2-17-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "C",
+    "work": "d/dt sin(2t) = cos(2t) × 2 = 2cos(2t) by chain rule."
+   }
+  ],
+  "2-17-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "A",
+    "work": "d/dx (3x+1)^5 = 5(3x+1)^4 × 3 = 15(3x+1)^4 by chain rule."
+   },
+   {
+    "model": "glm-5.2",
+    "answer": "A",
+    "work": "dy/dx = 5(3x+1)^4 * 3 = 15(3x+1)^4"
+   }
+  ],
+  "2-18-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "D",
+    "work": "Displacement = ∫₀² 3t² dt = [t³]₀² = 8 - 0 = 8 m."
+   }
+  ],
+  "2-18-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "D",
+    "work": "∫₁³ 2x dx = [x²]₁³ = 9 - 1 = 8."
+   }
+  ],
+  "2-19-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "D",
+    "work": "4 m north + 4 m south cancel out, giving zero resultant displacement."
+   }
+  ],
+  "2-19-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "C",
+    "work": "5 east + 3 west = 2 east (subtract magnitudes, direction of larger vector)."
+   }
+  ],
+  "2-20-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "B",
+    "work": "45 minutes = 0.75 hours. Distance = 12 km/h × 0.75 h = 9 km."
+   }
+  ],
+  "2-20-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "B",
+    "work": "Average speed = 150 km ÷ 2 h = 75 km/h."
+   }
+  ],
+  "2-21-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "C",
+    "work": "F = ma = 4 kg × 5 m/s² = 20 N"
+   }
+  ],
+  "2-21-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "B",
+    "work": "a = F/m = 12 N / 4 kg = 3 m/s²"
+   }
+  ],
+  "2-22-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "B",
+    "work": "Initial momentum = 0.5 × 4 = +2 kg·m/s. Final momentum = 0.5 × (-4) = -2 kg·m/s. Change = -2 - 2 = -4 kg·m/s."
+   }
+  ],
+  "2-22-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "A",
+    "work": "Initial momentum = 2 × 3 = +6 kg·m/s. Final momentum = 2 × (-2) = -4 kg·m/s. Change = -4 - 6 = -10 kg·m/s."
+   }
+  ],
+  "2-23-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "D",
+    "work": "KE = ½mv². Same speed, so KE is proportional to mass. 4 kg / 1 kg = 4 times."
+   }
+  ],
+  "2-23-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "D",
+    "work": "Same mass, speed doubles (3→6). KE ∝ v², so (6/3)² = 4 times."
+   }
+  ],
+  "2-24-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "B",
+    "work": "R = V/I = 9/3 = 3 Ω"
+   }
+  ],
+  "2-24-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "B",
+    "work": "V = IR = 12 × 0.5 = 6 V"
+   }
+  ],
+  "2-25-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "D",
+    "work": "Parallel: R_total = (4×12)/(4+12) = 48/16 = 3 Ω. I = V/R = 12/3 = 4 A."
+   }
+  ],
+  "2-25-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "C",
+    "work": "Series: R_total = 3+6 = 9 Ω. I = V/R = 9/9 = 1 A (same current through both resistors in series)."
+   }
+  ],
+  "2-26-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "C",
+    "work": "Moments must balance: 10 × 0.5 = F × 2, so F = 5/2 = 2.5 N."
+   }
+  ],
+  "2-26-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "B",
+    "work": "Moments balance: 2 × 20 = 4 × d, so d = 40/4 = 10 cm to the right."
+   }
+  ],
+  "2-27-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "B",
+    "work": "mass = density × volume = 0.8 × 50 = 40 g"
+   }
+  ],
+  "2-27-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "D",
+    "work": "density = mass / volume = 240 / 30 = 8 g/cm³"
+   }
+  ],
+  "2-28-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "D",
+    "work": "Period T = 1/f. If f doubles, T halves."
+   }
+  ],
+  "2-28-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "C",
+    "work": "Frequency of 4 Hz means 4 complete cycles per second."
+   }
+  ],
+  "2-29-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "A",
+    "work": "From 8:00 am to 2:00 pm is 6 hours. 6 hours / 2 hours half-life = 3 half-lives. 640 → 320 → 160 → 80 atoms."
+   },
+   {
+    "model": "glm-5.2",
+    "answer": "A",
+    "work": "8:00 am to 2:00 pm = 6 hours = 3 half-lives. 640 / 2^3 = 640/8 = 80"
+   }
+  ],
+  "2-29-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "B",
+    "work": "15 days / 5 days half-life = 3 half-lives. 800 → 400 → 200 → 100 atoms."
+   }
+  ],
+  "2-30-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "B",
+    "work": "CH4 + 2O2 -> CO2 + 2H2O. Coefficients: 1, 2, 1, 2."
+   }
+  ],
+  "2-30-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "A",
+    "work": "2H2 + O2 -> 2H2O: 4H and 2O on each side. Correctly balanced."
+   }
+  ],
+  "2-31-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "D",
+    "work": "moles = mass / molar mass = 88 / 44 = 2 mol"
+   }
+  ],
+  "2-31-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "C",
+    "work": "mass = moles × molar mass = 0.25 × 18 = 4.5 g"
+   }
+  ],
+  "2-32-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "D",
+    "work": "Mg: 4.0/24 = 0.1667 mol. O2: 4.0/32 = 0.125 mol. Required O2 for all Mg: 0.1667/2 = 0.0833 mol. Available O2 = 0.125 mol > 0.0833, so O2 is in excess and Mg is limiting."
+   },
+   {
+    "model": "glm-5.2",
+    "answer": "D",
+    "work": "4.0 g Mg = 4/24 = 0.167 mol; 4.0 g O2 = 4/32 = 0.125 mol. Stoichiometric ratio needed: 2 mol Mg per 1 mol O2. For 0.125 mol O2, need 0.25 mol Mg, but only 0.167 mol Mg available. So Mg is limiting."
+   }
+  ],
+  "2-32-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "D",
+    "work": "H2: 2.0 mol. O2: 2.0 mol. Required O2 for all H2: 2.0/2 = 1.0 mol. Available O2 = 2.0 mol > 1.0, so O2 is in excess and H2 is limiting. Water formed: 2.0 mol H2 × (2 mol H2O / 2 mol H2) = 2.0 mol H2O."
+   }
+  ],
+  "2-33-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "D",
+    "work": "250 mL bottle: 12 g / 0.250 L = 48 g/L. 500 mL bottle: 20 g / 0.500 L = 40 g/L. The 250 mL drink is more concentrated at 48 g/L."
+   }
+  ],
+  "2-33-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "B",
+    "work": "20 g / 0.500 L = 40 g/L."
+   }
+  ],
+  "2-34-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "C",
+    "work": "pH = -log[H+]. For A: pH = -log(10^-2) = 2. For B: pH = -log(10^-5) = 5. Higher [H+] means more acidic and lower pH. So A is more acidic with pH 2 vs pH 5."
+   }
+  ],
+  "2-34-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "D",
+    "work": "pH = -log(1 × 10^-3) = 3."
+   }
+  ],
+  "2-35-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "C",
+    "work": "Zn goes from oxidation number 0 to +2 (loses electrons = oxidised). Cu2+ goes from +2 to 0 (gains electrons = reduced). Option C states exactly this."
+   }
+  ],
+  "2-35-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "D",
+    "work": "Mg goes from 0 to +2, losing electrons — that is oxidation. Option D correctly says Mg is oxidised, loses electrons, and its oxidation number rises from 0 to +2."
+   }
+  ],
+  "2-36-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "B",
+    "work": "Rate = 1.2 g / 20 s = 0.06 g/s. Next interval: 0.4 g / 20 s = 0.02 g/s, so the rate slows down over time."
+   }
+  ],
+  "2-36-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "A",
+    "work": "Mean rate = 0.24 mol / 40 s = 0.006 mol/s."
+   }
+  ],
+  "2-37-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "C",
+    "work": "Cylinder A is in 1.0 mol/L sugar (higher than 0.4 mol/L inside potato), so water leaves A by osmosis → A loses mass. Cylinder B is in 0.1 mol/L sugar (lower than 0.4 mol/L inside potato), so water enters B → B gains mass."
+   }
+  ],
+  "2-37-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "C",
+    "work": "Pure water has higher water potential (0 solute) than the cell (0.3 mol/L solute). Water moves down its water potential gradient into the cell, which has lower water potential due to its solutes."
+   }
+  ],
+  "2-38-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "C",
+    "work": "When light intensity increases, the rate of photosynthesis increases until another factor (e.g., CO₂ concentration or temperature) becomes limiting, causing the rate to plateau. This is the classic limiting factor concept."
+   }
+  ],
+  "2-38-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "B",
+    "work": "With CO₂ and water already plentiful, increasing light intensity initially raises the rate, but eventually another factor (e.g., CO₂ or temperature) becomes limiting, so the rate plateaus rather than rising indefinitely."
+   }
+  ],
+  "2-39-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "B",
+    "work": "Tt × Tt gives TT, Tt, Tt, tt. Tall requires at least one T, so TT, Tt, Tt are tall = 3 out of 4."
+   }
+  ],
+  "2-39-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "D",
+    "work": "Tt × tt gives Tt, Tt, tt, tt. Short is tt only = 2 out of 4 = 1/2."
+   }
+  ],
+  "2-40-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "C",
+    "work": "Meiosis halves the chromosome number. 8 ÷ 2 = 4 chromosomes per daughter cell."
+   }
+  ],
+  "2-40-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "C",
+    "work": "Mitosis produces daughter cells identical to the parent cell, so 8 chromosomes, genetically identical."
+   }
+  ],
+  "2-41-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "C",
+    "work": "10% of 10,000 = 1,000 units passed to the rabbit."
+   }
+  ],
+  "2-41-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "A",
+    "work": "Energy flows from producer to consumer, with heat loss at each transfer step."
+   }
+  ],
+  "2-42-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "none",
+    "work": "Midpoint method: %ΔQ = (260-200)/((260+200)/2) = 60/230 ≈ 0.2609. %ΔP = (8-10)/((8+10)/2) = -2/9 ≈ -0.2222. Elasticity = 0.2609/0.2222 ≈ 1.174. None of the options match this value."
+   },
+   {
+    "model": "glm-5.2",
+    "answer": "none",
+    "work": "Arc elasticity = |((260-200)/((260+200)/2)) / ((8-10)/((8+10)/2))| = |(60/230) / (-2/9)| = |0.2609 / -0.2222| = 1.174. This does not match any option closely."
+   }
+  ],
+  "2-42-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "C",
+    "work": "Midpoint method: %ΔQ = (450-500)/((450+500)/2) = -50/475 ≈ -0.1053. %ΔP = (2.20-2)/((2.20+2)/2) = 0.20/2.10 ≈ 0.0952. Elasticity = 0.1053/0.0952 ≈ 1.11."
+   }
+  ],
+  "2-43-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "D",
+    "work": "Opportunity cost is the next best alternative forgone. Growing wheat means giving up the corn that could have been grown."
+   }
+  ],
+  "2-43-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "B",
+    "work": "Opportunity cost is the next best alternative forgone. Choosing the concert ticket means giving up the book."
+   }
+  ],
+  "2-44-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "D",
+    "work": "Compound interest formula: P × (1 + r)^n = 500 × 1.04^3"
+   }
+  ],
+  "2-44-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "A",
+    "work": "2000 × 1.05^2 = 2000 × 1.1025 = 2205"
+   }
+  ],
+  "2-45-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "B",
+    "work": "An increase in demand at every price is represented by a rightward shift of the demand curve."
+   }
+  ],
+  "2-45-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "C",
+    "work": "The law of demand states that as price rises, quantity demanded falls, ceteris paribus."
+   }
+  ],
+  "2-46-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "A",
+    "work": "10110 in binary = 1×16 + 0×8 + 1×4 + 1×2 + 0×1 = 16+4+2 = 22."
+   }
+  ],
+  "2-46-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "A",
+    "work": "13 = 8+4+1 = 1101 in binary."
+   }
+  ],
+  "2-47-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "B",
+    "work": "2^n dominates n^3 asymptotically, so h(n) = O(2^n)."
+   }
+  ],
+  "2-47-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "D",
+    "work": "For n≥1: 3n²+5n ≤ 3n²+5n² = 8n², so f(n)=O(g(n)) with c=8, n₀=1."
+   }
+  ],
+  "2-48-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "several",
+    "work": "L = (X OR Y) AND (NOT Z). For L=0, either (X OR Y)=0 or (NOT Z)=0 (i.e., Z=1). Option A: (0 OR 1) AND (NOT 1) = 1 AND 0 = 0. ✓ Option C: (1 OR 0) AND (NOT 1) = 1 AND 0 = 0. ✓ Both A and C give L=0."
+   },
+   {
+    "model": "glm-5.2",
+    "answer": "several",
+    "work": "L = (X OR Y) AND (NOT Z). For L=0, either (X OR Y)=0 or (NOT Z)=0. (X OR Y)=0 means X=0,Y=0. (NOT Z)=0 means Z=1. Check options: A: Z=1 so L=0. B: X=0,Y=0 so L=0. C: Z=1 so L=0. D: X=1,Y=1,Z=0 gives L=1."
+   }
+  ],
+  "2-48-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "D",
+    "work": "P = (A AND B) OR (NOT C). A=1, B=0, C=1. (1 AND 0) = 0. NOT 1 = 0. 0 OR 0 = 0. So P = 0."
+   }
+  ],
+  "2-49-followUp": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "B",
+    "work": "Both on 20°S. Longitude difference: 150°W to 30°W = 120°. Going from 150°W to 30°W means moving eastward (toward the Prime Meridian). So Q is 120° east of P."
+   }
+  ],
+  "2-49-main": [
+   {
+    "model": "qwen4-35b-a3b",
+    "answer": "C",
+    "work": "Both on 30°N. Longitude difference: 100°E - 40°E = 60°. Going from 40°E to 100°E means moving further east. So B is 60° east of A."
+   }
+  ]
+ }
+}

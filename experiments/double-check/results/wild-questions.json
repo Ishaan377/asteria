@@ -1,0 +1,3839 @@
+{
+ "ranAt": "2026-12-27T12:55:27.402Z",
+ "refused": 3,
+ "questions": [
+  {
+   "id": "0-0-followUp",
+   "writer": "gemma-4-31b-it",
+   "concept": "Simplifying fractions",
+   "prompt": "Which of the following is the simplest form of 15/25?",
+   "options": [
+    "5/10",
+    "3/5",
+    "10/10",
+    "5/3"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "0-0-main",
+   "writer": "gemma-4-31b-it",
+   "concept": "Simplifying fractions",
+   "prompt": "Simplify the fraction 12/18 to its lowest terms.",
+   "options": [
+    "6/9",
+    "2/3",
+    "3/2",
+    "2/1"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "0-1-followUp",
+   "writer": "gemma-4-31b-it",
+   "concept": "Percentages of an amount",
+   "prompt": "A bag of sweets contains 80 pieces. 20% of them are red. How many red sweets are there?",
+   "options": [
+    "100",
+    "4",
+    "60",
+    "16"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "0-1-main",
+   "writer": "gemma-4-31b-it",
+   "concept": "Percentages of an amount",
+   "prompt": "What is 15% of 60?",
+   "options": [
+    "9",
+    "0.15",
+    "1.5",
+    "75"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "0-2-followUp",
+   "writer": "gemma-4-31b-it",
+   "concept": "Ratio and proportion",
+   "prompt": "The ratio of blue beads to red beads in a jar is 5:2. If there are 35 beads in total, how many are blue?",
+   "options": [
+    "17.5",
+    "25",
+    "14",
+    "70"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "0-2-main",
+   "writer": "gemma-4-31b-it",
+   "concept": "Ratio and proportion",
+   "prompt": "A recipe for a drink uses 2 parts orange juice and 3 parts lemonade. If you use 120ml of orange juice, how much lemonade should you use?",
+   "options": [
+    "80ml",
+    "150ml",
+    "240ml",
+    "180ml"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "0-3-followUp",
+   "writer": "gemma-4-31b-it",
+   "concept": "Solving linear equations",
+   "prompt": "Solve for x: 4x + 7 = 31",
+   "options": [
+    "x = 24",
+    "x = 9.5",
+    "x = 15.5",
+    "x = 6"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "0-3-main",
+   "writer": "gemma-4-31b-it",
+   "concept": "Solving linear equations",
+   "prompt": "Solve for x: 3x - 5 = 10",
+   "options": [
+    "x = 15",
+    "x = 8.33",
+    "x = 1.67",
+    "x = 5"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "0-4-followUp",
+   "writer": "gemma-4-31b-it",
+   "concept": "Slope of a line",
+   "prompt": "A line passes through (1, 2) and (5, -2). What is its slope?",
+   "options": [
+    "1",
+    "-1",
+    "1.5",
+    "-4"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "0-4-main",
+   "writer": "gemma-4-31b-it",
+   "concept": "Slope of a line",
+   "prompt": "What is the slope of the line that passes through the points (2, 5) and (4, 11)?",
+   "options": [
+    "6",
+    "1/3",
+    "3",
+    "8"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "0-5-followUp",
+   "writer": "gemma-4-31b-it",
+   "concept": "Quadratic equations",
+   "prompt": "Solve for x: x^2 - 5x - 6 = 0",
+   "options": [
+    "x = 5, x = 1",
+    "x = -1, x = 6",
+    "x = 1, x = -6",
+    "x = 0, x = 7"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "0-5-main",
+   "writer": "gemma-4-31b-it",
+   "concept": "Quadratic equations",
+   "prompt": "Solve for x: x^2 + x - 6 = 0",
+   "options": [
+    "x = 1, x = -6",
+    "x = 0, x = 1",
+    "x = 2, x = -3",
+    "x = -2, x = 3"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "0-6-followUp",
+   "writer": "gemma-4-31b-it",
+   "concept": "Simultaneous equations",
+   "prompt": "Solve the following system of equations: 2x + y = 7 and x + y = 4. What is the value of x?",
+   "options": [
+    "1",
+    "3",
+    "11",
+    "2"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "0-6-main",
+   "writer": "gemma-4-31b-it",
+   "concept": "Simultaneous equations",
+   "prompt": "Solve the following system of equations: x + y = 10 and x - y = 2. What is the value of x?",
+   "options": [
+    "8",
+    "4",
+    "6",
+    "12"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "0-7-followUp",
+   "writer": "gemma-4-31b-it",
+   "concept": "Indices and powers",
+   "prompt": "Simplify the expression: 2^5",
+   "options": [
+    "25",
+    "10",
+    "32",
+    "7"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "0-7-main",
+   "writer": "gemma-4-31b-it",
+   "concept": "Indices and powers",
+   "prompt": "Simplify the expression: 3^4",
+   "options": [
+    "7",
+    "64",
+    "81",
+    "12"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "0-8-followUp",
+   "writer": "gemma-4-31b-it",
+   "concept": "Logarithms",
+   "prompt": "What is the value of log_5(125)?",
+   "options": [
+    "120",
+    "625",
+    "25",
+    "3"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "0-8-main",
+   "writer": "gemma-4-31b-it",
+   "concept": "Logarithms",
+   "prompt": "What is the value of log_2(16)?",
+   "options": [
+    "32",
+    "8",
+    "4",
+    "12"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "0-9-followUp",
+   "writer": "gemma-4-31b-it",
+   "concept": "Pythagoras' theorem",
+   "prompt": "A right-angled triangle has a hypotenuse of 13 cm and one other side of 5 cm. What is the length of the remaining side?",
+   "options": [
+    "12 cm",
+    "144 cm",
+    "8 cm",
+    "18 cm"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "0-9-main",
+   "writer": "gemma-4-31b-it",
+   "concept": "Pythagoras' theorem",
+   "prompt": "A right-angled triangle has two shorter sides of length 3 cm and 4 cm. What is the length of the longest side (the hypotenuse)?",
+   "options": [
+    "25 cm",
+    "5 cm",
+    "7 cm",
+    "1 cm"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "0-10-followUp",
+   "writer": "gemma-4-31b-it",
+   "concept": "Trigonometry in right triangles",
+   "prompt": "In a right triangle, the side opposite to angle A is 4 cm and the hypotenuse is 5 cm. What is the value of cos(A)?",
+   "options": [
+    "0.8",
+    "1.25",
+    "0.6",
+    "1.66"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "0-10-main",
+   "writer": "gemma-4-31b-it",
+   "concept": "Trigonometry in right triangles",
+   "prompt": "In a right triangle, the side adjacent to angle A is 3 cm and the hypotenuse is 5 cm. What is the value of cos(A)?",
+   "options": [
+    "0.6",
+    "0.75",
+    "1.66",
+    "0.8"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "0-11-followUp",
+   "writer": "gemma-4-31b-it",
+   "concept": "Area and circumference of circles",
+   "prompt": "A circle has a diameter of 8 m. What is its area?",
+   "options": [
+    "32 pi m^2",
+    "16 pi m^2",
+    "64 pi m^2",
+    "8 pi m^2"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "0-11-main",
+   "writer": "gemma-4-31b-it",
+   "concept": "Area and circumference of circles",
+   "prompt": "A circle has a radius of 5 cm. What is its area?",
+   "options": [
+    "10 pi cm^2",
+    "25 pi cm^2",
+    "50 pi cm^2",
+    "15.7 cm^2"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "0-12-followUp",
+   "writer": "gemma-4-31b-it",
+   "concept": "Arithmetic sequences",
+   "prompt": "In an arithmetic sequence, the first term is 7 and the common difference is 2. What is the 5th term?",
+   "options": [
+    "15",
+    "19",
+    "11",
+    "40"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "0-12-main",
+   "writer": "gemma-4-31b-it",
+   "concept": "Arithmetic sequences",
+   "prompt": "In an arithmetic sequence, the first term is 4 and the common difference is 2. What is the 4th term?",
+   "options": [
+    "10",
+    "14",
+    "20",
+    "4"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "0-13-followUp",
+   "writer": "gemma-4-31b-it",
+   "concept": "Mean, median and mode",
+   "prompt": "A set of 4 numbers has a sum of 24. What is the mean of this set?",
+   "options": [
+    "6",
+    "4",
+    "20",
+    "24"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "0-13-main",
+   "writer": "gemma-4-31b-it",
+   "concept": "Mean, median and mode",
+   "prompt": "Find the mean of the following data set: 3, 5, 5, 6, 11",
+   "options": [
+    "6",
+    "5",
+    "30"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "0-14-followUp",
+   "writer": "gemma-4-31b-it",
+   "concept": "Probability of combined events",
+   "prompt": "A bag contains 3 red marbles and 7 blue marbles. If one marble is drawn at random, what is the probability it is NOT red?",
+   "options": [
+    "1/3",
+    "4/10",
+    "3/10",
+    "7/10"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "0-14-main",
+   "writer": "gemma-4-31b-it",
+   "concept": "Probability of combined events",
+   "prompt": "A fair six-sided die is rolled. What is the probability of rolling a 2 or a 5?",
+   "options": [
+    "1/6",
+    "2/6",
+    "1/36",
+    "1/3"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "0-15-followUp",
+   "writer": "gemma-4-31b-it",
+   "concept": "Limits",
+   "prompt": "What is the limit of f(x) = (x^2 - 9) / (x - 3) as x approaches 3?",
+   "options": [
+    "Undefined",
+    "6",
+    "3",
+    "0"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "0-15-main",
+   "writer": "gemma-4-31b-it",
+   "concept": "Limits",
+   "prompt": "What is the limit of f(x) = (x^2 - 4) / (x - 2) as x approaches 2?",
+   "options": [
+    "4",
+    "Undefined",
+    "2",
+    "0"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "0-16-followUp",
+   "writer": "gemma-4-31b-it",
+   "concept": "The derivative",
+   "prompt": "If a function represents the position of an object over time, what does the derivative of this function represent?",
+   "options": [
+    "The instantaneous velocity of the object",
+    "The starting position of the object",
+    "The total distance traveled",
+    "The average speed over the entire trip"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "0-16-main",
+   "writer": "gemma-4-31b-it",
+   "concept": "The derivative",
+   "prompt": "What does the derivative of a function f(x) represent at a specific point x = a?",
+   "options": [
+    "The value of the function f(a)",
+    "The average rate of change over the interval [0, a]",
+    "The slope of the tangent line to the curve at x = a",
+    "The area under the curve from 0 to a"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "0-17-followUp",
+   "writer": "gemma-4-31b-it",
+   "concept": "The chain rule",
+   "prompt": "Find the derivative of y = sin(4x) with respect to x.",
+   "options": [
+    "4x cos(4x)",
+    "cos(4x)",
+    "4sin(4x)",
+    "2cos(4x)"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "0-17-main",
+   "writer": "gemma-4-31b-it",
+   "concept": "The chain rule",
+   "prompt": "Find the derivative of y = (x^2 + 1)^2 with respect to x.",
+   "options": [
+    "2x",
+    "2x(x^2 + 1)",
+    "(x^2 + 1)(x^2 + 1)",
+    "(x^2 + 1)"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "0-18-followUp",
+   "writer": "gemma-4-31b-it",
+   "concept": "Definite integrals",
+   "prompt": "Evaluate the definite integral of 3x^2 from x = 0 to x = 2.",
+   "options": [
+    "12",
+    "6",
+    "8",
+    "-8"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "0-18-main",
+   "writer": "gemma-4-31b-it",
+   "concept": "Definite integrals",
+   "prompt": "Evaluate the definite integral of 2x from x = 1 to x = 3.",
+   "options": [
+    "4",
+    "2",
+    "8",
+    "6"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "0-19-followUp",
+   "writer": "gemma-4-31b-it",
+   "concept": "Vectors",
+   "prompt": "Two forces, 8 N and 6 N, act on a point at a right angle to each other. What is the magnitude of the net force?",
+   "options": [
+    "2 N",
+    "14 N",
+    "10 N",
+    "48 N"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "0-19-main",
+   "writer": "gemma-4-31b-it",
+   "concept": "Vectors",
+   "prompt": "A plane flies 40 km North and then 30 km East. What is the magnitude of the resultant displacement vector?",
+   "options": [
+    "70 km",
+    "1200 km",
+    "10 km",
+    "50 km"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "0-20-followUp",
+   "writer": "gemma-4-31b-it",
+   "concept": "Speed, distance and time",
+   "prompt": "A cyclist covers a distance of 45 km in 3 hours. What was the cyclist's average speed?",
+   "options": [
+    "135 km/h",
+    "42 km/h",
+    "1.5 km/h",
+    "15 km/h"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "0-20-main",
+   "writer": "gemma-4-31b-it",
+   "concept": "Speed, distance and time",
+   "prompt": "A car travels at a constant speed of 60 km/h for 2.5 hours. What is the total distance traveled?",
+   "options": [
+    "36 km",
+    "62.5 km",
+    "150 km",
+    "24 km"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "0-21-followUp",
+   "writer": "gemma-4-31b-it",
+   "concept": "Newton's second law",
+   "prompt": "An object is accelerating at 2 m/s^2. If the net force acting on it is 12 N, what is the mass of the object?",
+   "options": [
+    "24 kg",
+    "6 kg",
+    "0.16 kg",
+    "10 kg"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "0-21-main",
+   "writer": "gemma-4-31b-it",
+   "concept": "Newton's second law",
+   "prompt": "A constant net force of 20 N is applied to a 5 kg object. What is the acceleration of the object?",
+   "options": [
+    "4 m/s^2",
+    "0.25 m/s^2",
+    "100 m/s^2",
+    "15 m/s^2"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "0-22-followUp",
+   "writer": "gemma-4-31b-it",
+   "concept": "Momentum",
+   "prompt": "An object has a momentum of 20 kg m/s. If its mass is 4 kg, what is its velocity?",
+   "options": [
+    "16 kg m/s",
+    "5 m/s",
+    "80 m/s",
+    "0.2 m/s"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "0-22-main",
+   "writer": "gemma-4-31b-it",
+   "concept": "Momentum",
+   "prompt": "A 2 kg ball moves at a constant velocity of 3 m/s. What is the momentum of the ball?",
+   "options": [
+    "0 kg m/s",
+    "5 kg m/s",
+    "1.5 kg m/s",
+    "6 kg m/s"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "0-24-followUp",
+   "writer": "gemma-4-31b-it",
+   "concept": "Ohm's law",
+   "prompt": "A circuit has a total resistance of 12 ohms and a current of 3 A flowing through it. What is the voltage of the power source?",
+   "options": [
+    "48 V",
+    "16 V",
+    "12 V",
+    "4 V"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "0-24-main",
+   "writer": "gemma-4-31b-it",
+   "concept": "Ohm's law",
+   "prompt": "A 24 V battery is connected to a resistor of 2 ohms. What is the current flowing through the circuit?",
+   "options": [
+    "12 A",
+    "17 A",
+    "2 A",
+    "60 A"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "0-25-followUp",
+   "writer": "gemma-4-31b-it",
+   "concept": "Resistors in series and parallel",
+   "prompt": "Two resistors of 10Ω and 10Ω are connected in parallel. What is the total resistance?",
+   "options": [
+    "20Ω",
+    "1Ω",
+    "5Ω",
+    "10Ω"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "0-25-main",
+   "writer": "gemma-4-31b-it",
+   "concept": "Resistors in series and parallel",
+   "prompt": "Three resistors with values of 2Ω, 4Ω, and 6Ω are connected in parallel. What is the total resistance of the circuit?",
+   "options": [
+    "2Ω",
+    "1.9Ω",
+    "12Ω",
+    "0.5Ω"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "0-26-followUp",
+   "writer": "gemma-4-31b-it",
+   "concept": "Moments and levers",
+   "prompt": "A lever is balanced with a 50 N force acting at 0.2 m from the pivot. If the force is increased to 100 N, what must happen to the distance from the pivot to maintain balance (assuming the other side remains unchanged)?",
+   "options": [
+    "Decrease to 0.1 m",
+    "Increase to 0.4 m",
+    "Stay at 0.2 m",
+    "Decrease to 0.05 m"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "0-26-main",
+   "writer": "gemma-4-31b-it",
+   "concept": "Moments and levers",
+   "prompt": "A 20 N weight is placed 0.4 m from the pivot of a balanced lever. To keep the lever balanced, where should a 10 N weight be placed on the opposite side?",
+   "options": [
+    "0.8 m",
+    "0.4 m",
+    "0.2 m",
+    "1.6 m"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "0-27-followUp",
+   "writer": "gemma-4-31b-it",
+   "concept": "Density",
+   "prompt": "An object has a density of 5 g/cm^3 and a volume of 10 cm^3. What is the mass of the object?",
+   "options": [
+    "2 g",
+    "50 g",
+    "15 g",
+    "0.5 g"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "0-27-main",
+   "writer": "gemma-4-31b-it",
+   "concept": "Density",
+   "prompt": "A block of aluminum has a mass of 54 g and a volume of 20 cm^3. What is its density?",
+   "options": [
+    "1080 g/cm^3",
+    "74 g/cm^3",
+    "0.37 cm^3/g",
+    "2.7 g/cm^3"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "0-28-followUp",
+   "writer": "gemma-4-31b-it",
+   "concept": "Waves and frequency",
+   "prompt": "A sound wave travels at 340 m/s. If the frequency of the sound is 170 Hz, what is its wavelength?",
+   "options": [
+    "2 m",
+    "0.5 m",
+    "57,800 m",
+    "170 m"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "0-28-main",
+   "writer": "gemma-4-31b-it",
+   "concept": "Waves and frequency",
+   "prompt": "A wave has a frequency of 5 Hz and a wavelength of 2 meters. What is the speed of the wave?",
+   "options": [
+    "10 m/s",
+    "7 m/s",
+    "0.4 m/s",
+    "2.5 m/s"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "0-29-followUp",
+   "writer": "gemma-4-31b-it",
+   "concept": "Half-life",
+   "prompt": "A sample of a radioactive isotope has a half-life of 10 years. If the starting mass is 50g, how much remains after 20 years?",
+   "options": [
+    "35g",
+    "25g",
+    "12.5g"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "0-29-main",
+   "writer": "gemma-4-31b-it",
+   "concept": "Half-life",
+   "prompt": "A 100g sample of a radioactive substance has a half-life of 10 years. How much of the substance remains after 10 years?",
+   "options": [
+    "50g",
+    "25g",
+    "10g",
+    "100g"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "0-30-followUp",
+   "writer": "gemma-4-31b-it",
+   "concept": "Balancing chemical equations",
+   "prompt": "Balance the following chemical equation: Mg + HCl -> MgCl2 + H2. Which of the following sets of coefficients correctly balances this equation?",
+   "options": [
+    "2, 2, 1, 1",
+    "1, 1, 1, 1",
+    "1, 2, 1, 2",
+    "1, 2, 1, 1"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "0-30-main",
+   "writer": "gemma-4-31b-it",
+   "concept": "Balancing chemical equations",
+   "prompt": "Balance the following chemical equation: H2 + O2 -> H2O. What are the correct coefficients for the reactants and products (in order)?",
+   "options": [
+    "2, 2, 2",
+    "1, 2, 1",
+    "2, 1, 2",
+    "1, 1, 1"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "0-31-followUp",
+   "writer": "gemma-4-31b-it",
+   "concept": "Moles and molar mass",
+   "prompt": "A sample of water (H2O) contains 3.0 moles. If the molar mass of H2O is 18.0 g/mol, what is the mass of the sample?",
+   "options": [
+    "3.0 g",
+    "0.167 g",
+    "54.0 g",
+    "6.0 g"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "0-31-main",
+   "writer": "gemma-4-31b-it",
+   "concept": "Moles and molar mass",
+   "prompt": "How many moles are present in 44.0 g of carbon dioxide (CO2), given that the molar mass of CO2 is 44.0 g/mol?",
+   "options": [
+    "0.023 mol",
+    "1.0 mol",
+    "44.0 mol",
+    "1936 mol"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "0-33-followUp",
+   "writer": "gemma-4-31b-it",
+   "concept": "Concentration of a solution",
+   "prompt": "A student prepares a solution by dissolving 4.0 g of salt into 20 mL of water. What is the concentration of the solution in g/mL?",
+   "options": [
+    "0.20 g/mL",
+    "0.10 g/mL",
+    "0.25 g/mL",
+    "4.0 g/mL"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "0-33-main",
+   "writer": "gemma-4-31b-it",
+   "concept": "Concentration of a solution",
+   "prompt": "A solution contains 5.0 g of sugar dissolved in 25 mL of water. What is the concentration of the solution in g/mL?",
+   "options": [
+    "0.18 g/mL",
+    "0.10 g/mL",
+    "5.0 g/mL",
+    "0.20 g/mL"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "0-34-followUp",
+   "writer": "gemma-4-31b-it",
+   "concept": "pH and acidity",
+   "prompt": "Which of the following solutions is the most acidic?",
+   "options": [
+    "Solution B: pH = 5",
+    "Solution A: pH = 2",
+    "Solution C: pH = 7",
+    "Solution D: pH = 12"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "0-34-main",
+   "writer": "gemma-4-31b-it",
+   "concept": "pH and acidity",
+   "prompt": "A solution has a pH of 3. If the pH is increased to 4, what happens to the acidity of the solution?",
+   "options": [
+    "The acidity decreases.",
+    "The acidity stays the same.",
+    "The acidity increases.",
+    "The solution becomes exactly 10 times more acidic."
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "0-35-followUp",
+   "writer": "gemma-4-31b-it",
+   "concept": "Oxidation and reduction",
+   "prompt": "Which of the following processes describes reduction?",
+   "options": [
+    "A neutral atom loses an electron to become a positive ion.",
+    "An ion gains an electron, decreasing its oxidation state.",
+    "A species loses electrons to another atom.",
+    "An atom gains oxygen atoms during a reaction."
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "0-35-main",
+   "writer": "gemma-4-31b-it",
+   "concept": "Oxidation and reduction",
+   "prompt": "In the reaction: Zn(s) + Cu^2+(aq) -> Zn^2+(aq) + Cu(s), which species is being oxidized?",
+   "options": [
+    "Cu^2+",
+    "Zn^2+",
+    "Cu",
+    "Zn"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "0-36-followUp",
+   "writer": "gemma-4-31b-it",
+   "concept": "Rates of reaction",
+   "prompt": "In a reaction, the concentration of a reactant decreases from 1.2 mol/dm^3 to 0.4 mol/dm^3 in 20 seconds. What is the average rate of disappearance of the reactant in mol/dm^3/s?",
+   "options": [
+    "0.04",
+    "0.08",
+    "0.06",
+    "16"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "0-36-main",
+   "writer": "gemma-4-31b-it",
+   "concept": "Rates of reaction",
+   "prompt": "A reaction produces 0.6 mol of product over 30 seconds. What is the average rate of reaction in mol/s?",
+   "options": [
+    "0.02",
+    "18",
+    "30",
+    "0.6"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "0-37-followUp",
+   "writer": "gemma-4-31b-it",
+   "concept": "Osmosis",
+   "prompt": "A plant cell is placed in a beaker of pure distilled water. Which of the following describes the result of osmosis?",
+   "options": [
+    "The cell remains the same size",
+    "Sucrose leaves the cell to balance the water",
+    "Water enters the cell, causing it to swell",
+    "Water leaves the cell, causing it to shrink"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "0-37-main",
+   "writer": "gemma-4-31b-it",
+   "concept": "Osmosis",
+   "prompt": "A semi-permeable membrane separates two solutions. Side A contains a 10% sucrose solution and Side B contains a 2% sucrose solution. In which direction will the net movement of water occur?",
+   "options": [
+    "From Side B to Side A",
+    "No net movement occurs",
+    "From Side A to Side B",
+    "Water moves in both directions equally"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "0-38-followUp",
+   "writer": "gemma-4-31b-it",
+   "concept": "Photosynthesis",
+   "prompt": "Which gas is absorbed from the air by a plant to be used as a raw material for photosynthesis?",
+   "options": [
+    "Nitrogen",
+    "Oxygen",
+    "Carbon dioxide",
+    "Glucose"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "0-38-main",
+   "writer": "gemma-4-31b-it",
+   "concept": "Photosynthesis",
+   "prompt": "What are the primary requirements for a plant to carry out photosynthesis?",
+   "options": [
+    "Nitrogen, water, and light",
+    "Oxygen and glucose",
+    "Carbon dioxide, water, and light",
+    "Oxygen, water, and light"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "0-39-followUp",
+   "writer": "gemma-4-31b-it",
+   "concept": "Punnett squares",
+   "prompt": "A scientist crosses a homozygous dominant (AA) organism with a homozygous recessive (aa) organism. What percentage of the offspring will show the recessive phenotype?",
+   "options": [
+    "0%",
+    "100%",
+    "50%",
+    "25%"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "0-39-main",
+   "writer": "gemma-4-31b-it",
+   "concept": "Punnett squares",
+   "prompt": "In pea plants, purple flowers (P) are dominant and white flowers (p) are recessive. If two heterozygous (Pp) plants are crossed, what is the probability that an offspring will have white flowers?",
+   "options": [
+    "25%",
+    "100%",
+    "50%",
+    "75%"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "0-40-followUp",
+   "writer": "gemma-4-31b-it",
+   "concept": "Mitosis and meiosis",
+   "prompt": "Which of the following best describes the genetic relationship between a parent cell and its daughter cells after meiosis?",
+   "options": [
+    "The daughter cells have double the chromosomes of the parent cell.",
+    "The daughter cells have the same number of chromosomes as the parent cell.",
+    "The daughter cells are genetically identical to the parent cell.",
+    "The daughter cells are genetically unique and have half the chromosomes of the parent cell."
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "0-40-main",
+   "writer": "gemma-4-31b-it",
+   "concept": "Mitosis and meiosis",
+   "prompt": "A cell with 10 chromosomes undergoes mitosis. How many chromosomes will be in each of the resulting daughter cells?",
+   "options": [
+    "10",
+    "5",
+    "40",
+    "20"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "0-41-followUp",
+   "writer": "gemma-4-31b-it",
+   "concept": "Food chains and energy",
+   "prompt": "A field of wildflowers contains 50,000 kJ of energy. If butterflies eat the wildflowers and spiders eat the butterflies, how much energy is typically available for the spiders?",
+   "options": [
+    "500 kJ",
+    "50,000 kJ",
+    "5,000 kJ",
+    "45,000 kJ"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "0-41-main",
+   "writer": "gemma-4-31b-it",
+   "concept": "Food chains and energy",
+   "prompt": "In a simple food chain (Grass -> Grasshopper -> Frog -> Hawk), approximately how much of the energy available in the grass is passed on to the frog?",
+   "options": [
+    "100%",
+    "1%",
+    "90%",
+    "10%"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "0-42-followUp",
+   "writer": "gemma-4-31b-it",
+   "concept": "Price elasticity of demand",
+   "prompt": "A streaming service currently has 1,000 subscribers at a monthly fee of $10. If they increase the fee to $12, the number of subscribers falls to 700. Using the midpoint method, how would you describe the price elasticity of demand for this service?",
+   "options": [
+    "Perfectly Inelastic",
+    "Unitary",
+    "Elastic",
+    "Inelastic"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "0-42-main",
+   "writer": "gemma-4-31b-it",
+   "concept": "Price elasticity of demand",
+   "prompt": "A bakery sells cupcakes for $3.00 each and sells 100 per day. When they raise the price to $3.60, the quantity demanded drops to 80 per day. What is the price elasticity of demand (PED) using the midpoint method?",
+   "options": [
+    "2.0",
+    "0.67",
+    "1.5",
+    "-1.5"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "0-43-followUp",
+   "writer": "gemma-4-31b-it",
+   "concept": "Opportunity cost",
+   "prompt": "A city decides to use a vacant plot of land to build a public park. The land could have instead been used to build a parking garage that would have generated $5,000 in monthly revenue for the city. What is the opportunity cost of building the park?",
+   "options": [
+    "$5,000 in monthly revenue",
+    "The cost of constructing the park",
+    "The public park",
+    "The vacant plot of land"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "0-43-main",
+   "writer": "gemma-4-31b-it",
+   "concept": "Opportunity cost",
+   "prompt": "Sarah has $20. She can either buy a movie ticket for $20 or a book for $20. She chooses to buy the movie ticket. What is the opportunity cost of her decision?",
+   "options": [
+    "Zero",
+    "The book",
+    "The movie ticket",
+    "$20"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "0-44-followUp",
+   "writer": "gemma-4-31b-it",
+   "concept": "Compound interest",
+   "prompt": "An investment of $2,000 grows at a rate of 10% compounded annually. What is the total value after 2 years?",
+   "options": [
+    "$2,400",
+    "$2,200",
+    "$2,420",
+    "$2,210"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "0-44-main",
+   "writer": "gemma-4-31b-it",
+   "concept": "Compound interest",
+   "prompt": "A savings account starts with $1,000 and earns 5% interest compounded annually. How much money is in the account after 2 years?",
+   "options": [
+    "$1,102.50",
+    "$1,105",
+    "$1,050",
+    "$1,100"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "0-45-followUp",
+   "writer": "gemma-4-31b-it",
+   "concept": "Supply and demand",
+   "prompt": "A new manufacturing technology allows companies to produce smartphones much more cheaply and in larger quantities. Assuming consumer preference stays the same, how does this affect the market equilibrium?",
+   "options": [
+    "The equilibrium price increases.",
+    "The equilibrium price decreases.",
+    "The equilibrium price remains the same, but quantity demanded drops.",
+    "The demand curve shifts to the right to match the new supply."
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "0-45-main",
+   "writer": "gemma-4-31b-it",
+   "concept": "Supply and demand",
+   "prompt": "A sudden trend makes a specific brand of sneakers much more popular, but the number of sneakers available in stores remains the same. What is the most likely immediate effect on the market?",
+   "options": [
+    "The equilibrium price increases.",
+    "The equilibrium price decreases.",
+    "The price remains the same because the supply hasn't changed.",
+    "The quantity supplied increases immediately to match the demand."
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "0-46-followUp",
+   "writer": "gemma-4-31b-it",
+   "concept": "Binary numbers",
+   "prompt": "What is the decimal value of the binary number 110?",
+   "options": [
+    "110",
+    "6",
+    "100",
+    "7"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "0-46-main",
+   "writer": "gemma-4-31b-it",
+   "concept": "Binary numbers",
+   "prompt": "What is the decimal value of the binary number 101?",
+   "options": [
+    "101",
+    "110",
+    "6",
+    "5"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "0-47-followUp",
+   "writer": "gemma-4-31b-it",
+   "concept": "Big O notation",
+   "prompt": "An algorithm has a runtime described by the expression T(n) = 3n^2 + 5n + 10. What is its Big O complexity?",
+   "options": [
+    "O(n^3)",
+    "O(3n^2)",
+    "O(n)",
+    "O(n^2)"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "0-47-main",
+   "writer": "gemma-4-31b-it",
+   "concept": "Big O notation",
+   "prompt": "Which of the following represents the tightest upper bound (Big O) for the time complexity of an algorithm that consists of a single loop running from 1 to n, and inside that loop, another loop that runs from 1 to n?",
+   "options": [
+    "O(2n)",
+    "O(log n)",
+    "O(n^2)",
+    "O(n)"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "0-48-followUp",
+   "writer": "gemma-4-31b-it",
+   "concept": "Boolean logic",
+   "prompt": "If input A is 1 and input B is 0, which gate will produce an output of 0?",
+   "options": [
+    "XOR",
+    "NOR",
+    "AND",
+    "OR"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "0-48-main",
+   "writer": "gemma-4-31b-it",
+   "concept": "Boolean logic",
+   "prompt": "Which of the following logic gates outputs TRUE (1) only when both inputs are TRUE (1)?",
+   "options": [
+    "NOT",
+    "XOR",
+    "OR",
+    "AND"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "0-49-followUp",
+   "writer": "gemma-4-31b-it",
+   "concept": "Latitude and longitude",
+   "prompt": "A plane flies from 10°S, 20°E to 10°S, 50°E. Which of the following describes this movement?",
+   "options": [
+    "The plane moved East along a line of constant latitude.",
+    "The plane moved South along a line of constant longitude.",
+    "The plane moved North along a line of constant longitude.",
+    "The plane moved East along a line of constant longitude."
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "0-49-main",
+   "writer": "gemma-4-31b-it",
+   "concept": "Latitude and longitude",
+   "prompt": "A ship is located at 30°N, 45°W. In which direction must the ship travel to increase its latitude while keeping its longitude the same?",
+   "options": [
+    "East",
+    "South",
+    "North",
+    "West"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "1-0-followUp",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Simplifying fractions",
+   "prompt": "A recipe calls for 20/36 cups of sugar. Simplify this fraction to its lowest terms.",
+   "options": [
+    "5/9",
+    "4/9",
+    "5/12",
+    "10/18"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "1-0-main",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Simplifying fractions",
+   "prompt": "Simplify the fraction 18/24.",
+   "options": [
+    "2/3",
+    "9/12",
+    "3/4",
+    "6/8"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "1-1-followUp",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Percentages of an amount",
+   "prompt": "A class has 30 students. 40% of them are girls. How many boys are in the class?",
+   "options": [
+    "18",
+    "20",
+    "12",
+    "26"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "1-1-main",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Percentages of an amount",
+   "prompt": "A shop sells a jacket for $80. During a sale, the price is reduced by 25%. What is the sale price?",
+   "options": [
+    "$60",
+    "$100",
+    "$75",
+    "$55"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "1-2-followUp",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Ratio and proportion",
+   "prompt": "On a map, 2 cm represents 5 km. Two towns are 14 cm apart on the map. What is the actual distance between them?",
+   "options": [
+    "70 km",
+    "28 km",
+    "35 km",
+    "25 km"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "1-2-main",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Ratio and proportion",
+   "prompt": "A recipe uses 3 cups of flour for every 2 cups of sugar. If Maya uses 9 cups of flour, how many cups of sugar does she need?",
+   "options": [
+    "12 cups",
+    "5 cups",
+    "4 cups",
+    "6 cups"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "1-3-followUp",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Solving linear equations",
+   "prompt": "Solve for x: 7 - 2x = 13",
+   "options": [
+    "x = -3",
+    "x = -10",
+    "x = 10",
+    "x = 3"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "1-3-main",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Solving linear equations",
+   "prompt": "Solve for x: 3x + 5 = 20",
+   "options": [
+    "x = 15",
+    "x = 5",
+    "x = 8",
+    "x = 25/3"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "1-4-followUp",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Slope of a line",
+   "prompt": "A line has a slope of -3. Which statement describes this line?",
+   "options": [
+    "The line falls 3 units for every 1 unit it moves to the right.",
+    "The line falls 1 unit for every 3 units it moves to the right.",
+    "The line is horizontal.",
+    "The line rises 3 units for every 1 unit it moves to the right."
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "1-4-main",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Slope of a line",
+   "prompt": "A line passes through the points (2, 3) and (6, 11). What is the slope of this line?",
+   "options": [
+    "2",
+    "8",
+    "1/2",
+    "4"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "1-5-followUp",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Quadratic equations",
+   "prompt": "The equation (x + 3)(x - 5) = 0 has two solutions. What are they?",
+   "options": [
+    "x = 3 and x = -5",
+    "x = 3 and x = 5",
+    "x = -3 and x = 5",
+    "x = -3 and x = -5"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "1-5-main",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Quadratic equations",
+   "prompt": "Which expression shows the quadratic equation x^2 - 6x + 8 = 0 written in factored form?",
+   "options": [
+    "(x - 1)(x - 8) = 0",
+    "(x - 2)(x - 4) = 0",
+    "(x + 2)(x + 4) = 0",
+    "(x - 2)(x + 4) = 0"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "1-6-followUp",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Simultaneous equations",
+   "prompt": "Use the elimination method to solve: 3a + 2b = 12 and a - 2b = 0. What are the values of a and b?",
+   "options": [
+    "a = 4, b = 2",
+    "a = 3, b = 4.5",
+    "a = 2, b = 3",
+    "a = 3, b = 1.5"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "1-6-main",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Simultaneous equations",
+   "prompt": "Solve the simultaneous equations: 2x + y = 7 and x - y = 2. What are the values of x and y?",
+   "options": [
+    "x = 3, y = 1",
+    "x = 5, y = -3",
+    "x = 2, y = 3",
+    "x = 1, y = 5"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "1-7-followUp",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Indices and powers",
+   "prompt": "Simplify: (y^2)^5",
+   "options": [
+    "y^3",
+    "y^10",
+    "y^25",
+    "y^7"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "1-7-main",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Indices and powers",
+   "prompt": "Simplify: x^3 × x^4",
+   "options": [
+    "x^7",
+    "2x^7",
+    "x^12",
+    "x^1"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "1-8-followUp",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Logarithms",
+   "prompt": "If 3^x = 81, what is the value of x?",
+   "options": [
+    "27",
+    "4",
+    "3",
+    "5"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "1-8-main",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Logarithms",
+   "prompt": "What is the value of log₂ 32?",
+   "options": [
+    "6",
+    "2",
+    "5",
+    "16"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "1-9-followUp",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Pythagoras' theorem",
+   "prompt": "A ladder leans against a wall. The foot of the ladder is 6 m from the wall and the ladder reaches 8 m up the wall. How long is the ladder?",
+   "options": [
+    "10 m",
+    "sqrt(28) m",
+    "48 m",
+    "14 m"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "1-9-main",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Pythagoras' theorem",
+   "prompt": "A right-angled triangle has two shorter sides of length 3 cm and 4 cm. What is the length of the hypotenuse?",
+   "options": [
+    "5 cm",
+    "12 cm",
+    "7 cm",
+    "sqrt(7) cm"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "1-10-followUp",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Trigonometry in right triangles",
+   "prompt": "In a right triangle, angle A satisfies cos A = 3/5. What is tan A?",
+   "options": [
+    "4/3",
+    "3/5",
+    "3/4",
+    "5/3"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "1-10-main",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Trigonometry in right triangles",
+   "prompt": "In a right triangle, the side opposite angle θ is 5 cm and the hypotenuse is 13 cm. What is sin θ?",
+   "options": [
+    "13/5",
+    "5/13",
+    "12/13",
+    "5/12"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "1-11-followUp",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Area and circumference of circles",
+   "prompt": "A clock face has a radius of 6 cm. Which expression gives the circumference of the clock face?",
+   "options": [
+    "2 × 3.14 × 36 cm",
+    "3.14 × 6 cm",
+    "2 × 3.14 × 6 cm",
+    "3.14 × 6² cm"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "1-11-main",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Area and circumference of circles",
+   "prompt": "A circular garden has a diameter of 10 m. What is its area? (Use π = 3.14)",
+   "options": [
+    "78.5 m²",
+    "15.7 m²",
+    "31.4 m²",
+    "314 m²"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "1-12-followUp",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Arithmetic sequences",
+   "prompt": "An arithmetic sequence has a_3 = 11 and a_7 = 23. What is the common difference?",
+   "options": [
+    "6",
+    "2",
+    "4",
+    "3"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "1-12-main",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Arithmetic sequences",
+   "prompt": "The first term of an arithmetic sequence is 7 and the common difference is 3. What is the 10th term?",
+   "options": [
+    "22",
+    "34",
+    "37",
+    "10"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "1-13-followUp",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Mean, median and mode",
+   "prompt": "A shop records daily sales: £20, £30, £30, £30, £50, £60, £200. Which statement is correct?",
+   "options": [
+    "The mode is £200 and the mean equals the median.",
+    "The mode is £30 and the mean is less than the median.",
+    "The median is £50 and the mode is £30.",
+    "The mode is £30 and the mean is greater than the median."
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "1-13-main",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Mean, median and mode",
+   "prompt": "The test scores in a class are: 4, 5, 5, 6, 10. What is the median?",
+   "options": [
+    "5",
+    "5.5",
+    "6",
+    "4"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "1-14-followUp",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Probability of combined events",
+   "prompt": "A fair spinner has sections numbered 1 to 5. The spinner is spun twice. What is the probability of getting a number greater than 3 on BOTH spins?",
+   "options": [
+    "2/25",
+    "4/5",
+    "2/5",
+    "4/25"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "1-14-main",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Probability of combined events",
+   "prompt": "A bag contains 3 red marbles and 4 blue marbles. Two marbles are drawn at random WITHOUT replacement. What is the probability that both marbles are red?",
+   "options": [
+    "3/7",
+    "6/42",
+    "9/49",
+    "3/28"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "1-15-followUp",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Limits",
+   "prompt": "What is the limit of (x + 3)/(x^2 - 9) as x approaches 3?",
+   "options": [
+    "1/6",
+    "6",
+    "0",
+    "Does not exist"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "1-15-main",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Limits",
+   "prompt": "What is the limit of (x^2 - 4)/(x - 2) as x approaches 2?",
+   "options": [
+    "Undefined",
+    "0",
+    "4",
+    "Does not exist"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "1-16-followUp",
+   "writer": "qwen4-35b-a3b",
+   "concept": "The derivative",
+   "prompt": "A ball is thrown upward so its height after t seconds is h(t) = 20t - 5t^2. What is the ball's velocity at t = 2 seconds?",
+   "options": [
+    "20 m/s",
+    "40 m/s",
+    "0 m/s",
+    "-10 m/s"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "1-16-main",
+   "writer": "qwen4-35b-a3b",
+   "concept": "The derivative",
+   "prompt": "What is the derivative of f(x) = 3x^2?",
+   "options": [
+    "3x",
+    "6x^2",
+    "3x^3 / 3",
+    "6x"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "1-17-followUp",
+   "writer": "qwen4-35b-a3b",
+   "concept": "The chain rule",
+   "prompt": "Find dy/dx for y = sqrt(4x - 3), written as y = (4x - 3)^(1/2).",
+   "options": [
+    "2(4x - 3)^(1/2)",
+    "(1/2)(4x - 3)^(-1/2) × 4x",
+    "2(4x - 3)^(-1/2)",
+    "(1/2)(4x - 3)^(-1/2)"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "1-17-main",
+   "writer": "qwen4-35b-a3b",
+   "concept": "The chain rule",
+   "prompt": "Differentiate y = (3x + 1)^5 with respect to x.",
+   "options": [
+    "15(3x + 1)^6",
+    "5(3x + 1)^4",
+    "15x^4",
+    "15(3x + 1)^4"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "1-18-followUp",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Definite integrals",
+   "prompt": "A particle moves with velocity v(t) = 4t + 1 m/s. Find the displacement of the particle between t = 0 and t = 3 seconds.",
+   "options": [
+    "12",
+    "21",
+    "37",
+    "18"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "1-18-main",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Definite integrals",
+   "prompt": "Evaluate the definite integral of (3x^2 - 2x) dx from x = 1 to x = 2.",
+   "options": [
+    "5",
+    "3",
+    "9",
+    "7"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "1-19-followUp",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Vectors",
+   "prompt": "A hiker walks 6 km north, then 8 km east. What is the straight-line distance from the starting point to the final position?",
+   "options": [
+    "2 km",
+    "14 km",
+    "10 km",
+    "48 km"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "1-19-main",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Vectors",
+   "prompt": "A boat moves east at 3 m/s across a river while the current pushes it north at 4 m/s. What is the magnitude of the boat's resultant velocity?",
+   "options": [
+    "1 m/s",
+    "12 m/s",
+    "5 m/s",
+    "7 m/s"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "1-20-followUp",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Speed, distance and time",
+   "prompt": "A cyclist covers 24 km at a steady speed of 12 km/h. How long does the journey take?",
+   "options": [
+    "2 h",
+    "0.5 h",
+    "36 h",
+    "288 h"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "1-20-main",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Speed, distance and time",
+   "prompt": "A car travels 150 km in 3 hours. What is its average speed?",
+   "options": [
+    "50 km/h",
+    "0.02 km/h",
+    "450 km/h",
+    "153 km/h"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "1-21-followUp",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Newton's second law",
+   "prompt": "A net force of 20 N acts on an object and produces an acceleration of 5 m/s^2. What is the mass of the object?",
+   "options": [
+    "4 kg",
+    "100 kg",
+    "15 kg",
+    "0.25 kg"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "1-21-main",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Newton's second law",
+   "prompt": "A 4 kg object experiences a net force of 12 N. What is its acceleration?",
+   "options": [
+    "3 m/s^2",
+    "8 m/s^2",
+    "0.33 m/s^2",
+    "48 m/s^2"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "1-22-followUp",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Momentum",
+   "prompt": "A truck has a momentum of 24 kg·m/s north and a mass of 6000 kg. What is its velocity?",
+   "options": [
+    "4 m/s south",
+    "144000 m/s north",
+    "4 m/s north",
+    "0.004 m/s north"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "1-22-main",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Momentum",
+   "prompt": "A 2 kg cart moves east at 3 m/s. What is its momentum?",
+   "options": [
+    "18 kg·m/s east",
+    "0.67 kg·m/s east",
+    "5 kg·m/s east",
+    "6 kg·m/s east"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "1-23-followUp",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Kinetic energy",
+   "prompt": "Two balls have the same mass. Ball A moves at speed v and has kinetic energy E. Ball B moves at speed 3v. What is the kinetic energy of Ball B?",
+   "options": [
+    "6E",
+    "E/9",
+    "3E",
+    "9E"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "1-23-main",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Kinetic energy",
+   "prompt": "A car travels at 20 m/s. Its kinetic energy is 40 000 J. What is the kinetic energy of the same car when it travels at 40 m/s?",
+   "options": [
+    "20 000 J",
+    "80 000 J",
+    "160 000 J",
+    "40 000 J"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "1-24-followUp",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Ohm's law",
+   "prompt": "A circuit has a total resistance of 12 Ω and a current of 0.5 A. What is the potential difference across the circuit?",
+   "options": [
+    "24 V",
+    "0.042 V",
+    "12.5 V",
+    "6 V"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "1-24-main",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Ohm's law",
+   "prompt": "A resistor has a potential difference of 6 V across it and a current of 0.3 A flowing through it. What is the resistance?",
+   "options": [
+    "0.05 Ω",
+    "2 Ω",
+    "20 Ω",
+    "1.8 Ω"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "1-25-followUp",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Resistors in series and parallel",
+   "prompt": "Three resistors — 4 Ω, 4 Ω, and 4 Ω — are connected in parallel. What is the equivalent resistance?",
+   "options": [
+    "4 Ω",
+    "3/4 Ω",
+    "12 Ω",
+    "4/3 Ω"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "1-25-main",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Resistors in series and parallel",
+   "prompt": "Two resistors, 6 Ω and 3 Ω, are connected in parallel across a battery. What is the equivalent resistance?",
+   "options": [
+    "18 Ω",
+    "2 Ω",
+    "9 Ω",
+    "4.5 Ω"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "1-26-followUp",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Moments and levers",
+   "prompt": "A see-saw is balanced with a 40 N weight placed 0.5 m from the pivot on one side. At what distance from the pivot must a 25 N weight be placed on the other side to keep it balanced?",
+   "options": [
+    "0.3 m",
+    "1.25 m",
+    "0.2 m",
+    "0.8 m"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "1-26-main",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Moments and levers",
+   "prompt": "A spanner is 30 cm long and a force of 20 N is applied at the end, perpendicular to the spanner. What is the moment (torque) about the bolt?",
+   "options": [
+    "0.06 N·m",
+    "600 N·m",
+    "10 N·m",
+    "6 N·m"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "1-27-followUp",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Density",
+   "prompt": "A liquid has a density of 1.5 g/cm^3. If 20 cm^3 of the liquid is poured into a container, what is its mass?",
+   "options": [
+    "30 g",
+    "0.075 g",
+    "21.5 g",
+    "13.3 g"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "1-27-main",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Density",
+   "prompt": "A block of wood has a mass of 60 g and a volume of 30 cm^3. What is its density?",
+   "options": [
+    "0.5 g/cm^3",
+    "60 g/cm^3",
+    "2 g/cm^3",
+    "1800 g/cm^3"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "1-28-followUp",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Waves and frequency",
+   "prompt": "A string vibrates with a period of 0.25 s. What is the frequency of the vibration?",
+   "options": [
+    "0.25 Hz",
+    "25 Hz",
+    "4 Hz",
+    "0.04 Hz"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "1-28-main",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Waves and frequency",
+   "prompt": "A wave has a frequency of 50 Hz. What is its period?",
+   "options": [
+    "50 s",
+    "0.02 s",
+    "20 s",
+    "0.05 s"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "1-29-followUp",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Half-life",
+   "prompt": "A 80 g sample of a substance decays so that 10 g remains after 3 half-lives. What is the mass of the sample at the start of the first half-life?",
+   "options": [
+    "40 g",
+    "80 g",
+    "20 g",
+    "160 g"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "1-29-main",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Half-life",
+   "prompt": "A sample of a radioactive isotope has a half-life of 6 hours. After 18 hours, what fraction of the original sample remains?",
+   "options": [
+    "1/16",
+    "1/3",
+    "1/6",
+    "1/8"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "1-30-followUp",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Balancing chemical equations",
+   "prompt": "Balance this equation: __ CH4 + __ O2 → __ CO2 + __ H2O. What are the correct coefficients (in order)?",
+   "options": [
+    "1, 2, 1, 1",
+    "2, 2, 2, 2",
+    "1, 1, 1, 1",
+    "1, 2, 1, 2"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "1-30-main",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Balancing chemical equations",
+   "prompt": "Balance this equation: __ H2 + __ O2 → __ H2O. What are the correct coefficients (in order)?",
+   "options": [
+    "1, 1, 2",
+    "1, 1, 1",
+    "2, 1, 2",
+    "2, 2, 2"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "1-31-followUp",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Moles and molar mass",
+   "prompt": "How many moles are in 36 g of water (H2O)? (H = 1, O = 16)",
+   "options": [
+    "0.5 mol",
+    "2 mol",
+    "18 mol",
+    "36 mol"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "1-31-main",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Moles and molar mass",
+   "prompt": "What is the mass of 0.25 mol of carbon dioxide (CO2)? (C = 12, O = 16)",
+   "options": [
+    "2.75 g",
+    "44 g",
+    "11 g",
+    "5.5 g"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "1-32-followUp",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Limiting reactants",
+   "prompt": "For the reaction 2H2 + O2 → 2H2O, 5.0 mol of H2 and 4.0 mol of O2 are available. How many moles of water can be produced?",
+   "options": [
+    "2.5 mol",
+    "4.0 mol",
+    "8.0 mol",
+    "5.0 mol"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "1-32-main",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Limiting reactants",
+   "prompt": "2.0 mol of nitrogen reacts with 3.0 mol of hydrogen according to the equation N2 + 3H2 → 2NH3. Which is the limiting reactant?",
+   "options": [
+    "Nitrogen",
+    "Hydrogen",
+    "Neither — they are in exact stoichiometric proportion",
+    "Ammonia"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "1-33-followUp",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Concentration of a solution",
+   "prompt": "A solution has a concentration of 0.25 g/cm³. What mass of solute is present in 200 cm³ of this solution?",
+   "options": [
+    "0.00125 g",
+    "25 g",
+    "50 g",
+    "800 g"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "1-33-main",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Concentration of a solution",
+   "prompt": "A student dissolves 10 g of salt in enough water to make 500 cm³ of solution. What is the concentration of the solution in g/cm³?",
+   "options": [
+    "2 g/cm³",
+    "0.5 g/cm³",
+    "50 g/cm³",
+    "0.02 g/cm³"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "1-34-followUp",
+   "writer": "qwen4-35b-a3b",
+   "concept": "pH and acidity",
+   "prompt": "Lemon juice has a pH of 2 and pure water has a pH of 7. How does the hydrogen ion concentration of lemon juice compare to that of pure water?",
+   "options": [
+    "Lemon juice has 5 times more H⁺ ions than pure water",
+    "Lemon juice has 10 000 times fewer H⁺ ions than pure water",
+    "Lemon juice has 10 000 times more H⁺ ions than pure water",
+    "Lemon juice has the same H⁺ concentration because both are liquids"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "1-34-main",
+   "writer": "qwen4-35b-a3b",
+   "concept": "pH and acidity",
+   "prompt": "A solution has a pH of 3. Which statement about this solution is correct?",
+   "options": [
+    "It is acidic with [H+] = 1 × 10⁻³ mol/dm³",
+    "It is neutral because pH 3 is close to pH 7",
+    "It is acidic with [H+] = 3 mol/dm³",
+    "It is basic with [OH⁻] = 1 × 10⁻³ mol/dm³"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "1-35-followUp",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Oxidation and reduction",
+   "prompt": "In the reaction: 2Mg + O2 → 2MgO, what happens to magnesium?",
+   "options": [
+    "It loses electrons and is oxidised",
+    "It loses electrons and is reduced",
+    "It gains oxygen and is reduced",
+    "It gains electrons and is reduced"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "1-35-main",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Oxidation and reduction",
+   "prompt": "In the reaction: Zn + CuSO4 → ZnSO4 + Cu, which species is oxidised?",
+   "options": [
+    "ZnSO4",
+    "Cu",
+    "Zn",
+    "CuSO4"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "1-36-followUp",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Rates of reaction",
+   "prompt": "For the same reaction (rate = 2.0 × 10⁻³ [A][B]²), if [B] is doubled while [A] is held constant, by what factor does the rate change?",
+   "options": [
+    "4×",
+    "2×",
+    "16×",
+    "8×"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "1-36-main",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Rates of reaction",
+   "prompt": "A reaction between A and B has the rate equation: rate = 2.0 × 10⁻³ [A][B]² (mol dm⁻³ s⁻¹, concentrations in mol dm⁻³). When [A] = 0.10 mol dm⁻³ and [B] = 0.20 mol dm⁻³, what is the initial rate?",
+   "options": [
+    "4.0 × 10⁻⁵ mol dm⁻³ s⁻¹",
+    "1.6 × 10⁻⁵ mol dm⁻³ s⁻¹",
+    "2.0 × 10⁻⁵ mol dm⁻³ s⁻¹",
+    "8.0 × 10⁻⁶ mol dm⁻³ s⁻¹"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "1-37-followUp",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Osmosis",
+   "prompt": "A red blood cell is placed in distilled water (0% solute). The cell's cytoplasm has a solute concentration of 0.9%. Which statement explains what happens?",
+   "options": [
+    "Nothing happens because the cell membrane is impermeable to water",
+    "Water leaves the cell because the cell has a higher solute concentration",
+    "The cell swells because solute moves out into the water",
+    "Water enters the cell because the surrounding solution has a higher water concentration than the cell's interior"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "1-37-main",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Osmosis",
+   "prompt": "A student places a cell with an internal solute concentration of 10% into a solution with a solute concentration of 5%. What will happen?",
+   "options": [
+    "Solute will move into the cell",
+    "Water will move into the cell",
+    "No net movement of water",
+    "Water will move out of the cell"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "1-38-followUp",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Photosynthesis",
+   "prompt": "A variegated leaf (with both green and white patches) is kept in the dark for 24 hours, then exposed to sunlight. After destaining and adding iodine solution, which result would be expected?",
+   "options": [
+    "Neither patch turns blue-black because the plant was not given enough time",
+    "The entire leaf turns blue-black because all cells can photosynthesise equally",
+    "Only the white patches turn blue-black because they store more starch",
+    "Only the green patches turn blue-black because chlorophyll is needed for photosynthesis"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "1-38-main",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Photosynthesis",
+   "prompt": "A student places a potted plant in a sealed glass container with a bright light source. After a few hours, the inside of the container is covered in droplets of water. Which process is MOST directly responsible for the water droplets appearing?",
+   "options": [
+    "Osmosis — water is pushed out of the roots into the air inside the container",
+    "Photosynthesis — water is a product of the light-dependent reactions",
+    "Transpiration — water vapour released from the leaves condenses on the cool glass",
+    "Respiration — glucose is broken down to release pure water vapour"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "1-39-followUp",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Punnett squares",
+   "prompt": "Two heterozygous tall pea plants (Tt × Tt) are crossed. What fraction of the offspring are expected to show the short phenotype (tt)?",
+   "options": [
+    "1/2",
+    "1/4",
+    "0",
+    "3/4"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "1-39-main",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Punnett squares",
+   "prompt": "A plant with genotype Tt is crossed with a plant with genotype tt. What fraction of the offspring are expected to have the genotype Tt?",
+   "options": [
+    "1/2",
+    "1/4",
+    "3/4",
+    "0"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "1-40-followUp",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Mitosis and meiosis",
+   "prompt": "During which phase of meiosis do homologous chromosomes separate from each other?",
+   "options": [
+    "Meiosis II anaphase",
+    "Meiosis I anaphase",
+    "Meiosis II telophase",
+    "Meiosis I metaphase"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "1-40-main",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Mitosis and meiosis",
+   "prompt": "A cell with 8 chromosomes completes meiosis. How many chromosomes will each of the four resulting daughter cells contain?",
+   "options": [
+    "2 chromosomes",
+    "16 chromosomes",
+    "8 chromosomes",
+    "4 chromosomes"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "1-41-followUp",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Food chains and energy",
+   "prompt": "Only about 10% of the energy stored in grass is passed to grasshoppers that eat it. Why is energy lost between each trophic level?",
+   "options": [
+    "Because organisms use energy for respiration, movement, and heat loss, and some parts are not eaten or digested.",
+    "Because grasshoppers eat only the green leaves and leave the rest of the plant uneaten.",
+    "Because grasshoppers store all the energy they eat in fat and never use it.",
+    "Because energy is destroyed as it moves up the food chain."
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "1-41-main",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Food chains and energy",
+   "prompt": "In a food chain: grass → grasshopper → frog → snake, which organism contains the most energy?",
+   "options": [
+    "Snake",
+    "Grasshopper",
+    "Frog",
+    "Grass"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "1-42-followUp",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Price elasticity of demand",
+   "prompt": "When the price of a good falls by 20%, total revenue on that good increases. What can you conclude about the price elasticity of demand?",
+   "options": [
+    "Not enough information to determine",
+    "Demand is inelastic (|PED| < 1)",
+    "Demand is unitary elastic (|PED| = 1)",
+    "Demand is elastic (|PED| > 1)"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "1-42-main",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Price elasticity of demand",
+   "prompt": "A 10% increase in the price of coffee causes a 5% decrease in the quantity demanded. What is the price elasticity of demand for coffee?",
+   "options": [
+    "2",
+    "0.05",
+    "0.5",
+    "-0.5"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "1-43-followUp",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Opportunity cost",
+   "prompt": "Ravi has $20 and is deciding between buying a concert ticket for $20 or a textbook for $20. He buys the concert ticket. He values the textbook at $30 (he would have been willing to pay up to $30 for it). What is the opportunity cost of buying the concert ticket?",
+   "options": [
+    "$20",
+    "$0",
+    "$30",
+    "$10"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "1-43-main",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Opportunity cost",
+   "prompt": "A student can spend Saturday either working at a café earning $60 or helping at a family market stall earning $45. She chooses the café. What is the opportunity cost of her decision?",
+   "options": [
+    "$105",
+    "$45",
+    "$60",
+    "$15"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "1-44-followUp",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Compound interest",
+   "prompt": "A population of bacteria doubles every hour. Starting with 200 bacteria, which expression gives the population after 3 hours?",
+   "options": [
+    "200 × 2^3",
+    "200 × 2 × 3",
+    "200 × 3^2",
+    "200 + 200 × 2 × 3"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "1-45-followUp",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Supply and demand",
+   "prompt": "The price of coffee rises sharply. A student draws a supply-and-demand diagram and labels the response correctly. Which statement describes what happens in the coffee market?",
+   "options": [
+    "Both quantity supplied and quantity demanded increase because more money is changing hands.",
+    "Demand decreases because the higher price means consumers buy less coffee overall.",
+    "The supply curve shifts to the right, increasing the total supply of coffee.",
+    "Quantity supplied increases and quantity demanded decreases, creating upward pressure on price until a new equilibrium is reached."
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "1-45-main",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Supply and demand",
+   "prompt": "A city places a price ceiling on apartment rentals, setting the maximum rent below the market equilibrium rent. What is the most likely result?",
+   "options": [
+    "The quantity demanded and quantity supplied both decrease equally, leaving the market unchanged.",
+    "The equilibrium price rises to meet the ceiling, so the ceiling has no effect.",
+    "A shortage of apartments develops, because at the lower price the quantity demanded exceeds the quantity supplied.",
+    "A surplus of apartments develops, because landlords produce more than tenants need."
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "1-46-followUp",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Binary numbers",
+   "prompt": "Which binary number represents 25 in decimal?",
+   "options": [
+    "11001",
+    "11101",
+    "10101",
+    "11011"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "1-46-main",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Binary numbers",
+   "prompt": "What is the decimal value of the binary number 1011?",
+   "options": [
+    "9",
+    "11",
+    "1011",
+    "13"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "1-47-followUp",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Big O notation",
+   "prompt": "Two algorithms have running times T1(n) = 100n and T2(n) = n^2. For very large values of n, which statement is correct?",
+   "options": [
+    "T1 is O(n) and T2 is O(n^2), so T1 grows slower than T2 for large n.",
+    "T1 is O(n^2) because 100n could exceed n^2 for some inputs.",
+    "T1 is O(1) because 100 is a constant.",
+    "T2 is O(n) because n^2 grows similarly to n for large n."
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "1-47-main",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Big O notation",
+   "prompt": "An algorithm has a running time of T(n) = 3n^2 + 5n + 100. Which of the following best describes its Big O complexity?",
+   "options": [
+    "O(1)",
+    "O(n^2 log n)",
+    "O(n)",
+    "O(n^2)"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "1-48-followUp",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Boolean logic",
+   "prompt": "Given A = TRUE and B = FALSE, what is the output of the expression NOT(A AND B) OR B?",
+   "options": [
+    "FALSE",
+    "TRUE only if B is also TRUE",
+    "TRUE",
+    "Cannot be determined without knowing A"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "1-48-main",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Boolean logic",
+   "prompt": "A digital circuit has two inputs, A and B. The output is TRUE only when exactly one input is TRUE (but not both). Which logic gate produces this output?",
+   "options": [
+    "AND gate",
+    "NAND gate",
+    "OR gate",
+    "XOR gate"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "1-49-followUp",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Latitude and longitude",
+   "prompt": "A location has coordinates 20°S, 60°W. In which hemisphere pair is it found?",
+   "options": [
+    "Southern Hemisphere and Western Hemisphere.",
+    "Northern Hemisphere and Eastern Hemisphere.",
+    "Northern Hemisphere and Western Hemisphere.",
+    "Southern Hemisphere and Eastern Hemisphere."
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "1-49-main",
+   "writer": "qwen4-35b-a3b",
+   "concept": "Latitude and longitude",
+   "prompt": "A ship is at 30°N, 45°E. Which statement correctly describes its position?",
+   "options": [
+    "It is 30 degrees from the North Pole and 45 degrees from the Prime Meridian.",
+    "It is north of the equator and east of the Prime Meridian.",
+    "It is south of the equator and east of the Prime Meridian.",
+    "It is north of the equator and west of the Prime Meridian."
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "2-0-followUp",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Simplifying fractions",
+   "prompt": "A recipe uses 15/25 of a bag of flour. Write this fraction in simplest form.",
+   "options": [
+    "1/2",
+    "5/15",
+    "3/5",
+    "10/20"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "2-0-main",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Simplifying fractions",
+   "prompt": "Simplify 12/18 to lowest terms.",
+   "options": [
+    "6/9",
+    "3/4",
+    "2/3",
+    "4/6"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "2-1-followUp",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Percentages of an amount",
+   "prompt": "A phone has 40% off in a sale. The discount is £48. What was the original price of the phone?",
+   "options": [
+    "£72",
+    "£19.20",
+    "£120",
+    "£192"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "2-1-main",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Percentages of an amount",
+   "prompt": "A jacket costs £80. In a sale it is reduced by 25%. What is the sale price?",
+   "options": [
+    "£55",
+    "£60",
+    "£20",
+    "£105"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "2-2-followUp",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Ratio and proportion",
+   "prompt": "In a class the ratio of boys to girls is 5 : 4. There are 20 boys. How many girls are there?",
+   "options": [
+    "16",
+    "25",
+    "4",
+    "15"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "2-2-main",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Ratio and proportion",
+   "prompt": "A recipe uses flour and sugar in the ratio 3 : 2. If you use 12 cups of flour, how many cups of sugar do you need?",
+   "options": [
+    "8",
+    "18",
+    "2",
+    "4"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "2-3-followUp",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Solving linear equations",
+   "prompt": "Solve for x: 5(x - 2) = 30",
+   "options": [
+    "x = 32/5",
+    "x = 8",
+    "x = 4",
+    "x = 28"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "2-3-main",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Solving linear equations",
+   "prompt": "Solve for x: 3x + 7 = 22",
+   "options": [
+    "x = 29/3",
+    "x = 15",
+    "x = 5",
+    "x = 22/3 - 7"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "2-4-followUp",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Slope of a line",
+   "prompt": "A line goes through (1, 7) and (5, 3). What is the slope of this line?",
+   "options": [
+    "-4",
+    "1",
+    "-1",
+    "-1/4"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "2-4-main",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Slope of a line",
+   "prompt": "A line passes through the points (2, 5) and (6, 13). What is the slope of the line?",
+   "options": [
+    "1/2",
+    "8",
+    "4",
+    "2"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "2-5-followUp",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Quadratic equations",
+   "prompt": "A rectangle has area 24 cm^2 and its length is 2 cm more than its width. If the width is w cm, which equation correctly models this?",
+   "options": [
+    "2w + 2 = 24",
+    "w(w + 2) = 24",
+    "w(w - 2) = 24",
+    "w + (w + 2) = 24"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "2-5-main",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Quadratic equations",
+   "prompt": "Solve x^2 - 5x + 6 = 0.",
+   "options": [
+    "x = 1 or x = 6",
+    "x = 5 or x = 6",
+    "x = 2 or x = 3",
+    "x = -2 or x = -3"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "2-6-followUp",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Simultaneous equations",
+   "prompt": "A shop sells pens and notebooks. 3 pens and 2 notebooks cost £8. 1 pen and 2 notebooks cost £4. What is the cost of one pen?",
+   "options": [
+    "£3",
+    "£1",
+    "£4",
+    "£2"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "2-6-main",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Simultaneous equations",
+   "prompt": "Solve the simultaneous equations: 2x + y = 11 and x − y = 1. What is the value of x?",
+   "options": [
+    "x = 5",
+    "x = 12",
+    "x = 4",
+    "x = 10/3"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "2-7-followUp",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Indices and powers",
+   "prompt": "Write (5^2)^4 as a single power of 5.",
+   "options": [
+    "25^8",
+    "5^6",
+    "5^8",
+    "5^10"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "2-7-main",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Indices and powers",
+   "prompt": "Simplify: (2^3)^2",
+   "options": [
+    "2^9",
+    "2^6",
+    "4^6",
+    "2^5"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "2-8-followUp",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Logarithms",
+   "prompt": "A colony of bacteria doubles every hour. It starts with 5 bacteria. Which equation finds h, the number of hours until there are 80 bacteria?",
+   "options": [
+    "h = log_5(80/2)",
+    "h = log_2(80) × 5",
+    "h = log_2(80/5)",
+    "h = 80/5 × 2"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "2-8-main",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Logarithms",
+   "prompt": "What is the value of log_2(8)?",
+   "options": [
+    "256",
+    "2",
+    "3",
+    "4"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "2-9-followUp",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Pythagoras' theorem",
+   "prompt": "A right-angled triangle has a hypotenuse of 13 cm and one leg of 5 cm. What is the length of the other leg?",
+   "options": [
+    "sqrt(194) cm",
+    "18 cm",
+    "8 cm",
+    "12 cm"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "2-9-main",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Pythagoras' theorem",
+   "prompt": "A right-angled triangle has legs of length 6 cm and 8 cm. What is the length of the hypotenuse?",
+   "options": [
+    "14 cm",
+    "10 cm",
+    "sqrt(28) cm",
+    "48 cm"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "2-10-followUp",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Trigonometry in right triangles",
+   "prompt": "A ladder leans against a wall, making an angle of 60° with the ground. The ladder is 8 m long. How high up the wall does it reach?",
+   "options": [
+    "8 × tan 60°",
+    "8 × sin 60°",
+    "8 × cos 60°",
+    "8 / sin 60°"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "2-10-main",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Trigonometry in right triangles",
+   "prompt": "In right triangle ABC, angle C = 90°, AB = 13, and BC = 5. What is sin A?",
+   "options": [
+    "5/12",
+    "12/13",
+    "13/5",
+    "5/13"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "2-11-followUp",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Area and circumference of circles",
+   "prompt": "A circular garden has diameter 10 m. Fencing costs £3 per metre of the boundary. What is the cost of fencing all the way around? (Use π = 3.14.)",
+   "options": [
+    "£47.10",
+    "£235.50",
+    "£30.00",
+    "£94.20"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "2-11-main",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Area and circumference of circles",
+   "prompt": "A circle has radius 5 cm. What is its area? (Use π = 3.14.)",
+   "options": [
+    "31.4 cm^2",
+    "78.5 cm^2",
+    "157 cm^2",
+    "15.7 cm^2"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "2-12-followUp",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Arithmetic sequences",
+   "prompt": "In an arithmetic sequence, the 3rd term is 11 and the 7th term is 27. What is the common difference?",
+   "options": [
+    "4",
+    "16",
+    "2",
+    "5.3"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "2-12-main",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Arithmetic sequences",
+   "prompt": "An arithmetic sequence has first term 7 and common difference 4. What is the 10th term?",
+   "options": [
+    "47",
+    "44",
+    "43",
+    "40"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "2-13-followUp",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Mean, median and mode",
+   "prompt": "Five friends ran a race. Their times in seconds were: 12, 15, 15, 18, 40. Which statement is true?",
+   "options": [
+    "The median is 15 and the mean is 16.",
+    "The median is 18 and the mean is 20.",
+    "The median is 15 and the mean is 15.",
+    "The median is 15 and the mean is 20."
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "2-13-main",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Mean, median and mode",
+   "prompt": "A shop sold 9 hats last week. The sizes were: 55, 55, 57, 58, 58, 58, 59, 60, 61. Which statement is true?",
+   "options": [
+    "The mode is 58 and the median is 58.",
+    "The mode is 58 and the median is 59.",
+    "The mode is 58 and the median is 57.",
+    "The mode is 55 and the median is 58."
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "2-14-followUp",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Probability of combined events",
+   "prompt": "A fair six-sided die is rolled twice. What is the probability of getting a 6 on the first roll and an odd number on the second roll?",
+   "options": [
+    "1/6 × 1/6 = 1/36",
+    "1/6 × 3/5 = 1/10",
+    "1/6 × 3/6 = 1/12",
+    "1/6 + 3/6 = 2/3"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "2-14-main",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Probability of combined events",
+   "prompt": "A bag contains 3 red and 5 blue counters. One counter is taken out, its colour noted, and it is NOT put back. A second counter is then taken out. What is the probability that both counters are red?",
+   "options": [
+    "3/8 + 2/7 = 37/56",
+    "3/8 × 2/7 = 3/28",
+    "3/8 × 3/8 = 9/64",
+    "3/8 × 5/7 = 15/56"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "2-15-followUp",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Limits",
+   "prompt": "The graph of y = f(x) is the line y = x + 1 with a single hole at the point (2, 3). What is lim(x→2) f(x)?",
+   "options": [
+    "0",
+    "Does not exist, because f(2) is not defined",
+    "2",
+    "3"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "2-15-main",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Limits",
+   "prompt": "What is lim(x→3) (x^2 − 9)/(x − 3)?",
+   "options": [
+    "Undefined, because the expression is 0/0 at x = 3",
+    "6",
+    "0",
+    "3"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "2-16-followUp",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "The derivative",
+   "prompt": "The graph of y = f(x) is a straight line through (0, 2) and (3, 8). What is the value of the derivative f'(x) at x = 1?",
+   "options": [
+    "8",
+    "2",
+    "4",
+    "6"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "2-16-main",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "The derivative",
+   "prompt": "A curve passes through the points (1, 3) and (4, 15). Using the average rate of change between these two points, what is the best estimate for the gradient of the tangent at x = 1?",
+   "options": [
+    "4",
+    "12",
+    "3",
+    "5"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "2-17-followUp",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "The chain rule",
+   "prompt": "A particle's position is s = sin(2t). What is its velocity ds/dt?",
+   "options": [
+    "-2cos(2t)",
+    "cos(2t) × 2t",
+    "2cos(2t)",
+    "cos(2t)"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "2-17-main",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "The chain rule",
+   "prompt": "If y = (3x + 1)^5, what is dy/dx?",
+   "options": [
+    "15(3x + 1)^4",
+    "5(3x + 1)^4",
+    "5(3x + 1)^6",
+    "5(3x + 1)^4 × 3x"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "2-18-followUp",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Definite integrals",
+   "prompt": "The velocity of a particle is v(t) = 3t^2 m/s. What is the displacement from t = 0 to t = 2 seconds?",
+   "options": [
+    "4 m",
+    "6 m",
+    "12 m",
+    "8 m"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "2-18-main",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Definite integrals",
+   "prompt": "Evaluate the definite integral ∫ from 1 to 3 of 2x dx.",
+   "options": [
+    "4",
+    "6",
+    "10",
+    "8"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "2-19-followUp",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Vectors",
+   "prompt": "A displacement of 4 m north is followed by a displacement of 4 m south. What is the resultant displacement?",
+   "options": [
+    "4 m",
+    "8 m south",
+    "8 m north",
+    "0 m"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "2-19-main",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Vectors",
+   "prompt": "A vector a has magnitude 5 and points due east. A vector b has magnitude 3 and points due west. What is the magnitude of a + b, and which way does it point?",
+   "options": [
+    "8, pointing west",
+    "2, pointing west",
+    "2, pointing east",
+    "8, pointing east"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "2-20-followUp",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Speed, distance and time",
+   "prompt": "A cyclist rides at a steady speed of 12 km/h for 45 minutes. How far does the cyclist travel?",
+   "options": [
+    "540 km",
+    "9 km",
+    "57 km",
+    "0.75 km"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "2-20-main",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Speed, distance and time",
+   "prompt": "A car travels 150 km in 2 hours. What is its average speed?",
+   "options": [
+    "148 km/h",
+    "75 km/h",
+    "300 km/h",
+    "2/150 km/h"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "2-21-followUp",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Newton's second law",
+   "prompt": "The same 4 kg box now accelerates at 5 m/s^2 across the frictionless floor. What net horizontal force acts on it?",
+   "options": [
+    "9 N",
+    "1.25 N",
+    "20 N",
+    "5 N"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "2-21-main",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Newton's second law",
+   "prompt": "A 4 kg box is pushed across a frictionless floor by a horizontal force of 12 N. What is the box's acceleration?",
+   "options": [
+    "0.33 m/s^2",
+    "3 m/s^2",
+    "48 m/s^2",
+    "12 m/s^2"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "2-22-followUp",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Momentum",
+   "prompt": "A 0.5 kg ball is thrown at a wall at 4 m/s and rebounds at 4 m/s along the same line. Taking the direction toward the wall as positive, what is the ball's change in momentum?",
+   "options": [
+    "-2 kg m/s",
+    "-4 kg m/s",
+    "0 kg m/s",
+    "4 kg m/s"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "2-22-main",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Momentum",
+   "prompt": "A 2 kg ball moving at 3 m/s hits a wall and bounces straight back at 2 m/s. Taking the direction toward the wall as positive, what is the ball's change in momentum?",
+   "options": [
+    "-10 kg m/s",
+    "6 kg m/s",
+    "10 kg m/s",
+    "-2 kg m/s"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "2-23-followUp",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Kinetic energy",
+   "prompt": "A 4 kg cart and a 1 kg cart move at the same speed. The 4 kg cart's kinetic energy is how many times the 1 kg cart's?",
+   "options": [
+    "The same",
+    "16 times",
+    "2 times",
+    "4 times"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "2-23-main",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Kinetic energy",
+   "prompt": "A 2 kg ball moves at 3 m/s. A second 2 kg ball moves at 6 m/s. How many times greater is the kinetic energy of the faster ball?",
+   "options": [
+    "8 times",
+    "6 times",
+    "2 times",
+    "4 times"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "2-24-followUp",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Ohm's law",
+   "prompt": "A 9 V battery is connected across a resistor and a current of 3 A flows. What is the resistance of the resistor?",
+   "options": [
+    "12 Ω",
+    "3 Ω",
+    "27 Ω",
+    "0.33 Ω"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "2-24-main",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Ohm's law",
+   "prompt": "A resistor of 12 Ω has a current of 0.5 A flowing through it. What is the potential difference across the resistor?",
+   "options": [
+    "24 V",
+    "6 V",
+    "0.042 V",
+    "12.5 V"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "2-25-followUp",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Resistors in series and parallel",
+   "prompt": "A 4 Ω resistor and a 12 Ω resistor are connected in parallel across a 12 V supply. What is the total current drawn from the supply?",
+   "options": [
+    "0.75 A",
+    "1 A",
+    "3.2 A",
+    "4 A"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "2-25-main",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Resistors in series and parallel",
+   "prompt": "Two resistors, 3 Ω and 6 Ω, are connected in series across a 9 V battery. What is the current through the 3 Ω resistor?",
+   "options": [
+    "0.5 A",
+    "3 A",
+    "1 A",
+    "4.5 A"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "2-26-followUp",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Moments and levers",
+   "prompt": "A lever has its pivot at one end. A downward force of 10 N is applied 0.5 m from the pivot. What downward force applied 2 m from the pivot will balance it?",
+   "options": [
+    "40 N",
+    "10 N",
+    "2.5 N",
+    "0.5 N"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "2-26-main",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Moments and levers",
+   "prompt": "A uniform metre rule is pivoted at its centre. A 2 N weight hangs 20 cm to the left of the pivot. Where must a 4 N weight be hung to balance the rule?",
+   "options": [
+    "40 cm to the right of the pivot",
+    "10 cm to the right of the pivot",
+    "5 cm to the right of the pivot",
+    "20 cm to the right of the pivot"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "2-27-followUp",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Density",
+   "prompt": "A liquid has a density of 0.8 g/cm^3. What is the mass of 50 cm^3 of this liquid?",
+   "options": [
+    "62.5 g",
+    "40 g",
+    "50.8 g",
+    "0.016 g"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "2-27-main",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Density",
+   "prompt": "A block of metal has a mass of 240 g and a volume of 30 cm^3. What is its density?",
+   "options": [
+    "7200 g/cm^3",
+    "0.125 g/cm^3",
+    "270 g/cm^3",
+    "8 g/cm^3"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "2-28-followUp",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Waves and frequency",
+   "prompt": "A wave's frequency is doubled while its speed stays the same. What happens to its period?",
+   "options": [
+    "The period stays the same because only the wavelength changes.",
+    "The period stays the same because speed is unchanged.",
+    "The period doubles.",
+    "The period halves."
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "2-28-main",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Waves and frequency",
+   "prompt": "A wave has a frequency of 4 Hz. What does this tell you?",
+   "options": [
+    "The wave travels 4 metres every second.",
+    "The wave has 4 crests spread along its whole length.",
+    "The wave completes 4 full cycles each second.",
+    "The wave takes 4 seconds to complete one full cycle."
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "2-29-followUp",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Half-life",
+   "prompt": "A different isotope has a half-life of 2 hours. A sample contains 640 atoms of it at 8:00 am. How many atoms remain at 2:00 pm the same day?",
+   "options": [
+    "80",
+    "20",
+    "107",
+    "40"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "2-29-main",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Half-life",
+   "prompt": "A radioactive sample starts with 800 atoms of a particular isotope. Its half-life is 5 days. How many atoms of that isotope remain after 15 days?",
+   "options": [
+    "267",
+    "100",
+    "50",
+    "400"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "2-30-followUp",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Balancing chemical equations",
+   "prompt": "A student balances: __CH4 + __O2 -> __CO2 + __H2O. What are the correct coefficients in order?",
+   "options": [
+    "1, 1, 1, 2",
+    "1, 2, 1, 2",
+    "2, 4, 2, 4",
+    "1, 2, 1, 1"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "2-30-main",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Balancing chemical equations",
+   "prompt": "Which of these is a correctly balanced equation?",
+   "options": [
+    "2H2 + O2 -> 2H2O",
+    "H2 + O2 -> 2H2O",
+    "2H2 + O2 -> H2O",
+    "H2 + O2 -> H2O"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "2-31-followUp",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Moles and molar mass",
+   "prompt": "A sample of carbon dioxide, CO2, has a mass of 88 g. (Molar mass of CO2 = 44 g/mol) How many moles of CO2 are in the sample?",
+   "options": [
+    "0.5 mol",
+    "132 mol",
+    "3872 mol",
+    "2 mol"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "2-31-main",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Moles and molar mass",
+   "prompt": "What is the mass of 0.25 mol of water, H2O? (Molar mass of H2O = 18 g/mol)",
+   "options": [
+    "18.25 g",
+    "0.014 g",
+    "4.5 g",
+    "72 g"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "2-32-followUp",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Limiting reactants",
+   "prompt": "4.0 g of Mg reacts with 4.0 g of O2 according to 2Mg + O2 -> 2MgO. (Molar masses: Mg = 24 g/mol, O2 = 32 g/mol.) Which is the limiting reactant?",
+   "options": [
+    "Mg is limiting because its coefficient is larger.",
+    "O2 is limiting.",
+    "Neither; both are used up exactly.",
+    "Mg is limiting."
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "2-32-main",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Limiting reactants",
+   "prompt": "2.0 mol of H2 reacts with 2.0 mol of O2 according to 2H2 + O2 -> 2H2O. Which is the limiting reactant, and how many moles of water form?",
+   "options": [
+    "O2 is limiting; 2.0 mol of H2O forms.",
+    "H2 is limiting; 4.0 mol of H2O forms.",
+    "O2 is limiting; 4.0 mol of H2O forms.",
+    "H2 is limiting; 2.0 mol of H2O forms."
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "2-33-followUp",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Concentration of a solution",
+   "prompt": "A 250 mL bottle of juice drink contains 12 g of sugar. A 500 mL bottle of a different drink contains 20 g of sugar. Which drink is more concentrated, and what is its concentration in g/L?",
+   "options": [
+    "The 500 mL drink, at 40 g/L",
+    "The 250 mL drink, at 12 g/L",
+    "The 500 mL drink, at 10 g/L",
+    "The 250 mL drink, at 48 g/L"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "2-33-main",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Concentration of a solution",
+   "prompt": "A student dissolves 20 g of salt in enough water to make 500 mL of solution. What is the concentration in g/L?",
+   "options": [
+    "0.04 g/L",
+    "40 g/L",
+    "10 g/L",
+    "20 g/L"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "2-34-followUp",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "pH and acidity",
+   "prompt": "Solution A has [H+] = 1 × 10^-2 mol/dm^3 and solution B has [H+] = 1 × 10^-5 mol/dm^3. Which statement is correct?",
+   "options": [
+    "They have the same acidity because both concentrations are powers of 10.",
+    "A is more acidic, but B has the lower pH because lower [H+] means lower pH.",
+    "A is more acidic and has the lower pH (pH 2 vs pH 5).",
+    "B is more acidic because 10^-5 is a larger number than 10^-2."
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "2-34-main",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "pH and acidity",
+   "prompt": "A solution has [H+] = 1 × 10^-3 mol/dm^3. What is its pH?",
+   "options": [
+    "0.001",
+    "11",
+    "-3",
+    "3"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "2-35-followUp",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Oxidation and reduction",
+   "prompt": "In the reaction Zn + CuSO4 → ZnSO4 + Cu, which statement correctly describes what happens?",
+   "options": [
+    "Zn is reduced because it dissolves into solution, and Cu2+ is oxidised because it forms a solid.",
+    "Zn is oxidised and Cu2+ is also oxidised, since both change their oxidation number.",
+    "Zn is oxidised (loses electrons, oxidation number 0 → +2) and Cu2+ is reduced (gains electrons, +2 → 0).",
+    "Zn is reduced (0 → +2) and Cu2+ is oxidised (+2 → 0)."
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "2-35-main",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Oxidation and reduction",
+   "prompt": "In the reaction 2Mg + O2 → 2MgO, which species is oxidised and what happens to it?",
+   "options": [
+    "O2 is oxidised; its oxidation number rises from 0 to -2.",
+    "O2 is oxidised; it gains electrons to become oxide ions.",
+    "Mg is oxidised; it gains electrons to form Mg2+ ions.",
+    "Mg is oxidised; it loses electrons and its oxidation number rises from 0 to +2."
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "2-36-followUp",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Rates of reaction",
+   "prompt": "A student measures the mass lost from a flask as gas escapes. In the first 20 s the mass falls by 1.2 g; in the next 20 s it falls by only 0.4 g. Which statement is correct?",
+   "options": [
+    "The rate over the first 20 s is 0.06 g/s and the rate stays constant because the same 20 s interval is used.",
+    "The rate over the first 20 s is 0.06 g/s and the rate slows down over time.",
+    "The rate over the first 20 s is 0.02 g/s and the rate speeds up over time.",
+    "The rate over the first 20 s is 1.2 g/s and the rate slows down over time."
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "2-36-main",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Rates of reaction",
+   "prompt": "A reaction produces 0.24 mol of gas in 40 s. What is the mean rate of reaction in mol/s?",
+   "options": [
+    "0.006 mol/s",
+    "9.6 mol/s",
+    "0.24 mol/s",
+    "0.6 mol/s"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "2-37-followUp",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Osmosis",
+   "prompt": "Two potato cylinders are weighed. Cylinder A is placed in 1.0 mol/L sugar solution and cylinder B in 0.1 mol/L sugar solution. Potato cell contents are about 0.4 mol/L. What is the expected change in mass?",
+   "options": [
+    "Both gain mass, because the potato cells contain solute",
+    "Both lose mass, because both solutions contain sugar",
+    "A loses mass and B gains mass",
+    "A gains mass and B loses mass"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "2-37-main",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Osmosis",
+   "prompt": "A plant cell with a solute concentration of 0.3 mol/L is placed in a beaker of pure water (0 mol/L solute). Which way does water move, and why?",
+   "options": [
+    "Out of the cell, because water moves from where there is more water to where there is less water",
+    "Out of the cell, because the cell has more solute pulling water out",
+    "Into the cell, because the cell has more solute and so a lower water potential",
+    "No net movement, because pure water and the cell both contain water"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "2-38-followUp",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Photosynthesis",
+   "prompt": "A student measures oxygen bubbles released by pondweed at different distances from a lamp. As the lamp is moved closer, the bubble count rises, then stops rising even when the lamp is very close. What is the best explanation?",
+   "options": [
+    "The pondweed has stopped photosynthesising completely.",
+    "The experiment must be faulty because the rate should keep increasing.",
+    "Carbon dioxide concentration or temperature has become the limiting factor.",
+    "Oxygen bubbles are no longer produced because light is too strong."
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "2-38-main",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Photosynthesis",
+   "prompt": "A plant is kept in bright light with plenty of carbon dioxide and water. Which statement best describes what happens to the rate of photosynthesis if the light intensity is increased further and further?",
+   "options": [
+    "It keeps rising in a straight line forever as light increases.",
+    "It rises at first, then levels off because another factor becomes limiting.",
+    "It stays the same no matter how the light intensity changes.",
+    "It falls because too much light damages the chlorophyll."
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "2-39-followUp",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Punnett squares",
+   "prompt": "Two heterozygous tall pea plants (Tt × Tt) are crossed. A Punnett square gives offspring genotypes TT, Tt, Tt, tt. What fraction of the offspring are expected to be tall?",
+   "options": [
+    "4/4",
+    "3/4",
+    "1/4",
+    "1/2"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "2-39-main",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Punnett squares",
+   "prompt": "In pea plants, the allele for tall stems (T) is dominant over the allele for short stems (t). A heterozygous tall plant (Tt) is crossed with a short plant (tt). What fraction of the offspring are expected to be short?",
+   "options": [
+    "3/4",
+    "0",
+    "1/4",
+    "1/2"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "2-40-followUp",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Mitosis and meiosis",
+   "prompt": "A cell with 8 chromosomes undergoes meiosis. How many chromosomes does each of the four daughter cells have?",
+   "options": [
+    "8 chromosomes",
+    "16 chromosomes",
+    "4 chromosomes",
+    "2 chromosomes"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "2-40-main",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Mitosis and meiosis",
+   "prompt": "A cell with 8 chromosomes undergoes mitosis. How many chromosomes does each daughter cell have, and how do they compare to the parent cell?",
+   "options": [
+    "8 chromosomes, but genetically different from the parent cell",
+    "4 chromosomes, half the parent cell's number",
+    "8 chromosomes, genetically identical to the parent cell",
+    "16 chromosomes, double the parent cell's number"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "2-41-followUp",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Food chains and energy",
+   "prompt": "In a food chain, only about 10% of the energy at one level is passed to the next level. A field of grass contains 10,000 units of energy. How much energy is available to the rabbit that eats the grass?",
+   "options": [
+    "9,000 units",
+    "10,000 units",
+    "1,000 units",
+    "100 units"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "2-41-main",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Food chains and energy",
+   "prompt": "A food chain is: grass → rabbit → fox. Which statement best describes the energy in this food chain?",
+   "options": [
+    "Energy is transferred from grass to rabbit to fox, and some energy is lost as heat at each step.",
+    "Energy is passed on completely from one organism to the next, so the fox gets all the energy the grass had.",
+    "Energy flows from the fox to the rabbit to the grass, because the fox is the largest organism.",
+    "The fox gets energy by eating grass directly, as well as by eating the rabbit."
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "2-42-followUp",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Price elasticity of demand",
+   "prompt": "A cinema lowers its ticket price from $10 to $8, and ticket sales rise from 200 to 260 per night. Using the midpoint (arc) method, what is the price elasticity of demand (as a positive number)?",
+   "options": [
+    "About 0.69",
+    "About 1.50",
+    "About -1.44",
+    "About 1.44"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "2-42-main",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Price elasticity of demand",
+   "prompt": "A shop raises the price of a chocolate bar from $2 to $2.20. As a result, weekly sales fall from 500 bars to 450 bars. Using the midpoint (arc) method, what is the price elasticity of demand (as a positive number)?",
+   "options": [
+    "About 0.90",
+    "About 1.00",
+    "About 1.11",
+    "About 0.10"
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "2-43-followUp",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Opportunity cost",
+   "prompt": "A farmer can use a field to grow either wheat or corn. He decides to grow wheat. In one sentence, what is the opportunity cost of this decision?",
+   "options": [
+    "The seeds and labour used to grow wheat",
+    "The wheat he grew",
+    "Nothing, because the field would be used either way",
+    "The corn he could have grown instead"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "2-43-main",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Opportunity cost",
+   "prompt": "Maya has $20. She can buy either a concert ticket or a new book. She chooses the concert ticket. What is the opportunity cost of her choice?",
+   "options": [
+    "$20 in cash",
+    "The new book she gave up",
+    "Nothing, because she got what she wanted",
+    "The concert ticket"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "2-44-followUp",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Compound interest",
+   "prompt": "A savings account pays 4% compound interest per year. £500 is left in the account for 3 years. Which calculation gives the correct final amount?",
+   "options": [
+    "500 × 1.12^3",
+    "500 × 1.04 × 3",
+    "500 × (1 + 0.04 × 3)",
+    "500 × 1.04^3"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "2-44-main",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Compound interest",
+   "prompt": "£2000 is invested at 5% compound interest per year. What is the value after 2 years?",
+   "options": [
+    "£2205",
+    "£2200",
+    "£2100",
+    "£2420"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "2-45-followUp",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Supply and demand",
+   "prompt": "A new study says coffee is good for health, so more people want coffee at every price. On a supply-and-demand diagram, what happens to the demand curve for coffee?",
+   "options": [
+    "It stays put; only the price moves up along the same curve.",
+    "It shifts to the right, because demand increases at every price.",
+    "It becomes steeper, because more people want the good.",
+    "It shifts to the left, because higher demand pushes the curve back."
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "2-45-main",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Supply and demand",
+   "prompt": "The price of a good rises. According to the law of demand, what happens to the quantity demanded, all else equal?",
+   "options": [
+    "It stays the same, because price only affects sellers.",
+    "It rises, because a higher price makes the good more attractive to buy.",
+    "It falls, because buyers switch to substitutes or cut back.",
+    "It rises, because higher prices mean higher demand to keep up with costs."
+   ],
+   "marked": "C"
+  },
+  {
+   "id": "2-46-followUp",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Binary numbers",
+   "prompt": "A binary number is written as 10110. What is its value in decimal?",
+   "options": [
+    "22",
+    "11",
+    "26",
+    "44"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "2-46-main",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Binary numbers",
+   "prompt": "What is the binary (base-2) value of the decimal number 13?",
+   "options": [
+    "1101",
+    "31",
+    "1011",
+    "1111"
+   ],
+   "marked": "A"
+  },
+  {
+   "id": "2-47-followUp",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Big O notation",
+   "prompt": "A program takes h(n) = 2^n + n^3 steps. Which is a correct Big O bound?",
+   "options": [
+    "h(n) = O(n^3)",
+    "h(n) = O(2^n)",
+    "h(n) = O(n^3) because 2^n < n^3 for small n.",
+    "h(n) = O(n^3 + 2^n) but not O(2^n)"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "2-47-main",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Big O notation",
+   "prompt": "Which statement correctly describes the relationship between f(n) = 3n^2 + 5n and g(n) = n^2?",
+   "options": [
+    "f(n) = O(g(n)) because 3n^2 + 5n ≤ 8n^2 only for n ≥ 5.",
+    "f(n) is not O(g(n)) because 5n grows without bound and n^2 does not contain it.",
+    "f(n) = O(g(n)) only if the constants 3 and 5 are both removed.",
+    "f(n) = O(g(n)) because 3n^2 + 5n ≤ 8n^2 for all n ≥ 1."
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "2-48-followUp",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Boolean logic",
+   "prompt": "A light is controlled by the Boolean expression L = (X OR Y) AND (NOT Z). The light is OFF (L = 0). Which combination of inputs could be the cause?",
+   "options": [
+    "X = 0, Y = 1, Z = 1",
+    "X = 0, Y = 0, Z = 0",
+    "X = 1, Y = 0, Z = 1",
+    "X = 1, Y = 1, Z = 0"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "2-48-main",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Boolean logic",
+   "prompt": "In the Boolean expression P = (A AND B) OR (NOT C), what is the value of P when A = 1, B = 0, and C = 1?",
+   "options": [
+    "Cannot be determined without knowing the order of operations",
+    "1, because NOT C is 0 and 0 OR 0 is 1",
+    "1",
+    "0"
+   ],
+   "marked": "D"
+  },
+  {
+   "id": "2-49-followUp",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Latitude and longitude",
+   "prompt": "Point P is at 20°S, 150°W. Point Q is at 20°S, 30°W. What is the difference in longitude between P and Q, and which direction is Q from P?",
+   "options": [
+    "60° east",
+    "120° east",
+    "180° east",
+    "120° west"
+   ],
+   "marked": "B"
+  },
+  {
+   "id": "2-49-main",
+   "writer": "deepseek-v4.1-flash-1017",
+   "concept": "Latitude and longitude",
+   "prompt": "Point A is at 30°N, 40°E. Point B is at 30°N, 100°E. What is the difference in longitude between A and B, and which direction is B from A?",
+   "options": [
+    "70° east",
+    "60° west",
+    "60° east",
+    "140° east"
+   ],
+   "marked": "C"
+  }
+ ]
+}

@@ -86,7 +86,7 @@ function Screen({ feature, node, target, session, send }: { feature: SampleFeatu
           return finish ? { report: classmateReport(node, turns) } : classmateTurn(node, turns);
         }}
         // An explanation the script heard nothing in, right or wrong, is not evidence of anything.
-        onReport={(r) => (r.good.length || r.wrong.length) && send({ type: "taught", nodeId: node, verdict: r.verdict })}
+        onReport={(r, note) => (r.good.length || r.wrong.length) && send({ type: "taught", nodeId: node, verdict: r.verdict, note })}
       />
     );
 

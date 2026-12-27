@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { flawLine, milestones, taughtLine, type Evidence } from "./milestones";
+import { diagnosedLine, flawLine, milestones, taughtLine, type Evidence } from "./milestones";
 
-const none: Evidence = { mixedUp: [], sessions: [], tests: [], reviewStep: 0 };
+const none: Evidence = { mixedUp: [], sessions: [], pages: 0, tests: [], reviewStep: 0 };
 const won = (e: Partial<Evidence>) => Object.entries(milestones({ ...none, ...e })).filter(([, v]) => v).map(([k]) => k);
 
 describe("milestones", () => {
@@ -16,6 +16,17 @@ describe("milestones", () => {
     expect(won({ sessions: [day(taughtLine("Slope", "partial")), day(flawLine("Slope", false))] })).toEqual([]);
     expect(won({ sessions: [day(taughtLine("Slope", "correct", ["Limits"]))] })).toEqual(["taught"]);
     expect(won({ sessions: [day(flawLine("Slope", true))] })).toEqual(["caught"]);
+  });
+  it("close the circle only when the concept that was stuck holds afterwards", () => {
+    const dug = diagnosedLine("Slope", "Fractions"), held = diagnosedLine("Slope", null);
+    expect(won({ sessions: [held, "Taught back Fractions: partial", dug] })).toEqual(["full"]);
+    expect(won({ sessions: [dug, held] })).toEqual([]);
+    expect(won({ sessions: [diagnosedLine("Limits", null), dug] })).toEqual([]);
+    expect(won({ sessions: [held, diagnosedLine("Slope", "Slope")] })).toEqual([]);
+  });
+  it("count five different pages, not four", () => {
+    expect(won({ pages: 4 })).toEqual([]);
+    expect(won({ pages: 5 })).toEqual(["pages"]);
   });
   it("need every topic on a test, and an empty test proves nothing", () => {
     expect(won({ tests: [[], ["green", "amber"]] })).toEqual([]);

@@ -18,22 +18,26 @@ export type SampleSession = {
   /** The last set of lesson checks per concept, and how often those checks were taken. */
   lessons: Record<string, { checks: CheckSummary; times: number }>;
   taught: Record<string, Verdict>;
+  /** What Aster wrote down, in the visitor's own words. */
+  notes: Record<string, { words: string; day: string }>;
   flaws: Record<string, boolean>;
   /** Finished retests per concept. The sample has one set of retest questions, so a second one proves less. */
   retests: Record<string, number>;
 };
 
-export const EMPTY: SampleSession = { v: 1, mastery: {}, target: null, found: null, lessons: {}, taught: {}, flaws: {}, retests: {} };
+export const EMPTY: SampleSession = { v: 1, mastery: {}, target: null, found: null, lessons: {}, taught: {}, notes: {}, flaws: {}, retests: {} };
 
 export type SampleEvent =
   | { type: "result"; nodeId: string; result: NodeResult }
   | { type: "diagnosed"; target: string; found: Found | null }
   | { type: "lesson"; nodeId: string; checks: CheckSummary }
-  | { type: "taught"; nodeId: string; verdict: Verdict }
+  | { type: "taught"; nodeId: string; verdict: Verdict; note?: { words: string; day: string } | null }
   | { type: "flaw"; nodeId: string; passed: boolean }
   | { type: "retested"; target: string }
   | { type: "reset" };
 
+/** So that a page written again goes to the end, as the newest. */
+const without = <T>(all: Record<string, T>, id: string) => Object.fromEntries(Object.entries(all).filter(([k]) => k !== id)) as Record<string, T>;
 const set = (s: SampleSession, id: string, m: Mastery | null): SampleSession["mastery"] => (m ? { ...s.mastery, [id]: m } : s.mastery);
 
 export function record(s: SampleSession, e: SampleEvent): SampleSession {
@@ -49,7 +53,7 @@ export function record(s: SampleSession, e: SampleEvent): SampleSession {
         lessons: { ...s.lessons, [e.nodeId]: { checks: e.checks, times: (s.lessons[e.nodeId]?.times ?? 0) + 1 } },
       };
     case "taught":
-      return { ...s, mastery: set(s, e.nodeId, nextMastery("untested", e.verdict)), taught: { ...s.taught, [e.nodeId]: e.verdict } };
+      return { ...s, mastery: set(s, e.nodeId, nextMastery("untested", e.verdict)), taught: { ...s.taught, [e.nodeId]: e.verdict }, notes: e.note ? { ...without(s.notes, e.nodeId), [e.nodeId]: e.note } : s.notes };
     case "flaw":
       return { ...s, mastery: set(s, e.nodeId, e.passed ? "green" : "amber"), flaws: { ...s.flaws, [e.nodeId]: e.passed } };
     case "retested":
@@ -82,6 +86,7 @@ export function readSession(raw: string | null, graph: Graph): SampleSession {
       found,
       lessons: keep(s.lessons, (v) => isObject(v) && typeof v.times === "number" && isObject(v.checks) && ["total", "right", "sure"].every((k) => typeof (v.checks as Record<string, unknown>)[k] === "number")),
       taught: keep<Verdict>(s.taught, (v) => ["correct", "partial", "wrong"].includes(String(v))),
+      notes: keep(s.notes, (v) => isObject(v) && typeof v.words === "string" && typeof v.day === "string"),
       flaws: keep<boolean>(s.flaws, (v) => typeof v === "boolean"),
       retests: keep<number>(s.retests, (v) => typeof v === "number"),
     };

@@ -1,6 +1,8 @@
 "use client";
 
 import { taughtLine } from "@/lib/milestones";
+import { noteFrom, noteLine } from "@/lib/notebook";
+import { WritesItDown } from "@/components/awards/Notebook";
 import { postAI, type AIPhase } from "@/lib/ai/progress";
 import { AIWait } from "@/components/ui/AIWait";
 import { useAIHelpers } from "@/components/ui/BackupChoice";
@@ -42,8 +44,8 @@ export function TeachBack({ mapId, nodeId, nodeName, target, concepts = [], call
   /** Every concept on the map, so a doubt the student mentions about another one can be suggested next. */
   concepts?: { id: string; name: string }[];
   call?: Call; persist?: boolean; onComplete?: () => void;
-  /** Told the verdict as soon as the report is in. */
-  onReport?: (r: TeachReport) => void;
+  /** Told the verdict as soon as the report is in, and what Aster wrote down if he understood. */
+  onReport?: (r: TeachReport, note: { words: string; day: string } | null) => void;
   /** Where the words go, when that isn't the app's AI. */
   disclosure?: string;
   /** How he takes an unfinished explanation, when that isn't the app's AI. */
@@ -61,7 +63,7 @@ export function TeachBack({ mapId, nodeId, nodeName, target, concepts = [], call
   const [mood, setMood] = useState<Mood>("curious");
   /** Which AI wrote the latest question. */
   const [asker, setAsker] = useState<string | null>(null);
-  const [report, setReport] = useState<TeachReport | null>(null);
+  const [report, setReport] = useState<TeachReport | null>(null), [note, setNote] = useState<{ words: string; day: string } | null>(null);
   const speech = useSpeechToText(lang);
   const endRef = useRef<HTMLDivElement>(null);
   const { adaption } = useAIHelpers(), [reacting, setReacting] = useReacting();
@@ -88,8 +90,11 @@ export function TeachBack({ mapId, nodeId, nodeName, target, concepts = [], call
     try {
       const { report: r } = await call({ turns: all, finish: true });
       if (!r) throw new Error("No report.");
+      // He only writes down what he has understood. In a study there is no notebook, so everyone gets the same.
+      const words = r.verdict === "correct" && !onComplete ? noteFrom(all) : null, kept = words ? { words, day: new Date().toISOString().slice(0, 10) } : null;
       setReport(r);
-      onReport?.(r);
+      setNote(kept);
+      onReport?.(r, kept);
       const unsure = doubtedConcepts(all, concepts, nodeId).map((id) => concepts.find((c) => c.id === id)!.name);
       if (persist)
         save(() => recordOutcome({
@@ -98,6 +103,7 @@ export function TeachBack({ mapId, nodeId, nodeName, target, concepts = [], call
           mastery: nextMastery("untested", r.verdict),
           misconceptions: r.wrong.map((w) => ({ tag: w.misconceptionTag, text: w.claim })),
           session: taughtLine(nodeName, r.verdict, unsure),
+          note: words && noteLine(nodeName, words),
         }));
     } catch (e) {
       setError(e instanceof Error ? e.message : "The report didn't come through. Your explanation is still here, so ask for it again.");
@@ -157,6 +163,7 @@ export function TeachBack({ mapId, nodeId, nodeName, target, concepts = [], call
           </div>
           <Classmate pose={VERDICT[report.verdict]} className="-mb-5 h-[150px] w-[96px] sm:-my-5 sm:h-[230px] sm:w-[150px]" />
         </section>
+        {note && <WritesItDown page={{ nodeId, name: nodeName, ...note }} n={nodeName.length} href={persist ? "/app/medals#notebook" : "/try/medals#notebook"} />}
         <div className={`grid gap-4 ${report.good.length && report.skipped.length ? "sm:grid-cols-2" : ""}`}>
           {report.good.length > 0 && (
             <section className="card p-5"><h3 className="font-bold">What you got right</h3><ul className="mt-2 list-disc pl-5 grid gap-1">{report.good.map((g) => <li key={g}><MathText text={g} /></li>)}</ul></section>

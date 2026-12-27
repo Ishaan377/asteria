@@ -1,0 +1,1211 @@
+{
+ "0-0-followUp": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "0-0-main": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "0-1-followUp": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "0-1-main": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "0-2-followUp": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "0-2-main": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "0-3-followUp": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "0-3-main": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "0-4-followUp": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "0-4-main": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "0-5-followUp": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "0-5-main": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "0-6-followUp": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "0-6-main": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "0-7-followUp": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "0-7-main": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "0-8-followUp": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "0-8-main": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "0-9-followUp": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "0-9-main": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "0-10-followUp": {
+  "answer": "C",
+  "settled": "by hand, after GPT-6.3 Astra",
+  "why": "The adjacent leg is √(5² − 4²) = 3 cm, so cos A = 3/5."
+ },
+ "0-10-main": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "0-11-followUp": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "0-11-main": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "0-12-followUp": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "0-12-main": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "0-13-followUp": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "0-13-main": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "0-14-followUp": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "0-14-main": {
+  "answer": "several",
+  "settled": "by hand, after GPT-6.3 Astra",
+  "why": "Both B (2/6) and D (1/3) give the probability of two favorable faces out of six."
+ },
+ "0-15-followUp": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "0-15-main": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "0-16-followUp": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "0-16-main": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "0-17-followUp": {
+  "answer": "none",
+  "settled": "by hand, after GPT-6.3 Astra",
+  "why": "The chain rule gives cos(4x) × 4 = 4cos(4x)."
+ },
+ "0-17-main": {
+  "answer": "none",
+  "settled": "by hand, after GPT-6.3 Astra",
+  "why": "The chain rule gives 2(x² + 1) × 2x = 4x(x² + 1)."
+ },
+ "0-18-followUp": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "0-18-main": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "0-19-followUp": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "0-19-main": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "0-20-followUp": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "0-20-main": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "0-21-followUp": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "0-21-main": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "0-22-followUp": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "0-22-main": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "0-24-followUp": {
+  "answer": "none",
+  "settled": "by hand, after GPT-6.3 Astra",
+  "why": "Ohm's law gives V = IR = 3 × 12 = 36 V."
+ },
+ "0-24-main": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "0-25-followUp": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "0-25-main": {
+  "answer": "none",
+  "settled": "by hand, after GPT-6.3 Astra",
+  "why": "1/R = 1/2 + 1/4 + 1/6 = 11/12, so R = 12/11 ≈ 1.09 Ω."
+ },
+ "0-26-followUp": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "0-26-main": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "0-27-followUp": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "0-27-main": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "0-28-followUp": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "0-28-main": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "0-29-followUp": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "0-29-main": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "0-30-followUp": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "0-30-main": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "0-31-followUp": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "0-31-main": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "0-33-followUp": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "0-33-main": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "0-34-followUp": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "0-34-main": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "0-35-followUp": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "0-35-main": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "0-36-followUp": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "0-36-main": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "0-37-followUp": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "0-37-main": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "0-38-followUp": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "0-38-main": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "0-39-followUp": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "0-39-main": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "0-40-followUp": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "0-40-main": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "0-41-followUp": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "0-41-main": {
+  "answer": "B",
+  "settled": "by hand, after GPT-6.3 Astra",
+  "why": "Two transfers at about 10% each leave 1% of the grass energy for the frog."
+ },
+ "0-42-followUp": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "0-42-main": {
+  "answer": "none",
+  "settled": "by hand, after GPT-6.3 Astra",
+  "why": "Midpoint PED is (−20/90)/(0.60/3.30) ≈ −1.22, with magnitude 1.22."
+ },
+ "0-43-followUp": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "0-43-main": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "0-44-followUp": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "0-44-main": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "0-45-followUp": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "0-45-main": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "0-46-followUp": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "0-46-main": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "0-47-followUp": {
+  "answer": "D",
+  "settled": "by hand",
+  "why": "Arguable: O(3n^2) is formally the same as O(n^2), but a class would mark only the simplified form right."
+ },
+ "0-47-main": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "0-48-followUp": {
+  "answer": "several",
+  "settled": "by hand, after GPT-6.3 Astra",
+  "why": "Both NOR (B) and AND (C) output 0 when the inputs are 1 and 0."
+ },
+ "0-48-main": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "0-49-followUp": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "0-49-main": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "1-0-followUp": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "1-0-main": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "1-1-followUp": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "1-1-main": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "1-2-followUp": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "1-2-main": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "1-3-followUp": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "1-3-main": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "1-4-followUp": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "1-4-main": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "1-5-followUp": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "1-5-main": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "1-6-followUp": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "1-6-main": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "1-7-followUp": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "1-7-main": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "1-8-followUp": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "1-8-main": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "1-9-followUp": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "1-9-main": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "1-10-followUp": {
+  "answer": "A",
+  "settled": "by hand, after GPT-6.3 Astra",
+  "why": "The sides are proportional to 3, 4 and 5, so opposite over adjacent is 4/3."
+ },
+ "1-10-main": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "1-11-followUp": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "1-11-main": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "1-12-followUp": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "1-12-main": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "1-13-followUp": {
+  "answer": "D",
+  "settled": "by hand, after GPT-6.3 Astra",
+  "why": "The median and mode are both £30, while the mean is £420/7 = £60."
+ },
+ "1-13-main": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "1-14-followUp": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "1-14-main": {
+  "answer": "B",
+  "settled": "by hand, after GPT-6.3 Astra",
+  "why": "Without replacement the probability is (3/7)(2/6) = 6/42 = 1/7."
+ },
+ "1-15-followUp": {
+  "answer": "D",
+  "settled": "by hand, after GPT-6.3 Astra",
+  "why": "The expression reduces to 1/(x - 3), with opposite infinite limits on the two sides."
+ },
+ "1-15-main": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "1-16-followUp": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "1-16-main": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "1-17-followUp": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "1-17-main": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "1-18-followUp": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "1-18-main": {
+  "answer": "none",
+  "settled": "by hand, after GPT-6.3 Astra",
+  "why": "The antiderivative x³ - x² gives (8 - 4) - (1 - 1) = 4."
+ },
+ "1-19-followUp": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "1-19-main": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "1-20-followUp": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "1-20-main": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "1-21-followUp": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "1-21-main": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "1-22-followUp": {
+  "answer": "D",
+  "settled": "by hand, after GPT-6.3 Astra",
+  "why": "Dividing momentum by mass gives 24/6000 = 0.004 m/s north."
+ },
+ "1-22-main": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "1-23-followUp": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "1-23-main": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "1-24-followUp": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "1-24-main": {
+  "answer": "C",
+  "settled": "by hand, after GPT-6.3 Astra",
+  "why": "Ohm's law gives R = V/I = 6/0.3 = 20 Ω."
+ },
+ "1-25-followUp": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "1-25-main": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "1-26-followUp": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "1-26-main": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "1-27-followUp": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "1-27-main": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "1-28-followUp": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "1-28-main": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "1-29-followUp": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "1-29-main": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "1-30-followUp": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "1-30-main": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "1-31-followUp": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "1-31-main": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "1-32-followUp": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "1-32-main": {
+  "answer": "B",
+  "settled": "by hand, after GPT-6.3 Astra",
+  "why": "Two moles of N₂ require six moles of H₂, so the three moles of H₂ run out first."
+ },
+ "1-33-followUp": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "1-33-main": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "1-34-followUp": {
+  "answer": "none",
+  "settled": "by hand, after GPT-6.3 Astra",
+  "why": "A drop of five pH units means 10⁵ = 100,000 times as many H⁺ ions per unit volume."
+ },
+ "1-34-main": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "1-35-followUp": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "1-35-main": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "1-36-followUp": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "1-36-main": {
+  "answer": "D",
+  "settled": "by hand, after GPT-6.3 Astra",
+  "why": "Substitution gives 0.002 × 0.10 × 0.20² = 8 × 10⁻⁶ mol dm⁻³ s⁻¹."
+ },
+ "1-37-followUp": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "1-37-main": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "1-38-followUp": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "1-38-main": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "1-39-followUp": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "1-39-main": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "1-40-followUp": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "1-40-main": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "1-41-followUp": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "1-41-main": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "1-42-followUp": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "1-42-main": {
+  "answer": "several",
+  "settled": "by hand, after GPT-6.3 Astra",
+  "why": "D gives the signed elasticity (-5%/10% = -0.5) and C gives its commonly reported magnitude (0.5)."
+ },
+ "1-43-followUp": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "1-43-main": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "1-44-followUp": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "1-45-followUp": {
+  "answer": "none",
+  "settled": "by hand, after GPT-6.3 Astra",
+  "why": "The price rise changes quantity demanded along the curve, and a surplus puts downward pressure on price."
+ },
+ "1-45-main": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "1-46-followUp": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "1-46-main": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "1-47-followUp": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "1-47-main": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "1-48-followUp": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "1-48-main": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "1-49-followUp": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "1-49-main": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "2-0-followUp": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "2-0-main": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "2-1-followUp": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "2-1-main": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "2-2-followUp": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "2-2-main": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "2-3-followUp": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "2-3-main": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "2-4-followUp": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "2-4-main": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "2-5-followUp": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "2-5-main": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "2-6-followUp": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "2-6-main": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "2-7-followUp": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "2-7-main": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "2-8-followUp": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "2-8-main": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "2-9-followUp": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "2-9-main": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "2-10-followUp": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "2-10-main": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "2-11-followUp": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "2-11-main": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "2-12-followUp": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "2-12-main": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "2-13-followUp": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "2-13-main": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "2-14-followUp": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "2-14-main": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "2-15-followUp": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "2-15-main": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "2-16-followUp": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "2-16-main": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "2-17-followUp": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "2-17-main": {
+  "answer": "A",
+  "settled": "by hand, after GPT-6.3 Astra",
+  "why": "The chain rule gives 5(3x + 1)^4 × 3 = 15(3x + 1)^4."
+ },
+ "2-18-followUp": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "2-18-main": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "2-19-followUp": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "2-19-main": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "2-20-followUp": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "2-20-main": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "2-21-followUp": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "2-21-main": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "2-22-followUp": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "2-22-main": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "2-23-followUp": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "2-23-main": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "2-24-followUp": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "2-24-main": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "2-25-followUp": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "2-25-main": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "2-26-followUp": {
+  "answer": "none",
+  "settled": "by hand, after GPT-6.3 Astra",
+  "why": "Both downward forces act on the same side of the pivot, so balancing requires 2.5 N upward."
+ },
+ "2-26-main": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "2-27-followUp": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "2-27-main": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "2-28-followUp": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "2-28-main": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "2-29-followUp": {
+  "answer": "A",
+  "settled": "by hand, after GPT-6.3 Astra",
+  "why": "Six hours is three half-lives, leaving 640/8 = 80 atoms."
+ },
+ "2-29-main": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "2-30-followUp": {
+  "answer": "B",
+  "settled": "by hand",
+  "why": "Arguable: 2, 4, 2, 4 also balances, but coefficients are normally given in lowest terms."
+ },
+ "2-30-main": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "2-31-followUp": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "2-31-main": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "2-32-followUp": {
+  "answer": "D",
+  "settled": "by hand, after GPT-6.3 Astra",
+  "why": "Mg runs out because it needs only 1/12 mol of the available 1/8 mol of O₂."
+ },
+ "2-32-main": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "2-33-followUp": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "2-33-main": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "2-34-followUp": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "2-34-main": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "2-35-followUp": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "2-35-main": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "2-36-followUp": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "2-36-main": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "2-37-followUp": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "2-37-main": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "2-38-followUp": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "2-38-main": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "2-39-followUp": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "2-39-main": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "2-40-followUp": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "2-40-main": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "2-41-followUp": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "2-41-main": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "2-42-followUp": {
+  "answer": "none",
+  "settled": "by hand, after GPT-6.3 Astra",
+  "why": "Midpoint elasticity is (60/230)/(2/9) = 27/23 ≈ 1.17."
+ },
+ "2-42-main": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "2-43-followUp": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "2-43-main": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "2-44-followUp": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "2-44-main": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "2-45-followUp": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "2-45-main": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ },
+ "2-46-followUp": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "2-46-main": {
+  "answer": "A",
+  "settled": "everyone agreed"
+ },
+ "2-47-followUp": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "2-47-main": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "2-48-followUp": {
+  "answer": "several",
+  "settled": "by hand, after GPT-6.3 Astra",
+  "why": "Z = 1 turns the light off in A and C, and X = Y = 0 turns it off in B."
+ },
+ "2-48-main": {
+  "answer": "D",
+  "settled": "everyone agreed"
+ },
+ "2-49-followUp": {
+  "answer": "B",
+  "settled": "everyone agreed"
+ },
+ "2-49-main": {
+  "answer": "C",
+  "settled": "everyone agreed"
+ }
+}

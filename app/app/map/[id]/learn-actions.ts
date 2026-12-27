@@ -39,6 +39,8 @@ export async function recordOutcome(input: {
   ifCurrentIn?: Mastery[];
   misconceptions?: { tag: string; text: string }[];
   session?: string;
+  /** What Aster wrote down, already as one line (lib/notebook). A page on the same concept replaces the old one. */
+  note?: string | null;
 }): Promise<void> {
   const { createServerSupabase } = await import("@/lib/supabase/server");
   if (input.mastery) {
@@ -55,5 +57,6 @@ export async function recordOutcome(input: {
     if (m.tag && m.text) await addMemory({ kind: "misconception", mapId: input.mapId, nodeId: input.nodeId, text: memoryText(m.tag, m.text) });
   }
   if (input.session) await addMemory({ kind: "session", mapId: input.mapId, text: `${new Date().toISOString().slice(0, 10)}: ${input.session}` });
+  if (input.note) await addMemory({ kind: "session", mapId: input.mapId, nodeId: input.nodeId, text: `${new Date().toISOString().slice(0, 10)}: ${input.note}` });
   revalidatePath(`/app/map/${input.mapId}`);
 }

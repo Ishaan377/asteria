@@ -1,18 +1,19 @@
 import Link from "next/link";
-import { CalendarClock, ClipboardCheck, Hammer, Megaphone, Search, type LucideIcon } from "lucide-react";
 import type { HomeSubject } from "@/components/dashboard/HomeView";
 import { Lamp } from "@/components/ui/Lamp";
 import { medalFor, nextMedal, TIER_NAME, trophyFor } from "@/lib/medals";
-import { MILESTONES, type MilestoneId } from "@/lib/milestones";
+import type { MilestoneId } from "@/lib/milestones";
+import type { NotePage } from "@/lib/notebook";
+import { Firsts } from "./Firsts";
 import { Medal } from "./Medal";
 import { MedalTrack } from "./MedalTrack";
+import { Notebook } from "./Notebook";
 import { Trophy } from "./Trophy";
 
-const ICON: Record<MilestoneId, LucideIcon> = { fixed: Hammer, taught: Megaphone, caught: Search, ready: ClipboardCheck, kept: CalendarClock };
 const STEPS = [{ level: 1, n: 1 }, { level: 2, n: 3 }, { level: 3, n: 5 }] as const;
 
 /** Everything a student has earned, in one lit case. The same cabinet serves the app and the sample. */
-export function Cabinet({ subjects, won, base }: { subjects: HomeSubject[]; won: Record<MilestoneId, boolean>; /** A subject's page is this plus its id. */ base: string }) {
+export function Cabinet({ subjects, won, base, pages, teach, sample }: { subjects: HomeSubject[]; won: Record<MilestoneId, boolean>; /** A subject's page is this plus its id. */ base: string; /** What Aster wrote down, newest first. */ pages: NotePage[]; /** Where to teach him something. */ teach: string; sample?: boolean }) {
   const rows = subjects.filter((s) => s.states?.length).map((s) => {
     const total = s.states!.length, green = s.states!.filter((x) => x === "green").length;
     return { ...s, states: s.states!, total, green, medal: medalFor(green, total) };
@@ -72,21 +73,8 @@ export function Cabinet({ subjects, won, base }: { subjects: HomeSubject[]; won:
         </div>
       </section>
 
-      <section aria-labelledby="firsts-h" className="mt-10">
-        <h2 id="firsts-h" className="text-2xl font-bold">Firsts</h2>
-        <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
-          {MILESTONES.map((m) => {
-            const Icon = ICON[m.id], done = won[m.id];
-            return (
-              <li key={m.id}>
-                <span className={`grid size-16 place-items-center rounded-full ${done ? "bg-indigo text-white" : "border-2 border-dashed border-[#a9afd4] text-muted"}`} aria-hidden><Icon size={26} strokeWidth={1.9} /></span>
-                <p className="mt-3 font-display text-lg font-semibold">{m.title}<span className="sr-only">{done ? ", earned" : ", not yet"}</span></p>
-                <p className="mt-0.5 text-sm text-ink-2">{done ? "Done." : m.how}</p>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
+      <Firsts won={won} sample={sample} />
+      <Notebook pages={pages} teach={teach} />
     </div>
   );
 }

@@ -15,7 +15,7 @@ Asteria was called Backtrack until 22 December 2026, and it existed before the h
 | --- | --- |
 | The name Asteria and a new visual design for every screen, including the logo, landing page, Home and learning screens | `app/globals.css`, `components/landing`, `components/dashboard`, [DESIGN.md](../DESIGN.md) |
 | Test maps: type what is on a test and get a map of only those topics and what they rest on. Matching runs in the browser, without AI | `lib/testmap.ts`, `components/tests` |
-| Medals for each subject, a trophy, and five firsts for real learning moments, kept in one cabinet and earned only from answers | `lib/medals.ts`, `lib/milestones.ts`, `components/awards`, `app/app/medals` |
+| Medals for each subject, a trophy, and firsts for real learning moments, kept in one cabinet and earned only from answers | `lib/medals.ts`, `lib/milestones.ts`, `components/awards`, `app/app/medals` |
 | Drawings made from a question's own numbers: a wrong answer beside the right one, and lessons whose picture can be dragged. Worked out in code, without AI | `lib/maths.ts`, `components/learn/Figure.tsx`, `components/learn/Play.tsx` |
 | One frame for the app and the sample, with a sidebar on a laptop and a dock on a phone | `components/shell/Frame.tsx` |
 | Landing page showpieces: the X-ray slider, the exploded topic and the departures board | `components/landing` |
@@ -33,6 +33,10 @@ Asteria was called Backtrack until 22 December 2026, and it existed before the h
 | A local mode that switches off every hosted service, and one that runs the whole app with a real Postgres and accounts on one computer | `scripts/dev-sandbox.mjs`, `scripts/dev-local.mjs`, `scripts/local` |
 | Aster, the classmate you teach: a character in 3D and 2D, modelled and animated in code, who reacts to each explanation. Both versions follow one movement engine, and each device gets the one it can run | `components/classmate`, `lib/mood.ts` |
 | A sidebar of drifting stars, where the open tab is the stars under it, lit, and the same in finer stars along the bottom of a phone. Now and then a pixel meteor crosses the plain paper behind a page | `components/shell/StarRows.tsx`, `components/shell/Meteors.tsx` |
+| "The AI gets marked too": visitors judge questions an AI wrote, then see what a second AI made of them. Built on real recorded answers | `components/landing/Checker.tsx`, `lib/demo/checker.ts` |
+| Aster's notebook: when an explanation gets through to him, he writes it down in the student's own words, on a pad whose pages flip over. It is kept with the medals | `lib/notebook.ts`, `components/awards/Notebook.tsx` |
+| Two more firsts, for coming full circle and for five taught concepts, and a new one lights up the first time it is seen | `lib/milestones.ts`, `components/awards/Firsts.tsx` |
+| A test of 295 AI-written questions, with every answer and ruling recorded | `experiments/double-check/wild.mjs`, [docs/ADAPTION.md](ADAPTION.md) |
 | Settings that show what they do: Aster in 2D or 3D, meteors on or off, with a live picture of each | `components/settings/LookPanel.tsx`, `lib/prefs.ts` |
 | Table permissions as a migration, so a new Supabase project works, and a health page | `supabase/migrations/0003_grants.sql`, `app/api/health` |
 
@@ -42,6 +46,7 @@ Asteria was called Backtrack until 22 December 2026, and it existed before the h
 - With live Gemini, on 22 December: two sets of notes (a physics PDF and pasted biology) went through the whole loop, from map to retest, on a local copy. I checked the answers of the 13 different main questions from one run by hand, and each was right. Mistake X-ray found the wrong line in one made-up photo of working. That is a small sample, checked by the builder.
 - Gemini's free tier was overloaded for part of that evening. Some answers took 10 to 20 seconds.
 - With live Adaption, on 23 and 24 December: the whole loop ran on a local copy with Google unreachable, on the same two sets of notes. Nine models were tried for three jobs, and [the results](ADAPTION.md) include what went wrong. No model has been trained.
+- On 27 December, three quick models wrote 295 questions. 27 had a wrong or ambiguous answer key; the checkers threw out 24 of them and none of the good ones.
 - No student has used it yet, so there is no evidence about learning.
 
-AI tools used while building: Claude Code, for implementation, writing and testing.
+AI tools used while building: Claude Code, for implementation, writing and testing. GPT-6.3 Astra, through Codex, built the landing page's checker section from a brief, worked out the answers for the 295-question test, and composed and reviewed the music of the demo video.

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { Hero } from "@/components/landing/Hero";
 import { MeetHim } from "@/components/classmate/MeetHim";
+import { Checker } from "@/components/landing/Checker";
 import { Loop } from "@/components/landing/Loop";
 import { Board } from "@/components/landing/Board";
 import { Magnetic } from "@/components/landing/Magnetic";
@@ -48,6 +49,14 @@ export default function Home() {
         <div className="mx-auto max-w-6xl">
           <h2 id="how-h" className={H2}>It works backwards until it finds solid ground.</h2>
           <Loop />
+        </div>
+      </section>
+
+      <section className="chk-section px-5 pb-24 pt-24 md:px-10 md:pt-32" aria-labelledby="checker-h">
+        <div className="mx-auto max-w-6xl">
+          <h2 id="checker-h" className={H2}>The AI gets marked too.</h2>
+          <p className="mt-5 max-w-[36em] text-lg text-ink-2">AI gets answers wrong. So before a question reaches you, a second AI has to solve it without being told the answer. If they disagree, a third one decides. Can you spot what it spotted?</p>
+          <Checker />
         </div>
       </section>
 

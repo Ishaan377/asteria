@@ -17,6 +17,7 @@ import { appBase, nextStepAfter, STEP_LABEL, stepHref } from "@/lib/flow";
 import { StudyUpdate, useStudy } from "@/components/travel/StudyProvider";
 import { TravelLink } from "@/components/travel/TravelLink";
 import { saveNodeResult, saveSession } from "@/app/app/map/[id]/learn-actions";
+import { diagnosedLine } from "@/lib/milestones";
 import { createTodos } from "@/app/app/planner/actions";
 import { Map3D, type Map3DHandle } from "@/components/map/Map3D";
 import { AIWait } from "@/components/ui/AIWait";
@@ -208,7 +209,7 @@ export function RootCauseRunner({
       onFinish({ target, kind: o.kind, focus: at, why: at ? reasons({ ...notes, [step.nodeId]: nodeNotes }, at) : [] });
     }
     if (next.done && target && persist) {
-      saveSession({ mapId, text: next.root ? `Root Cause on ${name(target)} found ${name(next.root)}` : `Root Cause on ${name(target)}: no gap found` }).catch(() => setSaveFailed(true));
+      saveSession({ mapId, text: diagnosedLine(name(target), next.root ? name(next.root) : null) }).catch(() => setSaveFailed(true));
     }
     setProgress(undefined);
     setState(next);
