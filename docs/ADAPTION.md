@@ -29,7 +29,7 @@ On 23 and 24 December 2026, with the prompts the app sends. Everything here was 
 | First instructions | 8 | 10 | 23 | 5 |
 | Rewritten, with four examples of his voice | 22 | 15 | 24 | 13 |
 
-The rules look for certain words, so they miss good questions that use others. Reading all 24, I found none I would take out.
+The rules look for certain words, so they miss good questions that use others. Claude Code read all 24 and found none to take out.
 
 **His face**, on 72 labelled explanations:
 
@@ -52,7 +52,7 @@ He never looked confused at someone who was right or simply hadn't finished. The
 
 The one that two of them missed has two right answers written differently, `4x/sqrt(4x^2 + 9)` and `8x/(2sqrt(4x^2 + 9))`. They found a match and stopped looking, even when told not to. Questions written by Gemini go to Qwen, which caught it. The stand-in's own go to the other two, so that kind of mistake can still get through there. A check takes about 0.7 seconds.
 
-**A larger test, in the wild**, on 27 December. Three quick models (Gemma 4, Qwen4 and DeepSeek V4.1) each wrote about a hundred questions with the app's own prompt, on 50 school topics from fractions to osmosis. The checkers then sat them exactly as they do in the app. To find the truth, GPT-6.3 Astra, from a company with no part in either job, worked out all 295 without seeing the marks, and the builder settled the 29 where anyone disagreed.
+**A larger test, in the wild**, on 27 December. Three quick models (Gemma 4, Qwen4 and DeepSeek V4.1) each wrote about a hundred questions with the app's own prompt, on 50 school topics from fractions to osmosis. The checkers then sat them exactly as they do in the app. To find the truth, GPT-6.3 Astra, from a company with no part in either job, worked out all 295 without seeing the marks. Claude Code, the AI that wrote most of this app, ruled on the 29 where anyone disagreed.
 
 | 295 questions | |
 | --- | ---: |
@@ -65,7 +65,7 @@ So about one hurried question in eleven would have told a student something fals
 
 That last one changed a rule. A checker that finds two right answers is now believed without a third opinion: in both tests it was right every time, and it is the kind of mistake the others tend to miss. On these same questions the new rule stops 25, but a rule chosen after seeing the answers needs new questions to prove itself. Two more questions were arguable, and count as good here: whether O(3n²) may be marked wrong when O(n²) is right, and whether a balanced equation has to be in lowest terms. [Every question, working and ruling](../experiments/double-check/results) is in the repository.
 
-**The stand-in's own writing**, every question worked through by hand:
+**The stand-in's own writing**, every question worked through by Claude Code:
 
 | | Wrong or ambiguous answer keys |
 | --- | ---: |
@@ -74,7 +74,7 @@ That last one changed a rule. A checker that finds two right answers is now beli
 
 All three bad keys had passed the format checks. That is why the stand-in thinks first, and why there is a checker at all.
 
-**With Google unreachable**, a local copy went through the whole loop on two sets of notes (a physics PDF, and pasted biology on a phone screen): map, diagnosis, lesson, Teach-Back, report and Find the Flaw, with no errors. Maps took about 3 seconds, question sets 2 to 6 including the check, lessons 3 to 4. I checked the 13 biology questions by hand and all were right.
+**With Google unreachable**, a local copy went through the whole loop on two sets of notes (a physics PDF, and pasted biology on a phone screen): map, diagnosis, lesson, Teach-Back, report and Find the Flaw, with no errors. Maps took about 3 seconds, question sets 2 to 6 including the check, lessons 3 to 4. Claude Code worked through the 13 biology questions, and all were right.
 
 ## What we learned
 
@@ -88,7 +88,7 @@ All three bad keys had passed the format checks. That is why the stand-in thinks
 
 ## What this doesn't show
 
-These are small tests, and the person who built the app did the reading by hand. They say the AI behaves, not that anyone learns more.
+These are small tests, and the reading was done by Claude Code, which also built most of the app, not by a teacher. They say the AI behaves, not that anyone learns more.
 
 ## Try it
 

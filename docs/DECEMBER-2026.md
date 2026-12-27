@@ -44,7 +44,7 @@ Asteria was called Backtrack until 22 December 2026, and it existed before the h
 ## What has and hasn't been shown
 
 - The sample's classmate follows a script. It is not an AI model, and the page says so.
-- With live Gemini, on 22 December: two sets of notes (a physics PDF and pasted biology) went through the whole loop, from map to retest, on a local copy. I checked the answers of the 13 different main questions from one run by hand, and each was right. Mistake X-ray found the wrong line in one made-up photo of working. That is a small sample, checked by the builder.
+- With live Gemini, on 22 December: two sets of notes (a physics PDF and pasted biology) went through the whole loop, from map to retest, on a local copy. Claude Code worked through the 13 different main questions from one run, and each was marked correctly. Mistake X-ray found the wrong line in one made-up photo of working. That is a small sample, checked by the AI that helped build the app.
 - Gemini's free tier was overloaded for part of that evening. Some answers took 10 to 20 seconds.
 - With live Adaption, on 23 and 24 December: the whole loop ran on a local copy with Google unreachable, on the same two sets of notes. Nine models were tried for three jobs, and [the results](ADAPTION.md) include what went wrong. No model has been trained.
 - On 27 December, three quick models wrote 295 questions. 27 had a wrong or ambiguous answer key; the checkers threw out 24 of them and none of the good ones.

@@ -40,7 +40,7 @@ Each reply gets five yes or no marks by rule: valid JSON, one short question, on
 | generic: "Can you give me an example?" | 24/24 | 24/24 | 0/24 | 0/24 | 24/24 | 0/24 |
 | template: "Why does … work like that?" | 24/24 | 24/24 | 12/24 | 5/24 | 24/24 | 5/24 |
 | tutor: states the answer | 24/24 | 24/24 | 24/24 | 2/24 | 14/24 | 0/24 |
-| person: written by hand | 24/24 | 24/24 | 24/24 | 24/24 | 24/24 | 24/24 |
+| person: reference questions, written by Claude Code | 24/24 | 24/24 | 24/24 | 24/24 | 24/24 | 24/24 |
 | `gemma-4-31b-it`, first instructions | 24/24 | 8/24 | 20/24 | 10/24 | 23/24 | 5/24 |
 | **`gemma-4-31b-it`, the instructions in the app** | 24/24 | 22/24 | 22/24 | 15/24 | 24/24 | 13/24 |
 
@@ -49,7 +49,7 @@ With the first instructions, four other models passed all five rules 1 to 4 time
 What to keep in mind when reading results:
 
 - The rules look for words, so an unusual but good question can fail and a clumsy one can pass. Read the saved replies as well as the totals.
-- The hand-written row is 24/24 by design. The rules were widened until they accepted all of those questions, before any model was scored. Changing them after seeing a model's replies would make the comparison unfair.
+- The reference row is 24/24 by design. The rules were widened until they accepted all of those questions, before any model was scored. Changing them after seeing a model's replies would make the comparison unfair.
 - 24 cases is a small set. A difference of one or two cases is noise.
 
 ## If we ever train one

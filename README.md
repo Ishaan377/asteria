@@ -3,11 +3,15 @@
 </h1>
 
 <p align="center">
-  Asteria turns your notes into a <strong>map of what depends on what</strong>, and uses a few questions to find the skill to practise first.
+  Asteria is an AI study app. It turns your notes into a <strong>map of what rests on what</strong>, asks a few questions to find the idea that's really missing, and helps you fix it.
 </p>
 
 <p align="center">
   <strong><a href="https://asteria-study.vercel.app">Open Asteria</a></strong> or go straight to <strong><a href="https://asteria-study.vercel.app/try">the five-minute sample</a></strong>. The sample needs no account and uses no AI.
+</p>
+
+<p align="center">
+  Made for <strong>ForgeHacks December 2026</strong>, AI + Education. <a href="docs/DECEMBER-2026.md">What was built during the event</a>.
 </p>
 
 ## Two students, one slope problem
@@ -42,7 +46,9 @@ Once it is running, open `/try?topic=slope` to start on this exact question.
 
 Drop in a PDF or paste notes, say what they are for, and get a map. Explore the connections in 3D or switch to a list. Select a concept to see its prerequisites and the topics that build on it.
 
-[![A subject page in Asteria. The map comes first, with Fractions marked as the gap to start with.](docs/gallery/asteria-subject.png)](docs/gallery/asteria-subject.png)
+[![Three pages of calculus notes as a map of nine ideas. Fractions has a dotted ring, because the notes never mention it.](docs/gallery/notes-become-a-map.jpg)](docs/gallery/notes-become-a-map.jpg)
+
+This is a real map, made by the AI from a three-page PDF. The dotted ring means the notes take that idea for granted.
 
 1. **Trace a mistake.** Open a concept and choose **Find out why I'm stuck** to start a Root Cause diagnosis. If you already have a worked solution, **Mistake X-ray** can trace a photo of your work to the first step that went wrong.
 2. **Rebuild the missing skill.** Read a short lesson with a worked example and three checks. Page references say where in your notes it came from.
@@ -55,6 +61,10 @@ Explaining something to a friend works because you can see when you've lost them
 
 ![Aster looks lost as someone types that particles move from where there are few to where there are lots. They rewrite it, he lights up, and he asks whether it happens faster if the particles move quicker.](docs/gallery/aster-reacts.webp)
 
+When an explanation gets through to him, he writes it in his notebook, in your words and not the AI's. It's yours to read the night before the test.
+
+[![Aster's notebook, with a page on fractions in the student's own words.](docs/gallery/aster-notebook.jpg)](docs/gallery/aster-notebook.jpg)
+
 ### Get ready for a test
 
 Add a test to a subject and type what's on it, the way your teacher wrote it: topics, a page range, or both. Asteria drops the rest of the course and shows a map of only those topics and what they rest on, with how many are ready and where to start.
@@ -64,6 +74,18 @@ Add a test to a subject and type what's on it, the way your teacher wrote it: to
 When a question is about a line or a fraction, Asteria draws it from the question's own numbers, with your answer beside the right one: 3/8 is a visibly shorter bar than 6/8. In lessons you can move the picture yourself. Drag a point and watch the slope change, or divide only the top of a fraction and see it shrink. These drawings are worked out in code, not by an AI model.
 
 [![A lesson on fractions. Dividing only the top makes the bar shorter.](docs/gallery/asteria-lesson.png)](docs/gallery/asteria-lesson.png)
+
+### The AI gets marked too
+
+AI sometimes writes a wrong answer key, and a study app that marks a right answer wrong is worse than none. So a second AI solves every question before a student sees it, without being told the answer. If the two disagree, a third decides, and a question that loses is written again.
+
+[![295 AI-written questions, 27 bad answer keys, 24 thrown out, 3 missed, 0 good ones lost.](docs/gallery/the-ai-gets-marked-too.jpg)](docs/gallery/the-ai-gets-marked-too.jpg)
+
+On 27 December we had three quick models write 295 questions and checked them all. [Every question, working and ruling](experiments/double-check/results) is here, and [the write-up](docs/ADAPTION.md) says how the right answers were settled. You can try to beat the checker on the [home page](https://asteria-study.vercel.app).
+
+### Retests that are really new
+
+Left alone, an AI writes the same question about the same idea again, and passing it would prove nothing. The server remembers what it asked, and refuses the same question, the same numbers in other words, or an answer the student just had ([code](lib/rootcause/asked.ts)).
 
 ### Medals you can't fake
 
@@ -120,6 +142,8 @@ Restart `npm run dev`, open [localhost:3000/login](http://localhost:3000/login),
 
 ## How it works
 
+[![In the browser: the PDF reader, the diagnosis engine and the map. On the server: checks on every AI reply, a memory of what was asked, and Supabase. The AIs: Google Gemini and four models on Adaption. Below, how every AI-written question is solved by another AI before it is shown.](docs/gallery/how-it-works.jpg)](docs/gallery/how-it-works.jpg)
+
 Asteria uses Next.js 16 App Router, React 19, TypeScript and Tailwind CSS 4. Vercel hosts the app. Supabase provides authentication and Postgres.
 
 | Area | Implementation |
@@ -140,13 +164,19 @@ A PDF is read in the browser: only its text is saved, and the file is never uplo
 
 | Command | Purpose |
 | --- | --- |
-| `npm test` | Run the Vitest suite |
+| `npm test` | Run the Vitest suite (659 tests) |
 | `npm run lint` | Run ESLint |
 | `npm run build` | Create a production build |
 | `npm start` | Serve the production build locally |
 | `npm run dev:local` | Run the app with accounts and a database, all on this computer |
 | `npm run eval:teachback` | Score Teach-Back questions on held-out cases ([details](experiments/teachback/README.md)) |
 
----
+## What we don't know yet
 
-First built for the **AI in Education** track at **Ryze Hacks 2026**, and extended for **ForgeHacks December 2026**. [What was added for ForgeHacks](docs/DECEMBER-2026.md). Claude Code assisted the team with implementation and testing.
+No student has been measured, so nothing here claims that Asteria helps people learn. That's what the classroom pilot is for: a quiz before, a quiz after, and results that show everyone, including the students it didn't help. We've tested phone-sized screens, but very few real phones.
+
+## Where it came from
+
+Asteria grew out of Backtrack, a prototype first made for the AI in Education track at Ryze Hacks 2026 and finished on 18 December 2026. Everything since the ForgeHacks kickoff on 20 December is listed, with files, in [What was added for ForgeHacks](docs/DECEMBER-2026.md). By line count that is 58% of today's code.
+
+**AI tools we used:** Claude Code wrote most of the code, tests and text under our direction. GPT-6.3 Astra, through Codex, built the home page's checker section from a brief, answered the 295 test questions without seeing the marks, and composed and reviewed the demo film's music. Inside the app: Google Gemini, and Gemma 4, Qwen4, DeepSeek V4.1 and GLM 5.2 on Adaption.

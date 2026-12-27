@@ -13,7 +13,7 @@ It needs `ADAPTION_API_KEY` in the environment. The instructions are the ones th
 
 `questions.json` has 62, each with its true answer:
 
-- **41 good ones.** Most are written by hand for the public sample. The rest were written by Gemini and worked through by hand.
+- **41 good ones.** Most come from the public sample, which has no AI in it. The rest were written by Gemini. Claude Code worked through all of them.
 - **18 of those with the right answer taken out,** so the checker should say "none".
 - **3 real mistakes** that models made while we were testing them: a question without its right answer, a wrong key, and a question with two right answers.
 
