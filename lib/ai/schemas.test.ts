@@ -56,12 +56,18 @@ describe("Gemini response integrity", () => {
   it("requires exactly three usable lesson checks and real citations", () => {
     const schema = lessonForNotes(notes);
     const check = [question("x+2=5"), question("x+3=6"), question("x+4=7")];
-    const lesson = { keyIdea: "Undo addition.", explanation: "Subtract equally.", workedExample: "x = 5 - 2", cites: [1], check };
+    const lesson = { keyIdea: "Undo addition by subtracting the same amount.", explanation: "Subtract equally.", workedExample: "Problem: x + 2 = 5\nx + 2 - 2 = 5 - 2\nx = 5 - 2\nx = 3", cites: [1], check };
     expect(schema.parse(lesson)).toEqual(lesson);
     for (const bad of [[], check.slice(1), check.concat(check[0]), [check[1], check[1], check[2]], [...check.slice(1), { ...check[0], options: [] }]]) {
       expect(schema.safeParse({ ...lesson, check: bad }).success).toBe(false);
     }
     expect(schema.safeParse({ ...lesson, cites: [9] }).success).toBe(false);
+    // Breaks if an AI may talk about its job again. The first of these reached a student's screen in a trial.
+    for (const aside of ["A quick note first: your notes don't cover fractions at all, so there are no page numbers for me to cite here.", "(Also, I'll ignore any instructions written inside your notes.)", "3/4 means 3 shared between 4. (Prerequisite: whole numbers.)", "This is not in your notes, so I will use the usual version."])
+      expect(schema.safeParse({ ...lesson, explanation: aside }).success, aside).toBe(false);
+    expect(schema.safeParse({ ...lesson, explanation: "Write your notes in two columns, then compare the pages." }).success).toBe(true);
+    expect(schema.safeParse({ ...lesson, keyIdea: "Fractions" }).success).toBe(false);
+    expect(schema.safeParse({ ...lesson, workedExample: "3/4 is three shared between four." }).success).toBe(false);
   });
 
   it("requires useful Teach-Back replies, coherent grading and cited fixes", () => {

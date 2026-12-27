@@ -36,6 +36,7 @@ Asteria was called Backtrack until 22 December 2026, and it existed before the h
 | "The AI gets marked too": visitors judge questions an AI wrote, then see what a second AI made of them. Built on real recorded answers | `components/landing/Checker.tsx`, `lib/demo/checker.ts` |
 | Aster's notebook: when an explanation gets through to him, he writes it down in the student's own words, on a pad whose pages flip over. It is kept with the medals | `lib/notebook.ts`, `components/awards/Notebook.tsx` |
 | Two more firsts, for coming full circle and for five taught concepts, and a new one lights up the first time it is seen | `lib/milestones.ts`, `components/awards/Firsts.tsx` |
+| A retest that asks something new. The server remembers which questions came up on a map and refuses a repeat, the same numbers in other words, or an answer the student just had. Lessons that talk about themselves instead of the concept are refused as well | `lib/rootcause/asked.ts`, `lib/ai/schemas.ts` |
 | A test of 295 AI-written questions, with every answer and ruling recorded | `experiments/double-check/wild.mjs`, [docs/ADAPTION.md](ADAPTION.md) |
 | Settings that show what they do: Aster in 2D or 3D, meteors on or off, with a live picture of each | `components/settings/LookPanel.tsx`, `lib/prefs.ts` |
 | Table permissions as a migration, so a new Supabase project works, and a health page | `supabase/migrations/0003_grants.sql`, `app/api/health` |

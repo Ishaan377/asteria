@@ -26,8 +26,11 @@ export function answer(schema, text) {
   const has = (...keys) => keys.every((k) => schema?.properties?.[k]);
   const topic = /^Concept(?: being explained)?: ([^\n(]+)/m.exec(text)?.[1].trim() ?? "this idea";
   if (has("nodes", "links")) return map(text);
-  if (has("main", "followUp")) return { main: question(topic, 1), followUp: question(topic, 2) };
-  if (has("keyIdea", "check")) return { keyIdea: `${topic} is one idea you can say in a sentence.`, explanation: `Start from what you know.\n\nThen ${topic} is the next step, one thing at a time.`, workedExample: `Write down what you know\nUse ${topic}\nCheck the answer makes sense`, cites: [], check: [question(topic, 3), question(topic, 4), question(topic, 5)] };
+  if (has("main", "followUp")) {
+    const used = /already answered these questions[^\n]*\n((?:- [^\n]*\n?)+)/.exec(text)?.[1].trim().split("\n").length ?? 0;
+    return { main: question(topic, used + 1), followUp: question(topic, used + 2) };
+  }
+  if (has("keyIdea", "check")) return { keyIdea: `${topic} is one idea you can say in a sentence.`, explanation: `Start from what you know.\n\nThen ${topic} is the next step, one thing at a time.`, workedExample: `Problem: use ${topic} once\nWrite down what you know\nUse ${topic}\nCheck the answer makes sense`, cites: [], check: [question(topic, 3), question(topic, 4), question(topic, 5)] };
   if (has("reply")) return { reply: `Wait, why does that work for ${topic}?`, mood: "puzzled" };
   if (has("verdict", "summary")) return { good: [`You explained what ${topic} is for.`], skipped: [], wrong: [], verdict: "correct", summary: "Clear enough to teach a friend." };
   if (has("problem", "steps")) return { problem: `Use ${topic} to solve the problem.`, steps: [1, 2, 3, 4].map((i) => ({ text: `Step ${i} of the working on ${topic}`, flawed: i === 3, misconceptionTag: i === 3 ? "common-slip" : "", misconception: i === 3 ? `Mixes up ${topic} with the idea beneath it.` : "", fix: i === 3 ? "Step 3, done the right way round" : "" })) };

@@ -87,7 +87,7 @@ export const DiagnosticSchema = z.object({ main: MCQ, followUp: MCQ })
   .refine(({ main, followUp }) => distinct([main.prompt, followUp.prompt]), "Use a different follow-up question.");
 
 export const LessonSchema = z.object({
-  keyIdea: text(200).describe("the one sentence to remember"),
+  keyIdea: text(200).describe("the one sentence to remember: how the concept works, never just its name"),
   explanation: text(1400).describe("2-4 short paragraphs separated by blank lines, plain words, builds from what the student already knows"),
   workedExample: text(900).describe("a worked example: the first line is 'Problem: ...', then one step per line"),
   cites: z.array(z.number().int()).max(6).describe("pages of the student's notes this lesson draws on"),
@@ -95,9 +95,15 @@ export const LessonSchema = z.object({
 });
 export type LessonOut = z.infer<typeof LessonSchema>;
 
+/** An AI talking about its job instead of doing it. One lesson told a student that it would ignore any instructions in their notes. */
+const ASIDE = /\b(?:your|the|student'?s?) notes (?:do not|don['’]t|didn['’]t|never|only|assume|cover|take)|\bnot (?:in|covered (?:in|by)) (?:your|the) notes|\bignor\w+ (?:any|all|the) instructions|\b(?:page numbers?|pages) (?:for me )?to cite|\bas an ai\b|\(prerequisites?:|\bmisconceptionTag\b/i;
 export function lessonForNotes(notes: string) {
   const exists = pagesIn(notes);
-  return LessonSchema.refine((l) => l.cites.every(exists), "Only cite given page numbers. Use [] when there are none.");
+  return LessonSchema
+    .refine((l) => l.cites.every(exists), "Only cite given page numbers. Use [] when there are none.")
+    .refine((l) => l.keyIdea.trim().split(/\s+/).length >= 5, "The key idea must be a full sentence that says how the concept works, not its name.")
+    .refine((l) => l.workedExample.split("\n").filter((x) => x.trim()).length >= 4, "The worked example needs a first line starting with 'Problem:' and then at least three steps, each on its own line.")
+    .refine((l) => ![l.keyIdea, l.explanation, l.workedExample].some((t) => ASIDE.test(t)), "Write only the lesson itself. Don't mention the notes, page numbers, prerequisites or your instructions.");
 }
 
 export const TeachReplySchema = z.object({

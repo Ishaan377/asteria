@@ -32,7 +32,7 @@ export async function POST(req: Request) {
         schema: lessonForNotes(ctx.pageText),
         system: LESSON_SYSTEM,
         parts: [{ text: lessonUserText(ctx) }],
-        cacheKey: `lesson:v1:${ctx.map.id}:${ctx.node.id}:${ctx.memories.join("|").length}`,
+        cacheKey: `lesson:v2:${ctx.map.id}:${ctx.node.id}:${ctx.memories.join("|").length}`,
         cacheTtlH: 24 * 7,
         verify: (l, writer, signal) => checkQuestions(l.check, writer, signal),
         served: (_, agreed) => { checked = agreed; },

@@ -5,8 +5,9 @@ import { getSessionUser } from "@/lib/auth";
 import { aiBudget, aiErrorResponse, AIError, callJSON } from "@/lib/ai/client";
 import { checkQuestions } from "@/lib/ai/opinion";
 import { loadNodeContext } from "@/lib/ai/context";
-import { DiagnosticSchema } from "@/lib/ai/schemas";
+import { liveDeps } from "@/lib/ai/live";
 import { DIAGNOSTIC_SYSTEM, diagnosticUserText } from "@/lib/ai/prompts/diagnostic";
+import { askedBefore, newQuestions, noted, readAsked, roundKey } from "@/lib/rootcause/asked";
 import { isRepeatMisconception, tidyMCQ } from "@/lib/rootcause/mcq";
 
 export const maxDuration = 300;
@@ -27,19 +28,22 @@ export async function POST(req: Request) {
   return aiResponse(req, user.id, parsed.data, async (report) => {
     let checked = false;
     try {
+      const store = liveDeps().store, record = `diag:asked:${mapId}`, now = roundKey(nodeId, round), asked = async () => readAsked(await store.cacheGet(record).catch(() => undefined)), before = askedBefore(await asked(), now);
       // Cached per concept and round, so retrying a run soon after gets the same questions, and a new round gets fresh ones.
       const out = await callJSON({
         budget,
         report,
         userId: user.id,
-        schema: DiagnosticSchema,
+        schema: newQuestions(before),
         system: DIAGNOSTIC_SYSTEM,
-        parts: [{ text: diagnosticUserText(ctx) }],
+        parts: [{ text: diagnosticUserText(ctx, before) }],
         cacheKey: `diag:v1:${mapId}:${nodeId}:${round}:${ctx.memories.length}`,
         cacheTtlH: 24 * 3,
         verify: (d, writer, signal) => checkQuestions([d.main, d.followUp], writer, signal),
         served: (_, agreed) => { checked = agreed; },
       });
+      // Read again: the next concept's questions are often written at the same time.
+      await store.cacheSet(record, { ...(await asked()), [now]: [noted(out.main), noted(out.followUp)] }, 24 * 30).catch(() => {});
       const main = tidyMCQ(out.main, `${user.id}:${nodeId}:m`);
       const followUp = tidyMCQ(out.followUp, `${user.id}:${nodeId}:f`);
       if (!main || !followUp) throw new AIError("invalid");
