@@ -1,7 +1,0 @@
-{
-  "version": "0.0.1",
-  "configurations": [
-    { "name": "asteria-dev", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 3000 },
-    { "name": "asteria-sandbox", "runtimeExecutable": "node", "runtimeArgs": ["scripts/dev-sandbox.mjs", "3210"], "port": 3210, "url": "http://127.0.0.1:3210" }
-  ]
-}

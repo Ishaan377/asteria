@@ -54,3 +54,6 @@ next-env.d.ts
 
 # the local database of scripts/dev-local.mjs --keep
 /.local-data/
+
+# local helper files
+.claude/
